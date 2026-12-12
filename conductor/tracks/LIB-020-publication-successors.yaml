@@ -1,0 +1,23 @@
+schema_version: "1.0.0"
+track_id: LIB-020-publication-successors
+status: in_progress
+objective: Preserve publication-source history while directing optional reuse to the maintained standards components.
+scope:
+  - arxiv-latex-template successor at repository-standards/publishing/arxiv-latex
+  - Academic-project-page-template successor at repository-standards/publishing/project-pages
+claim_boundary: >-
+  This maintenance changes optional discovery metadata only. It does not execute external tools,
+  change the policy model or clinical evidence, grant redistribution rights, submit a manuscript,
+  publish a site, or certify an application integration.
+acceptance:
+  - Retain the original repository identities, snapshot counts, fork classifications and historical audit.
+  - Record exact source revisions and immutable central component revisions.
+  - Keep pipeline membership traceable to the snapshot identities and direct current reuse to their successors.
+  - Generate the current successor guide and JSON receipt from the registry and verify deterministic drift checks.
+  - Run make check against the existing Python 3.14 lock without unrelated dependency changes.
+  - Receive the consumer change only after the central migration is on main and native consumer checks pass.
+verification_contract:
+  - Candidate component revision is not represented as central main reception.
+  - Full source and tool provenance remains available in the central migration records.
+  - Licence and explicit publication authority remain independent of repository consolidation.
+  - Record real command outcomes and unresolved gates in a content-addressed maintenance receipt.

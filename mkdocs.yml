@@ -59,6 +59,7 @@ nav:
       - JAX and Mojo promotion: adr/0004-jax-and-mojo-promotion.md
       - Precomputed dashboard: adr/0005-dashboard-precomputed-only.md
   - Ecosystem: github-ecosystem.md
+  - Publication successors: publication-successors.md
   - Publication:
       - Strategy: publication/strategy.md
       - NZMJ protocol: publication/nzmj-protocol.md

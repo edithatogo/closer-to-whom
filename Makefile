@@ -27,6 +27,7 @@ generate: ## Regenerate JSON/Arrow schemas and the assumptions appendix
 	$(UV) run python scripts/generate_json_schemas.py
 	$(UV) run python scripts/generate_schema_registry.py
 	$(UV) run python scripts/generate_assumptions_appendix.py
+	$(UV) run python scripts/generate_publication_successors.py
 	$(UV) run python scripts/generate_upstream_materials.py
 	$(UV) run python scripts/prepare_upstream_handoff.py
 
@@ -75,6 +76,7 @@ contracts: ## Validate schemas, assumptions, source registry, generated files, a
 	$(UV) run python scripts/check_publication_gate.py
 	$(UV) run python scripts/check_upstream_compatibility.py
 	$(UV) run python scripts/check_generated_files.py
+	$(UV) run python scripts/generate_publication_successors.py --check
 	$(UV) run python scripts/check_lockfile_portability.py
 	$(UV) run python scripts/check_version_consistency.py
 	$(UV) run python scripts/check_workflows.py
