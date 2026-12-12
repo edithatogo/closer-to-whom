@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_date": "2026-07-11",
+  "claim_boundary": "Optional publication discovery only. No external code is cloned, imported or executed; licences and publication authority remain separate. Original snapshot identities, counts and release/github-ecosystem-audit.json are historical evidence.",
+  "successors": [
+    {
+      "historical_name": "arxiv-latex-template",
+      "historical_repository": "https://github.com/edithatogo/arxiv-latex-template",
+      "dependency_policy": "optional_or_source",
+      "pipelines": [
+        "open-science-publication"
+      ],
+      "repository": "https://github.com/edithatogo/repository-standards",
+      "path": "publishing/arxiv-latex",
+      "revision": "f246172d5a8d5f5a743beb4c5b02516b1d94f8ae",
+      "receipt_state": "awaiting_central_main",
+      "source_revision": "0f4e8832a31d10c6993831a20edc02b24ddd8943",
+      "observed_on": "2026-12-13",
+      "component_url": "https://github.com/edithatogo/repository-standards/tree/f246172d5a8d5f5a743beb4c5b02516b1d94f8ae/publishing/arxiv-latex"
+    },
+    {
+      "historical_name": "Academic-project-page-template",
+      "historical_repository": "https://github.com/edithatogo/Academic-project-page-template",
+      "dependency_policy": "optional_or_source",
+      "pipelines": [
+        "open-science-publication"
+      ],
+      "repository": "https://github.com/edithatogo/repository-standards",
+      "path": "publishing/project-pages",
+      "revision": "f246172d5a8d5f5a743beb4c5b02516b1d94f8ae",
+      "receipt_state": "awaiting_central_main",
+      "source_revision": "21882b8089b83cf933808143b8b2e07a0ca911bf",
+      "observed_on": "2026-12-13",
+      "component_url": "https://github.com/edithatogo/repository-standards/tree/f246172d5a8d5f5a743beb4c5b02516b1d94f8ae/publishing/project-pages"
+    }
+  ]
+}

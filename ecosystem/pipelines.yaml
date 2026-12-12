@@ -128,6 +128,7 @@ pipelines:
   - Markdown skills
   gate: agents may propose; deterministic tools verify; human review controls publication
 - id: open-science-publication
+  successor_policy: Resolve successor fields in github-repositories.yaml before optional reuse; repository names retain frozen snapshot membership.
   purpose: Create reproducible deposits, manuscripts, diagrams, public dashboards, and archival mirrors
   repositories:
   - gtpcnz

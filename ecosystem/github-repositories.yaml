@@ -455,6 +455,13 @@ repositories:
 - ordinal: 28
   name: arxiv-latex-template
   repository: https://github.com/edithatogo/arxiv-latex-template
+  successor:
+    repository: https://github.com/edithatogo/repository-standards
+    path: publishing/arxiv-latex
+    revision: f246172d5a8d5f5a743beb4c5b02516b1d94f8ae
+    receipt_state: awaiting_central_main
+    source_revision: 0f4e8832a31d10c6993831a20edc02b24ddd8943
+    observed_on: '2026-12-13'
   ownership: original_or_maintained
   category: publication
   suitability: strong
@@ -2344,6 +2351,13 @@ repositories:
 - ordinal: 146
   name: Academic-project-page-template
   repository: https://github.com/edithatogo/Academic-project-page-template
+  successor:
+    repository: https://github.com/edithatogo/repository-standards
+    path: publishing/project-pages
+    revision: f246172d5a8d5f5a743beb4c5b02516b1d94f8ae
+    receipt_state: awaiting_central_main
+    source_revision: 21882b8089b83cf933808143b8b2e07a0ca911bf
+    observed_on: '2026-12-13'
   ownership: fork
   category: publication
   suitability: strong

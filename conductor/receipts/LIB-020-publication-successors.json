@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "track_id": "LIB-020-publication-successors",
+  "observed_on": "2026-12-13",
+  "source_base_commit": "a08efa5be74f86c5808feb39fdc601bb28330e7c",
+  "source_base_tree": "8c53d2a47be2cdb9a56d20b6cf5ebf2a5b240279",
+  "central_candidate_commit": "f246172d5a8d5f5a743beb4c5b02516b1d94f8ae",
+  "central_reception": "awaiting_central_main",
+  "source_revisions": {
+    "arxiv-latex-template": "0f4e8832a31d10c6993831a20edc02b24ddd8943",
+    "Academic-project-page-template": "21882b8089b83cf933808143b8b2e07a0ca911bf"
+  },
+  "local_tools": {
+    "python": "3.14.11",
+    "uv": "0.13.15",
+    "ruff": "0.15.21",
+    "mypy": "2.3.0",
+    "pyright": "1.1.411"
+  },
+  "local_observations": [
+    {
+      "command": "uv sync --locked --extra dev --extra geo --link-mode hardlink",
+      "outcome": "passed before executor outage"
+    },
+    {
+      "command": "python scripts/generate_publication_successors.py && python scripts/generate_publication_successors.py --check",
+      "outcome": "passed for the initial central 539f273e84cc5c336caedb31be4915b2ab04c06b candidate"
+    },
+    {
+      "command": "make check",
+      "outcome": "lint, codespell, hygiene and mypy passed; Pyright stopped on missing JAX and dashboard extras"
+    },
+    {
+      "command": "uv sync --locked --all-extras --link-mode hardlink",
+      "outcome": "interrupted by executor transport loss; no completion claimed"
+    }
+  ],
+  "remote_reconstruction": "Exact admitted base blobs plus focused edits reconstructed after executor loss. The hosted full CI job now executes make check after its locked all-extras install; qualification remains pending that result.",
+  "scope": "Optional discovery and generated documentation only; existing source model, evidence, dependency lock, licences and historical ecosystem audit retained.",
+  "pending": [
+    "Central migration received on main before final successor pin/consumer merge",
+    "Hosted make check and all applicable native checks",
+    "Independent review of exact proposed head"
+  ]
+}
