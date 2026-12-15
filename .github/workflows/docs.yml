@@ -6,6 +6,11 @@ on:
   pull_request:
     paths: ["docs/**", "src/**", "mkdocs.yml", "pyproject.toml"]
   workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type PUBLISH to deploy documentation to GitHub Pages
+        required: true
+        type: string
 permissions:
   contents: read
   pages: write
@@ -30,11 +35,13 @@ jobs:
       - run: uv sync --locked --extra docs
       - run: uv run mkdocs build --strict
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
-        if: github.event_name == 'push'
+        if: >-
+          github.event_name == 'push' ||
+          (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirm == 'PUBLISH')
         with:
           path: site
   deploy:
-    if: github.event_name == 'push'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirm == 'PUBLISH'
     needs: build
     timeout-minutes: 10
     runs-on: ubuntu-latest
@@ -42,6 +49,9 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Require the main branch for publication
+        shell: bash
+        run: test "$GITHUB_REF" = refs/heads/main
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128

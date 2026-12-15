@@ -12,11 +12,11 @@
       ],
       "repository": "https://github.com/edithatogo/repository-standards",
       "path": "publishing/arxiv-latex",
-      "revision": "f246172d5a8d5f5a743beb4c5b02516b1d94f8ae",
-      "receipt_state": "awaiting_central_main",
+      "revision": "c8ca38b069c7388303863fdc2d80080303dca2f9",
+      "receipt_state": "received_on_main",
       "source_revision": "0f4e8832a31d10c6993831a20edc02b24ddd8943",
-      "observed_on": "2026-12-13",
-      "component_url": "https://github.com/edithatogo/repository-standards/tree/f246172d5a8d5f5a743beb4c5b02516b1d94f8ae/publishing/arxiv-latex"
+      "observed_on": "2026-12-15",
+      "component_url": "https://github.com/edithatogo/repository-standards/tree/c8ca38b069c7388303863fdc2d80080303dca2f9/publishing/arxiv-latex"
     },
     {
       "historical_name": "Academic-project-page-template",
@@ -27,11 +27,11 @@
       ],
       "repository": "https://github.com/edithatogo/repository-standards",
       "path": "publishing/project-pages",
-      "revision": "f246172d5a8d5f5a743beb4c5b02516b1d94f8ae",
-      "receipt_state": "awaiting_central_main",
+      "revision": "c8ca38b069c7388303863fdc2d80080303dca2f9",
+      "receipt_state": "received_on_main",
       "source_revision": "21882b8089b83cf933808143b8b2e07a0ca911bf",
-      "observed_on": "2026-12-13",
-      "component_url": "https://github.com/edithatogo/repository-standards/tree/f246172d5a8d5f5a743beb4c5b02516b1d94f8ae/publishing/project-pages"
+      "observed_on": "2026-12-15",
+      "component_url": "https://github.com/edithatogo/repository-standards/tree/c8ca38b069c7388303863fdc2d80080303dca2f9/publishing/project-pages"
     }
   ]
 }
