@@ -1,0 +1,89 @@
+name: Prepare dependency security repair
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependency-security-repair-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  prepare-lock:
+    if: github.event.pull_request.number == 249
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      UV_DEFAULT_INDEX: https://pypi.org/simple
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.14"
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9
+        with:
+          version: "0.13.15"
+          enable-cache: false
+      - name: Regenerate the affected dependency closure with uv
+        run: |
+          uv --version
+          python --version
+          uv lock --upgrade-package certifi --upgrade-package filelock --upgrade-package mkdocs-material --upgrade-package msgpack --upgrade-package orjson --upgrade-package pip --upgrade-package setuptools --upgrade-package urllib3 --upgrade-package virtualenv --upgrade-package werkzeug
+          uv lock --check
+          uv sync --frozen --all-extras
+          uv run --frozen python scripts/check_lockfile_portability.py
+      - name: Run the required local quality and governance gate
+        run: uv run --frozen make check
+      - name: Audit the regenerated environment
+        if: success()
+        run: uv run --frozen pip-audit --format json --output dependency-repair-audit.json
+      - name: Retain candidate bytes and native provenance
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p dependency-repair-evidence
+          cp uv.lock dependency-repair-evidence/uv.lock
+          git diff -- uv.lock > dependency-repair-evidence/uv-lock.patch
+          git status --short > dependency-repair-evidence/working-tree.txt
+          if test -f dependency-repair-audit.json; then
+            cp dependency-repair-audit.json dependency-repair-evidence/
+          fi
+          python - <<'PY'
+          import base64
+          import hashlib
+          import json
+          from pathlib import Path
+          import subprocess
+          import sys
+          data = Path("uv.lock").read_bytes()
+          receipt = {
+              "head": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+              "file": "uv.lock",
+              "sha256": hashlib.sha256(data).hexdigest(),
+              "git_blob": subprocess.check_output(["git", "hash-object", "uv.lock"], text=True).strip(),
+              "python": sys.version,
+              "uv": subprocess.check_output(["uv", "--version"], text=True).strip(),
+              "bytes": len(data),
+              "claim": "native candidate only; job outcomes and all receiving-head gates remain required",
+          }
+          Path("dependency-repair-evidence/receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print("REPAIR_RECEIPT " + json.dumps(receipt))
+          encoded = base64.b64encode(data).decode("ascii")
+          chunks = [encoded[i:i + 2048] for i in range(0, len(encoded), 2048)]
+          for index, chunk in enumerate(chunks):
+              print(f"REPAIR_FILE_CHUNK {index} {len(chunks)} {chunk}")
+          PY
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: always()
+        with:
+          name: dependency-repair-evidence
+          path: dependency-repair-evidence/
+          if-no-files-found: error
+          retention-days: 14
