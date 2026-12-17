@@ -1,0 +1,166 @@
+{
+  "schema_version": "1.0.0",
+  "track_id": "LIB-020-publication-successors",
+  "observed_on": "2026-12-13",
+  "source_base_commit": "a08efa5be74f86c5808feb39fdc601bb28330e7c",
+  "source_base_tree": "8c53d2a47be2cdb9a56d20b6cf5ebf2a5b240279",
+  "central_candidate_commit": "f246172d5a8d5f5a743beb4c5b02516b1d94f8ae",
+  "central_reception": "received_on_main",
+  "central_received_commit": "c8ca38b069c7388303863fdc2d80080303dca2f9",
+  "central_reception_observed_on": "2026-12-15",
+  "central_receiving_pr": 437,
+  "source_revisions": {
+    "arxiv-latex-template": "0f4e8832a31d10c6993831a20edc02b24ddd8943",
+    "Academic-project-page-template": "21882b8089b83cf933808143b8b2e07a0ca911bf"
+  },
+  "local_tools": {
+    "python": "3.14.11",
+    "uv": "0.13.15",
+    "ruff": "0.15.21",
+    "mypy": "2.3.0",
+    "pyright": "1.1.411"
+  },
+  "local_observations": [
+    {
+      "command": "uv sync --locked --extra dev --extra geo --link-mode hardlink",
+      "outcome": "passed before executor outage"
+    },
+    {
+      "command": "python scripts/generate_publication_successors.py && python scripts/generate_publication_successors.py --check",
+      "outcome": "passed for the initial central 539f273e84cc5c336caedb31be4915b2ab04c06b candidate"
+    },
+    {
+      "command": "make check",
+      "outcome": "lint, codespell, hygiene and mypy passed; Pyright stopped on missing JAX and dashboard extras"
+    },
+    {
+      "command": "uv sync --locked --all-extras --link-mode hardlink",
+      "outcome": "interrupted by executor transport loss; no completion claimed"
+    }
+  ],
+  "remote_reconstruction": "Exact admitted base blobs plus focused edits reconstructed after executor loss. The hosted full CI job now executes make check after its locked all-extras install; qualification remains pending that result.",
+  "continuation": {
+    "observed_on": "2026-12-15",
+    "existing_consumer_pr": 256,
+    "exact_consumer_pr_head": "e55df8b331a95c1423185a31962fb7d84a20bd18",
+    "observed_main": "a08efa5be74f86c5808feb39fdc601bb28330e7c",
+    "state": "prepared_locally_native_acceptance_blocked",
+    "scope": "Existing LIB-020 continuation: current successor metadata, generated views and explicit Pages publication controls. Historical observations and prior compatibility-generation facts remain preserved. No remote delivery, consumer reception or publication is claimed.",
+    "native_metadata_environment": {
+      "python": "3.14.11",
+      "uv": "0.13.15",
+      "pyyaml": "6.0.3",
+      "installation": "Only PyYAML was installed into an isolated metadata environment, using the committed uv.lock wheel URL and --require-hashes --no-deps --only-binary :all:.",
+      "locked_wheel_sha256": "c458b6d084f9b935061bc36216e8a69a7e293a2f1e68bf956dcd9e6cbcd143f5",
+      "project_runtime_or_extras_installed": false
+    },
+    "local_checks": [
+      {
+        "command": "python scripts/generate_publication_successors.py",
+        "exit_code": 0,
+        "outcome": "Generated both outputs with unchanged generator on native Python 3.14.11 and locked PyYAML 6.0.3."
+      },
+      {
+        "command": "python scripts/generate_publication_successors.py --check",
+        "exit_code": 0,
+        "outcome": "No generated drift."
+      },
+      {
+        "command": "python scripts/check_workflows.py",
+        "exit_code": 0,
+        "outcome": "Workflow policy checks passed."
+      },
+      {
+        "command": "python scripts/check_workflow_hardening.py",
+        "exit_code": 0,
+        "outcome": "Workflow hardening checks passed."
+      },
+      {
+        "command": "python scripts/check_repository_hygiene.py",
+        "exit_code": 0,
+        "outcome": "Repository hygiene checks passed."
+      },
+      {
+        "command": "make check",
+        "exit_code": 2,
+        "outcome": "Blocked immediately at uv run ruff check . because Ruff is absent. Syncing, networking and lock writes were prohibited for this metadata-only preflight; full native acceptance did not run.",
+        "safety_environment": {
+          "UV_NO_SYNC": "true",
+          "UV_FROZEN": "true",
+          "UV_OFFLINE": "true",
+          "UV_PYTHON_DOWNLOADS": "never"
+        }
+      }
+    ],
+    "publication_control": {
+      "workflow": ".github/workflows/docs.yml",
+      "deploy_condition": "github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirm == 'PUBLISH'",
+      "case_sensitive_guard": "test \"$GITHUB_REF\" = refs/heads/main",
+      "validation": "Original builds, pins, permissions, security settings and path filters preserved. Existing push artifact uploads remain; confirmed manual dispatch can upload its build artifact. Synthetic exact main passed; Main, topic and empty refs failed the shell guard.",
+      "dispatch_or_publication_executed": false
+    },
+    "hosted_source_head_observation": {
+      "observed_at_utc": "2026-12-15 10:42:07 UTC",
+      "head": "e55df8b331a95c1423185a31962fb7d84a20bd18",
+      "provenance": "Retained authenticated read-only observation; no new hosted run or continuation-head acceptance is implied.",
+      "full": {
+        "conclusion": "failure",
+        "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/48988408892/job/150677121094",
+        "detail": "The job used Python 3.14.10, passed 180 tests, then rejected Conductor recorded count 179 versus collected 180."
+      },
+      "python_audit": {
+        "conclusion": "failure",
+        "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/48988408855/job/150677121343",
+        "detail": "The job reported 73 known vulnerabilities in 10 packages."
+      },
+      "continuation_head_checks": "Not available: this continuation is uncommitted and has not been delivered."
+    },
+    "unresolved_native_gates": {
+      "repair_owner_pr": 253,
+      "repair_scope": "Dependency-audit and Conductor test-count repair remain owned by the existing security-lock PR; this continuation does not change its lock, count or gates.",
+      "missing_frozen_inputs": [
+        "national-demand-cells.parquet",
+        "sa2-demographic-allocation.parquet",
+        "sa2-routing-points.parquet",
+        "sa2-rurality.parquet",
+        "sa2-deprivation.parquet",
+        "route-matrix.parquet",
+        "sa2-ethnicity.parquet",
+        "sa2-vehicle-access.parquet"
+      ],
+      "input_policy": "Restore exact approved frozen inputs with existing receipts before full native verification. No acquisition, synthetic substitution, licence promotion or scientific rebaseline occurred.",
+      "documentation_build": "Not run; no docs dependency environment installed."
+    },
+    "sha256": {
+      ".github/workflows/docs.yml": "9c2956f4dd550d0ec220402581380747a9db979bc86f108c638f33d9a8bc273b",
+      "conductor/tracks/LIB-020-publication-successors.yaml": "5f8d143f2607d3ca790ecabb92583456d61a6781acc35d588003d17edb001f91",
+      "ecosystem/github-repositories.yaml": "ad56b753ae79daa2f927773bcd77c963ea9faf73dd396a35a133f3ba491f3f11",
+      "ecosystem/pipelines.yaml": "b10719c1db3adcfaea56969793753614b71794a2631ca53386a4d2077fa7d888",
+      "scripts/generate_publication_successors.py": "52d308b3fb5e92fd4978f0e13edf2c952d8c4ca8ae8bbca84679917bb534beb3",
+      "docs/publication-successors.md": "e35a5c638b6d9ce35198b143251d1774b62453a87d5ce5431b7fe53ba0881619",
+      "release/publication-successors.json": "75cdc9fadeb36c8ec6496ec43e1009f7799d1840fd8c239a685f8e49855f3f19",
+      "release/github-ecosystem-audit.json": "df3388723ac0d458e95b84f31b7660342c2397268eb9d5b9585816488ee83de1",
+      "uv.lock": "d4487fd6731651a3612f175fe6be4adfe3a34da185135616c9500f4d40cca8a2"
+    }
+  },
+  "scope": "Optional successor discovery metadata, generated documentation and explicit documentation deployment controls only; existing model, evidence, dependency lock, licences and historical ecosystem audit retained.",
+  "pending": [
+    "Existing PR 253 dependency-audit and Conductor test-count repairs, followed by current required checks.",
+    "Exact frozen national-demand, routing and stratifier inputs for full native make check.",
+    "Full native make check, documentation build and all applicable hosted checks on the delivered continuation.",
+    "Independent review of exact proposed head."
+  ],
+  "continuation_history": [
+    {
+      "observed_on": "2026-12-15",
+      "existing_consumer_pr": 256,
+      "exact_consumer_pr_head": "e55df8b331a95c1423185a31962fb7d84a20bd18",
+      "scope": "Local documentation and successor-registry continuation only; historical observations above remain unchanged. No remote update or consumer reception is claimed.",
+      "generation": "The unchanged generate_publication_successors.py regenerated the guide and JSON; its --check passed using compatibility Python 3.15.2 with PyYAML 6.0.4.",
+      "native_python_preflight": "Python 3.14.11 is available, but importing yaml failed with ModuleNotFoundError. No packages were installed.",
+      "native_consumer_checks": "make check remains unexecuted without the locked consumer environment; compatibility generation is not native consumer qualification.",
+      "hosted_consumer_checks": "Unknown: authenticated gh observation is unavailable."
+    }
+  ],
+  "historical_scope": "Optional discovery and generated documentation only; existing source model, evidence, dependency lock, licences and historical ecosystem audit retained."
+}

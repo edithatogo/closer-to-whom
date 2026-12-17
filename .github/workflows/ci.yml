@@ -48,6 +48,11 @@ jobs:
         with:
           enable-cache: true
       - run: uv sync --locked --all-extras
+      - name: Local quality and governance contract
+        run: |
+          uv run python --version
+          uv --version
+          make check
       - name: Static quality
         run: |
           uv run ruff format --check src tests scripts
