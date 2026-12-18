@@ -1,6 +1,6 @@
 schema_version: "1.0.0"
 project_id: closer-to-whom
-updated_at: 2026-08-03
+updated_at: 2026-12-18
 version: "0.2.0"
 active_track: CTW-100-publication-release-completion
 phase: post_scientific_product_completeness_planned
@@ -27,6 +27,20 @@ external_dependencies:
   - source-backed probability distributions are required before empirical national PSA or monetary VOI
   - author disclosures and authenticated journal submission remain human-controlled publication actions
 verification_status:
+  profile: coverage_publication_candidate
+  status: incomplete
+  receipt: conductor/receipts/COV-010-source-bound-codecov-publication.json
+  tests: 266
+  test_count_basis: actual_full_locked_pytest_success
+  test_count_is_pass: true
+  focused_boundary_tests_passed: 83
+  make_check: failed_missing_derived_materialization_input
+  native_application_coverage: passed
+  native_combined_coverage_percent: 89.58
+  complete_local_handover: incomplete_make_check_materialization_prerequisite
+  hosted_native_and_provider: pending_secure_parser_successor
+historical_verification_status_before_cov_010:
+  source_snapshot: d5d728abf3482ec52c333bcb4900f136d89f802b
   profile: local
   status: passed
   receipt: release/verification-receipt.json
