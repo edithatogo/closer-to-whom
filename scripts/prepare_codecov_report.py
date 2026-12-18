@@ -22,9 +22,9 @@ from collections.abc import Generator
 from contextlib import closing, contextmanager
 from pathlib import Path, PurePosixPath
 from typing import Any
-from xml.etree import ElementTree as ET
 
 import coverage
+from defusedxml.ElementTree import fromstring, tostring
 
 SCOPE = "src/closer_to_whom"
 OMITTED = SCOPE + "/dashboard/app.py"
@@ -263,17 +263,25 @@ def _measure(
     return measured, dict(totals)
 
 
+def _subelement(parent: Any, tag: str, **attributes: str) -> Any:
+    """Build an output node without exposing an unhardened XML parser."""
+    child = parent.makeelement(tag, attributes)
+    parent.append(child)
+    return child
+
+
 def _xml(
     files: dict[str, dict[str, Any]], totals: dict[str, int]
 ) -> tuple[bytes, list[dict[str, Any]]]:
-    root = ET.Element("coverage", version=coverage.__version__, complexity="0")
-    ET.SubElement(ET.SubElement(root, "sources"), "source").text = "."
-    package = ET.SubElement(ET.SubElement(root, "packages"), "package", name="closer_to_whom")
-    classes = ET.SubElement(package, "classes")
+    root = fromstring("<coverage />", forbid_dtd=True, forbid_entities=True, forbid_external=True)
+    root.attrib.update(version=coverage.__version__, complexity="0")
+    _subelement(_subelement(root, "sources"), "source").text = "."
+    package = _subelement(_subelement(root, "packages"), "package", name="closer_to_whom")
+    classes = _subelement(package, "classes")
     manifest = []
     for name, item in sorted(files.items()):
-        node = ET.SubElement(classes, "class", name=name, filename=name, complexity="0")
-        lines = ET.SubElement(node, "lines")
+        node = _subelement(classes, "class", name=name, filename=name, complexity="0")
+        lines = _subelement(node, "lines")
         counts = Counter(start for start, _ in item["branches"])
         hits = Counter(start for start, _ in item["covered_branches"])
         for number in sorted(item["statements"]):
@@ -284,7 +292,7 @@ def _xml(
                     branch="true",
                     **{"condition-coverage": f"{100 * covered // total}% ({covered}/{total})"},
                 )
-            ET.SubElement(lines, "line", attributes)
+            _subelement(lines, "line", **attributes)
         manifest.append(
             {
                 **{key: item[key] for key in ("path", "git_blob_sha", "sha256", "source_lines")},
@@ -301,8 +309,7 @@ def _xml(
             "branch-rate": str(totals["covered_branches"] / totals["num_branches"]),
         }
     )
-    ET.indent(root)
-    return ET.tostring(root, encoding="utf-8", xml_declaration=True) + b"\n", manifest
+    return tostring(root, encoding="utf-8", xml_declaration=True) + b"\n", manifest
 
 
 def _native_xml_matches(
@@ -314,7 +321,7 @@ def _native_xml_matches(
     """Reconcile the original native XML with the same-database numeric projection."""
     if b"<!DOCTYPE" in raw or b"<!ENTITY" in raw:
         raise ValueError("native XML declarations are forbidden")
-    document = ET.fromstring(raw)
+    document = fromstring(raw, forbid_dtd=True, forbid_entities=True, forbid_external=True)
     if document.tag != "coverage" or document.get("version") != coverage.__version__:
         raise ValueError("native XML coverage version differs")
     if [entry.text for entry in document.findall("./sources/source")] != [str(source_root)]:

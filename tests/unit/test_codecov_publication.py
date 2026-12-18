@@ -725,6 +725,44 @@ def test_native_json_xml_and_database_are_unchanged_by_export(measurement, tmp_p
     assert {path: path.read_bytes() for path in paths} == original
 
 
+def _encoded_native_xml(document, encoding, *, empty_dtd=False):
+    text = ET.tostring(document, encoding="unicode")
+    if empty_dtd:
+        text = "<!DOCTYPE coverage>" + text
+    declared = "utf-8" if encoding == "utf-8" else "utf-16"
+    text = f'<?xml version="1.0" encoding="{declared}"?>\n' + text
+    if encoding in ("utf-16-le", "utf-16-be"):
+        text = "\ufeff" + text
+    return text.encode(encoding)
+
+
+@pytest.mark.parametrize("encoding", ["utf-8", "utf-16", "utf-16-le", "utf-16-be"])
+def test_native_xml_encodings_preserve_the_same_numeric_report(measurement, tmp_path, encoding):
+    root, _ = measurement
+    path = root / "coverage.xml"
+    baseline = tmp_path / "baseline"
+    _export(measurement, baseline)
+    document = ET.fromstring(path.read_bytes())
+    path.write_bytes(_encoded_native_xml(document, encoding))
+    encoded = tmp_path / "encoded"
+    receipt = _export(measurement, encoded)
+    assert (encoded / "coverage.xml").read_bytes() == (baseline / "coverage.xml").read_bytes()
+    assert receipt["native_xml_sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+@pytest.mark.parametrize("encoding", ["utf-8", "utf-16", "utf-16-le", "utf-16-be"])
+def test_native_xml_empty_dtd_is_rejected_in_each_encoding(measurement, tmp_path, encoding):
+    root, _ = measurement
+    path = root / "coverage.xml"
+    document = ET.fromstring(path.read_bytes())
+    # This ordinary empty declaration contains no entities or external identifiers.
+    path.write_bytes(_encoded_native_xml(document, encoding, empty_dtd=True))
+    output = tmp_path / "rejected"
+    with pytest.raises(ValueError, match=r"DTD|declarations"):
+        _export(measurement, output)
+    assert not output.exists()
+
+
 def test_real_cli_matches_the_direct_export_and_emits_only_bound_outputs(measurement, tmp_path):
     root, commit = measurement
     receipt = _export(measurement, tmp_path / "api")

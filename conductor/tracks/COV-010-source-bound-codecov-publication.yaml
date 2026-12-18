@@ -11,6 +11,7 @@ acceptance:
   - Preserve the native test commands, branch-aware 89 percent gate and dashboard omission.
   - Bind every measured Python module to the actual tested Git commit and unchanged source bytes.
   - Reconcile a fresh report with the same native database and its original XML line and branch states.
+  - Parse native XML with locked defusedxml, rejecting DTDs, entities and external references across supported encodings.
   - Retain the complete configured source inventory, including zero-executable-line modules.
   - Retain one numeric report and its source, configuration, lock, database and run receipt as an artifact.
   - Submit only the verified numeric report to Codecov.
@@ -40,17 +41,30 @@ baseline:
   coverage_version: 7.15.1
   status: historical_existing_producer_verified_no_current_provider_report
 candidate_verification:
-  focused_boundary: passed_75_cases_in_full_native_suite
-  native_tests_passed: 258
+  focused_boundary: passed_83_cases_in_full_native_suite
+  native_tests_passed: 266
   native_application_coverage: passed_89.58_percent_combined
+  secure_xml_parser: passed_locked_defusedxml_0.7.1
+  exact_hosted_bandit_command: passed_locally_1.9.4
   real_native_report_and_isolated_verifier: passed_locally_no_provider_call
   make_check: failed_missing_derived_materialization_input
   make_check_hold: data/derived/national-demand-cells.parquet
   complete_local_handover: incomplete_make_check_materialization_prerequisite
   additional_handover_commands_passed: 20
   data_substitution_or_gate_change: false
-  hosted_native: pending
+  hosted_native: pending_secure_parser_successor
   provider_processing: pending
   provider_issued_result: pending
   receiving_default_branch: pending
   qualifies_new_estate_scope: false
+historical_first_hosted_candidate:
+  pull_request: 259
+  source_head: 7261dd2a32d4cfbecfbfd92176f220dd92300b3d
+  tested_merge: 6b5803a8f7b6b5dfec7ffeb4efa4435202dce3f5
+  tests_passed: 258
+  native_combined_coverage_percent: 89.58
+  successful_checks: 9
+  failed_checks: 1
+  failure: python_audit_Bandit_B405_B314_in_new_exporter
+  provider_processing_qualified: false
+  successor_pass: false

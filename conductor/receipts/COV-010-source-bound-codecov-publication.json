@@ -51,9 +51,11 @@
     "ruff": "0.15.21",
     "installer": "uv 0.13.15",
     "locked_all_extras_install": "passed",
-    "lock_sha256": "65d19e976efa7dcf9638cf03fab9b7368394749811eafd9d90e99217950f9dca"
+    "lock_sha256": "65d19e976efa7dcf9638cf03fab9b7368394749811eafd9d90e99217950f9dca",
+    "defusedxml": "0.7.1",
+    "bandit": "1.9.4"
   },
-  "candidate_validation": {
+  "historical_initial_candidate_validation": {
     "focused_boundary": {
       "status": "passed_as_part_of_full_native_suite",
       "boundary_cases": 75,
@@ -343,6 +345,202 @@
       "zero_executable_files": 2,
       "run_identity": "Local validation placeholders only; not an actual GitHub run or provider upload. The candidate implementation hashes are bound separately above."
     }
+  },
+  "historical_first_hosted_candidate": {
+    "head": "7261dd2a32d4cfbecfbfd92176f220dd92300b3d",
+    "tested_merge": "6b5803a8f7b6b5dfec7ffeb4efa4435202dce3f5",
+    "source_tree": "7d9b9c03b66fe8331eccb29307a4f28d85fb6305",
+    "pull_request": 259,
+    "status": "held_known_python_audit_failure",
+    "check_counts": {
+      "success": 9,
+      "failure": 1
+    },
+    "native_execution": {
+      "ci_run": 50318482363,
+      "full_job": 155214750284,
+      "full_conclusion": "success",
+      "full_tests_passed": 258,
+      "full_test_duration_seconds": 17.25,
+      "native_combined_coverage_percent": 89.58,
+      "unchanged_native_floor_percent": 89,
+      "coverage_statement_count": 1954,
+      "coverage_missed_statements": 138,
+      "coverage_branch_edges": 474,
+      "coverage_partial_branches": 103,
+      "matrix_job": 155214750854,
+      "matrix_tests_passed": 241,
+      "matrix_skipped": 1,
+      "matrix_test_duration_seconds": 24.93,
+      "contracts_run": 50318482361,
+      "contracts_job": 155214750411,
+      "contracts_conclusion": "success",
+      "full_native_steps": "Static quality, tests/coverage, contracts/boundaries, reproducibility, JAX differential, original coverage retention and publication export all succeeded."
+    },
+    "python_audit": {
+      "job_id": 155214751412,
+      "pip_audit": "No known vulnerabilities; the project package is skipped, as retained in the actual job log.",
+      "bandit_findings": [
+        "B405",
+        "B314"
+      ],
+      "downstream_audit_steps": "skipped after Bandit failure"
+    },
+    "provider_processing_qualified": false,
+    "monitor_receipt_sha256": "c919cdc41321bc926cd6cdac799d50b5cbc1b56aac5de6fd8223afee6962e688",
+    "successor_pass": false
+  },
+  "candidate_validation": {
+    "repair": {
+      "kind": "hardened_native_XML_parser",
+      "existing_dependency": "defusedxml 0.7.1",
+      "forbid_dtd": true,
+      "forbid_entities": true,
+      "forbid_external": true,
+      "construction": "A constant safely parsed root and public Element.makeelement build numeric output; defusedxml tostring serializes it.",
+      "output_semantics_identical_to_prior_real_report": true,
+      "output_formatting_change": "Indentation removed; deterministic numeric XML structure and values unchanged.",
+      "dependency_workflow_application_or_scanner_policy_changed": false
+    },
+    "focused_boundary": {
+      "status": "passed_as_part_of_full_native_suite",
+      "boundary_cases": 83,
+      "full_suite_tests_passed": 266,
+      "log_sha256": "406ccd3c22f9288276fc642c35546e6c3f8ac47c5654636b1c8a35e1d51a7a8e",
+      "implementation_sha256": {
+        ".github/workflows/ci.yml": "c3d99b0eb1bfefbc918219b85e335bd3b61b5697a6683dcdadb985ea88186b31",
+        "scripts/prepare_codecov_report.py": "3e93208849b6a8a8b8f31525c7ce25461494f56796aad6c0aa92652bffd1e731",
+        "tests/unit/test_codecov_publication.py": "3d6efd798cac303f0104d84d6971f611c53c6f9bd2c7a42cb31b9e4456bda445"
+      },
+      "fixture_isolation": "The completed outer database contains exactly the 43 real application modules; fixture source remains in separate child measurements."
+    },
+    "full_test_collection": {
+      "status": "collected_then_executed_in_full_native_suite",
+      "tests": 266,
+      "is_test_pass": true,
+      "log_sha256": "406ccd3c22f9288276fc642c35546e6c3f8ac47c5654636b1c8a35e1d51a7a8e",
+      "earlier_collection_log_sha256": "5159f040064d338ccf430ce594f9a30eb9a35a1baeea38109581edce44014792"
+    },
+    "native_application_coverage": {
+      "status": "passed",
+      "exit_code": 0,
+      "tests_passed": 266,
+      "log_sha256": "406ccd3c22f9288276fc642c35546e6c3f8ac47c5654636b1c8a35e1d51a7a8e",
+      "implementation_sha256": {
+        ".github/workflows/ci.yml": "c3d99b0eb1bfefbc918219b85e335bd3b61b5697a6683dcdadb985ea88186b31",
+        "scripts/prepare_codecov_report.py": "3e93208849b6a8a8b8f31525c7ce25461494f56796aad6c0aa92652bffd1e731",
+        "tests/unit/test_codecov_publication.py": "3d6efd798cac303f0104d84d6971f611c53c6f9bd2c7a42cb31b9e4456bda445"
+      },
+      "totals": {
+        "covered_lines": 1816,
+        "num_statements": 1954,
+        "percent_covered": 89.57990115321252,
+        "percent_covered_display": "90",
+        "missing_lines": 138,
+        "excluded_lines": 13,
+        "percent_statements_covered": 92.93756397134084,
+        "percent_statements_covered_display": "93",
+        "num_branches": 474,
+        "num_partial_branches": 103,
+        "covered_branches": 359,
+        "missing_branches": 115,
+        "percent_branches_covered": 75.73839662447257,
+        "percent_branches_covered_display": "76"
+      },
+      "configured_files_reported": 43,
+      "dashboard_omission_preserved": true,
+      "synthetic_fixture_paths_present": false,
+      "completed_database_scope_and_serialization_receipt_sha256": "f48566f4d44923ab458a65dc84755947f17e280253a8b2e5d06bb81b6506c1e9",
+      "warning_retained": "The pre-existing module-not-measured warning at normal reporting is retained; no warning policy is changed."
+    },
+    "make_check": {
+      "status": "failed_missing_derived_materialization_input",
+      "exit_code": 2,
+      "tests_passed": 266,
+      "log_sha256": "97eeff67345700aaa53ff26284025f6a22ed662b4c734e5ee8406b11acfb73ca",
+      "implementation_sha256": {
+        ".github/workflows/ci.yml": "c3d99b0eb1bfefbc918219b85e335bd3b61b5697a6683dcdadb985ea88186b31",
+        "scripts/prepare_codecov_report.py": "3e93208849b6a8a8b8f31525c7ce25461494f56796aad6c0aa92652bffd1e731",
+        "tests/unit/test_codecov_publication.py": "3d6efd798cac303f0104d84d6971f611c53c6f9bd2c7a42cb31b9e4456bda445"
+      },
+      "failed_command": "uv run python scripts/materialize_distributional_equity.py --output reports/national-analysis/distributional-equity.json",
+      "missing_input": "data/derived/national-demand-cells.parquet",
+      "input_is_ignored_and_not_tracked": true,
+      "additional_missing_upstream_inputs": [
+        "data/derived/route-matrix.parquet",
+        "data/derived/sa2-demographic-allocation.parquet",
+        "data/derived/sa2-routing-points.parquet",
+        "data/derived/sa2-rurality.parquet",
+        "data/derived/sa2-deprivation.parquet"
+      ],
+      "data_substitution_or_gate_change": false,
+      "generated_owner_receipt_restoration_sha256": "60e6eb80c6d9e9abcb9f5c7050fd46ce0382a519e9b44b96066e00c600ee413e"
+    },
+    "exact_hosted_bandit": {
+      "command": "uv run bandit -c .bandit -q -r src scripts",
+      "version": "1.9.4",
+      "status": "passed_locally",
+      "exit_code": 0,
+      "log_sha256": "ba878d425840934adea138f9e6c2441d6550b37fbe57fe38584d4b8c2fb9e50f",
+      "implementation_sha256": "3e93208849b6a8a8b8f31525c7ce25461494f56796aad6c0aa92652bffd1e731",
+      "existing_configuration_unchanged": true,
+      "new_suppression_or_rule_exception": false,
+      "warnings": "Existing release_gate.py serialization-only comment warnings remain unchanged."
+    },
+    "scoped_static": {
+      "scoped-ruff-final": {
+        "exit_code": 0,
+        "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      "scoped-format-final": {
+        "exit_code": 0,
+        "log_sha256": "3bc53bf3e981a98a34a852e175bf9b77af841edea74fca595d9aedcbaf9a4938"
+      }
+    },
+    "benign_encoding_regressions": {
+      "encodings": [
+        "UTF-8",
+        "UTF-16",
+        "UTF-16 little endian with BOM",
+        "UTF-16 big endian with BOM"
+      ],
+      "inputs": "Valid native coverage XML and an empty DTD declaration only; no entities, expansion or external resources.",
+      "corrected_red": {
+        "failed": 3,
+        "passed": 5,
+        "log_sha256": "2a81e52ae5d8f0e33166cd14b397b3cab19a74cc3f58feddaaae8631d74cefff"
+      },
+      "green": "All eight new controls pass within the final 266-test native run.",
+      "initial_fixture_correction_receipt_sha256": "3384da60a581487af1215866c280f08b106ef013196f9317ae4c296da87bb3fd",
+      "initial_fixture_failure_log_sha256": "6adcd2f785df374e29ab8ade365e482def0156ad6e8430d0e1e94623c6f92c17"
+    },
+    "real_native_report_and_isolated_verifier": {
+      "status": "passed_locally_not_hosted",
+      "producer_exit_code": 0,
+      "producer_log_sha256": "7cff91552ace5fb60da082d3735feb91b3211399268499eff21a81d83c143dcb",
+      "verifier_exit_code": 0,
+      "verifier_log_sha256": "aae26b65315f466a67da33a33eeb80d9959ada2a71323d586cb47d30a5a39155",
+      "database_sha256": "83331baec900983cddee001faac18a2804c288074e753b82a232149f98ef30cf",
+      "native_json_sha256": "0fbee341d350bdfca766c4cfc06a67a82507f150a0bc60aaf6092898fc2b462f",
+      "native_xml_sha256": "d90d4240b5a8177850b48ac3365f5b32a0972a9f16fd7f30c70b8be16b407c2c",
+      "report_sha256": "7d07bf89094a103e6a0bd88733d336852a1bef78e53d28193a68f06091cff871",
+      "receipt_sha256": "fe7a7f9303c7bc72914142bb9482e566775992c6c5e0c8bc0851c1a8c03a5f2f",
+      "source_commit_for_unchanged_application_and_configuration": "8582bd90b23b4111617630d4e0448e077e18712e",
+      "source_files": 43,
+      "zero_executable_files": 2,
+      "run_identity": "Local validation placeholders 1/1 only; no actual GitHub run or provider upload. The hardened-parser implementation hashes are bound separately."
+    },
+    "complete_local_handover": {
+      "status": "incomplete_make_check_materialization_prerequisite",
+      "additional_individual_commands": "The original 20 passed commands remain dated history below; they were not redundantly repeated for this parser-only change.",
+      "aggregate_release_gate_invoked": false,
+      "full_handover_or_release_pass_claimed": false
+    },
+    "hosted_native": "pending_secure_parser_successor",
+    "provider_processing": "pending_secure_parser_successor",
+    "provider_issued_result": "pending_secure_parser_successor",
+    "receiving_default_branch": "pending",
+    "independent_review": "The separate final-byte source review and gate packet must accompany publication; no hosted acceptance is implied."
   },
   "release_boundary": "No new model, clinical, operational, licence, release, archive, journal or Space publication authority is claimed. CTW-100 remains active and its responsibilities are unchanged.",
   "source_draft_and_release_boundary": {
