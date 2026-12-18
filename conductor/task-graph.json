@@ -71,6 +71,11 @@
       "id": "CTW-100-publication-release-completion",
       "status": "active",
       "kind": "publication"
+    },
+    {
+      "id": "COV-010-source-bound-codecov-publication",
+      "status": "in_progress",
+      "kind": "software"
     }
   ],
   "edges": [
@@ -152,6 +157,11 @@
     {
       "from": "CTW-090-public-product-completeness",
       "to": "CTW-100-publication-release-completion",
+      "type": "requires"
+    },
+    {
+      "from": "SEC-020-harness-and-supply-chain-hardening",
+      "to": "COV-010-source-bound-codecov-publication",
       "type": "requires"
     }
   ]

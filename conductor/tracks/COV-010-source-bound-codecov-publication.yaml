@@ -1,0 +1,56 @@
+schema_version: "1.0.0"
+track_id: COV-010-source-bound-codecov-publication
+status: in_progress
+related_issue: https://github.com/edithatogo/repository-standards/issues/3
+objective: Publish only the verified measurement from the existing Python coverage producer.
+dependencies: [SEC-020-harness-and-supply-chain-hardening]
+claim_boundary: >-
+  This is a software measurement boundary. It does not change the model, public-data inputs,
+  licences, clinical or equity assumptions, release status, or CTW-100 publication responsibilities.
+acceptance:
+  - Preserve the native test commands, branch-aware 89 percent gate and dashboard omission.
+  - Bind every measured Python module to the actual tested Git commit and unchanged source bytes.
+  - Reconcile a fresh report with the same native database and its original XML line and branch states.
+  - Retain the complete configured source inventory, including zero-executable-line modules.
+  - Retain one numeric report and its source, configuration, lock, database and run receipt as an artifact.
+  - Submit only the verified numeric report to Codecov.
+  - Verify the exact same-run artifact and both file digests in a job without a source checkout.
+  - Keep the tokenless publisher read-only, with an empty enumeration directory and no file discovery.
+  - Preserve normal source, branch and pull-request attribution, same-repository safety and fail-on-error.
+  - Keep every native, model, governance, privacy, licence and release gate unchanged.
+  - Require actual hosted native, artifact, provider processing and issued-result evidence before qualification.
+verification_contract:
+  - Use ordinary synthetic test modules only for exporter and isolated verifier boundary regressions.
+  - Keep fixture measurement separate from the real application database and native coverage scope.
+  - Record focused boundary results separately from make check and the complete local handover gates.
+  - Run make check before a commit; a focused pass does not satisfy that requirement.
+  - Preserve failed, skipped, incomplete and historical evidence without promoting it to a current pass.
+  - Generate a receipt containing exact source and tool identities before source publication.
+ownership:
+  - Preserve PR241 action pins, PR255 runner hardening and PR256 publication-successor changes on integration.
+  - Leave SEC-021 and PR253 dependency reconciliation, other dependency candidates and their locks unchanged.
+  - Keep CTW-100 active and preserve its separate owner-controlled release and publication decisions.
+baseline:
+  source_commit: d5d728abf3482ec52c333bcb4900f136d89f802b
+  source_tree: 628116119b67886aff766d6d15d19c2e26517b9c
+  native_run: 49968438538
+  native_job: 154020528583
+  native_tests_passed: 183
+  native_combined_coverage_percent: 89.58
+  coverage_version: 7.15.1
+  status: historical_existing_producer_verified_no_current_provider_report
+candidate_verification:
+  focused_boundary: passed_75_cases_in_full_native_suite
+  native_tests_passed: 258
+  native_application_coverage: passed_89.58_percent_combined
+  real_native_report_and_isolated_verifier: passed_locally_no_provider_call
+  make_check: failed_missing_derived_materialization_input
+  make_check_hold: data/derived/national-demand-cells.parquet
+  complete_local_handover: incomplete_make_check_materialization_prerequisite
+  additional_handover_commands_passed: 20
+  data_substitution_or_gate_change: false
+  hosted_native: pending
+  provider_processing: pending
+  provider_issued_result: pending
+  receiving_default_branch: pending
+  qualifies_new_estate_scope: false
