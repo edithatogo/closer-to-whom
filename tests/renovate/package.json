@@ -1,0 +1,14 @@
+{
+  "name": "closer-to-whom-renovate-validation",
+  "private": true,
+  "description": "Native Renovate configuration and dependency policy validation",
+  "engines": {
+    "node": "^24.22.3"
+  },
+  "allowScripts": {
+    "re2": true
+  },
+  "dependencies": {
+    "renovate": "45.43.6"
+  }
+}

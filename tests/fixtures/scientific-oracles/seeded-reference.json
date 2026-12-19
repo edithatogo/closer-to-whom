@@ -1,0 +1,13 @@
+{
+  "classification": "synthetic",
+  "reference_method": "NumPy supplies only the registered Dirichlet stream. A separate scalar calculation uses utilities [1-x,x,0.4], Python stable sorting and math.fsum; it calls no production MCDA or VOI implementation.",
+  "numpy_version_at_registration": "2.5.1",
+  "weight_sample_encoding": "C-order IEEE-754 little-endian float64 bytes",
+  "weight_samples_f64le_sha256": "5b5271600fbe9588aee2fe4f8bd7adb581df59b1d55e55d6454c5b5b35218916",
+  "rank_counts": [[510, 112, 402], [514, 106, 404], [0, 806, 218]],
+  "expected_net_benefit": [0.5035023361397417, 0.49649766386025823, 0.4],
+  "evpi_per_decision": 0.24402022991534378,
+  "expected_opportunity_loss": [0.24402022991534378, 0.25102490219482726, 0.34752256605508547],
+  "evppi_four_quantile_bins": 0.24401557660539852,
+  "limitations": "This is a normative synthetic stream identity, not an empirical parameter distribution or Monte Carlo uncertainty interval. Floating-point summaries use declared tolerances; weight-stream bytes and rank counts must match exactly."
+}

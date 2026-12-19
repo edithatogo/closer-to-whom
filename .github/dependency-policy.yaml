@@ -48,6 +48,14 @@ ecosystems:
     automerge: false
     managers: [dockerfile, docker-compose]
     additional_manifests: [containers/huggingface.Dockerfile, compose.osrm.yaml]
+  npm:
+    manifest: tests/renovate/package.json
+    lockfile: tests/renovate/package-lock.json
+    owner: renovate
+    schedule: weekly
+    grouping: individual
+    automerge: false
+    managers: [npm]
 renovate_policy:
   schedule_source: central_preset
   minimum_release_age_source: central_security_presets

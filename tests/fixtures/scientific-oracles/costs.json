@@ -1,0 +1,55 @@
+{
+  "classification": "synthetic",
+  "rationale": "Invented rates and journeys test arithmetic only; no parameter is a national estimate.",
+  "rates": {
+    "vehicle_running_cost_per_km": 0.5,
+    "vehicle_broad_cost_per_km": 1.0,
+    "nta_reimbursement_per_km": 0.2,
+    "public_transport_fare_per_round_trip": 8.0,
+    "parking_cost_per_visit": 2.0,
+    "patient_time_value_per_hour": 20.0,
+    "companion_time_value_per_hour": 10.0,
+    "companion_probability": 0.5,
+    "provider_time_value_per_hour": 30.0,
+    "provider_vehicle_cost_per_km": 0.6
+  },
+  "journey": {
+    "one_way_km": 10.0,
+    "one_way_minutes": 15.0,
+    "visits": 3.0,
+    "course_on_site_minutes": 90.0,
+    "public_transport_share": 0.25,
+    "nta_eligible_share": 0.5,
+    "home_provider_round_trip_km": 20.0,
+    "home_provider_minutes": 60.0
+  },
+  "expected": {
+    "course_travel_km": 60.0,
+    "course_travel_minutes": 90.0,
+    "course_on_site_minutes": 90.0,
+    "patient_direct_cost_nzd": 33.0,
+    "payer_cost_nzd": 6.0,
+    "patient_whanau_cost_nzd": 102.0,
+    "provider_cost_nzd": 42.0,
+    "societal_cost_nzd": 150.0
+  },
+  "ledger_reference": {
+    "gross_financial_expense": 33.0,
+    "reimbursement": 50.0,
+    "recipient_net_balance": -17.0,
+    "resource_vehicle": 22.5,
+    "resource_provider": 42.0,
+    "declared_resource_total": 64.5,
+    "rationale": "The recipient's 33 expense less 50 credit is -17; adding payer outflow 50 restores 33. The declared resource subset 22.5+42=64.5 excludes the parallel 33 financial view and the transfer. Unknown provider resources leave only a 22.5 subtotal and no total."
+  },
+  "derivation": {
+    "vehicle": "60 km * 0.5 NZD/km * 0.75 = 22.5 NZD",
+    "fares": "3 visits * 8 NZD/return * 0.25 = 6 NZD",
+    "parking": "3 visits * 2 NZD/visit * 0.75 = 4.5 NZD",
+    "reimbursement": "60 km * 0.2 NZD/km * 0.5 = 6 NZD",
+    "time": "3 hours * 20 + 3 hours * 0.5 * 10 = 75 NZD",
+    "provider": "20 km * 0.6 + 1 hour * 30 = 42 NZD",
+    "household": "33 - 6 + 75 = 102 NZD",
+    "resource": "33 + 75 + 42 = 150 NZD; reimbursement is excluded"
+  }
+}

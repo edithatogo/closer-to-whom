@@ -1,0 +1,38 @@
+{
+  "additionalProperties": false,
+  "description": "One economic quantity; a missing amount is unknown and never an implicit zero.",
+  "properties": {
+    "accounting_type": {
+      "enum": [
+        "resource_cost",
+        "financial_expense",
+        "transfer"
+      ],
+      "title": "Accounting Type",
+      "type": "string"
+    },
+    "amount_nzd": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Amount Nzd"
+    },
+    "component_id": {
+      "minLength": 1,
+      "title": "Component Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "component_id",
+    "accounting_type",
+    "amount_nzd"
+  ],
+  "title": "CostComponent",
+  "type": "object"
+}

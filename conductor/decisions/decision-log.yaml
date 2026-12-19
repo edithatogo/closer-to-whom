@@ -438,3 +438,39 @@ decisions:
       necessary before numerical qualification; software tests and cross-report status checks
       alone cannot establish it. This is an implementation and transport correction under CTW-080g,
       not a model-parameter change, historical replay, replacement-freeze adoption or publication.
+  - id: DEC-043
+    date: 2026-12-19
+    status: accepted
+    decision: >-
+      Complete the bounded scientific method contracts with a distinct reimbursement transfer
+      ledger, explicit incomplete cost perspectives, direct projection of the existing frozen
+      clinical product constraints, a four-dimension source-bound candidate frontier, and
+      registered independent numerical oracles. Reject incomplete joins, invalid weights and
+      ambiguous route identities. Retain exact historical reports through separately labelled
+      compatibility recognition; require the current contracts for every new candidate output.
+      Evaluate the already retained candidate offline at a new exact analysis revision, without
+      modifying or adopting the historical scientific freeze.
+    rationale: >-
+      Metadata-only reimbursement, synthetic course profiles, proxy frontier dimensions and
+      repeatability checks did not satisfy the remaining method-level acceptance criteria.
+      Known product constraints can be projected without inventing complete courses. Existing
+      routing and cost evidence can support a limited vehicle-resource frontier, but missing
+      facility, staffing, time, capability and reimbursement uptake cannot be assigned zeros.
+      Independent references exposed silent demand loss and weighted-summary defects. Changed
+      analysis assumptions and software require a separate, source-bound candidate qualification.
+  - id: DEC-044
+    date: 2026-12-19
+    status: accepted
+    decision: >-
+      Install the native Renovate validator from a committed npm lock with package integrity
+      hashes, disabled general install scripts, and an explicit native regex-engine rebuild
+      whose binary must match its packaged SHA256 before loading. Upgrade the validation-only
+      runtime to Renovate 45.43.6 and Node 24.24.0 while retaining the existing dependency-policy
+      regression tests and scientific Python lock. Exclude only the generated npm lockfile
+      from spelling checks; retain all dependency integrity and security checks.
+    rationale: >-
+      A version-only npm installation left validator dependencies mutable. The compatible
+      upgrade reduces the audit from fifteen affected package entries to three, but upstream
+      Renovate/Yarn/cache version constraints still hold tar, glob and minimatch below the
+      fixed major versions. Record that failed audit and its owning dependency tracker without
+      unsafe overrides, a false clean-audit claim, or a security-control exemption.

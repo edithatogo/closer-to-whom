@@ -20,6 +20,7 @@ nav:
       - Travel and costs: methods/travel-and-costs.md
       - Resilience and outages: methods/resilience.md
       - Optimisation and MCDA: methods/optimisation-mcda.md
+      - Source-bound candidate frontier: methods/source-bound-frontier.md
       - Uncertainty and VOI: methods/uncertainty-voi.md
   - Governance:
       - Data and licence policy: data-governance.md
@@ -28,6 +29,7 @@ nav:
       - Threat model: threat-model.md
   - Operations:
       - Testing: operations/testing.md
+      - Independent scientific oracles: scientific-oracles.md
       - Accessibility review: operations/accessibility-review.md
       - Release candidate archive: operations/release-candidate-archive.md
       - Option A release plan: operations/option-a-release-plan.md
@@ -36,6 +38,7 @@ nav:
       - GitHub project and assurance: operations/github-project.md
       - Repository controls: operations/repository-controls.md
       - Scientific input restoration: operations/scientific-inputs.md
+      - Offline candidate qualification: offline-candidate-qualification.md
       - Data refresh: operations/data-refresh.md
       - National routing: operations/national-routing.md
       - National analysis receipts: operations/national-analysis-receipts.md

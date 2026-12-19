@@ -25,6 +25,8 @@ const mise = await native('modules/manager/mise/extract.js');
 const pyenv = await native('modules/manager/pyenv/extract.js');
 const dockerfile = await native('modules/manager/dockerfile/extract.js');
 const rustToolchain = await native('modules/manager/rust-toolchain/extract.js');
+const npm = await native('modules/manager/npm/extract/index.js');
+const { regexEngineStatus } = await native('util/regex.js');
 const { PypiDatasource } = await native('modules/datasource/pypi/index.js');
 const configText = await readFile('renovate.json', 'utf8');
 const config = JSON.parse(configText);
@@ -49,6 +51,11 @@ const policyFor = (dependency) => applyPackageRules({
   ...dependency,
   packageName: dependency.packageName ?? dependency.depName,
 }, 'consumer-test');
+
+test('native validation retains the RE2 regex engine', () => {
+  assert.equal(regexEngineStatus.type, 'available', 'Do not accept less accurate RegExp fallback');
+  observations.regex_engine = 're2';
+});
 
 test('the inherited schedule and all update types preserve explicit merge', async () => {
   assert.equal(effective.prHourlyLimit, 2);
@@ -164,6 +171,28 @@ test('PEP 621 extraction includes SciPy, dedicated groups and the existing uv lo
   assert.ok(names.includes('scipy'));
   if (text.includes('pytest-gremlins')) assert.ok(names.includes('pytest-gremlins'));
   observations.python = { manifest: 'pyproject.toml', lockfiles: extracted.lockFiles, dependencies: names };
+});
+
+test('native npm extraction covers the validator and its integrity lock', async () => {
+  const manifest = 'tests/renovate/package.json';
+  const lockfile = 'tests/renovate/package-lock.json';
+  const text = await readFile(manifest, 'utf8');
+  const extracted = await npm.extractPackageFile(text, manifest, {});
+  assert.ok(extracted);
+  assert.equal(extracted.managerData.npmLock, lockfile);
+  const dependency = extracted.deps.find((dep) => dep.depName === 'renovate');
+  assert.ok(dependency);
+  assert.equal(dependency.currentValue, observations.renovate_version);
+  const rule = await policyFor({ ...dependency, manager: 'npm', updateType: 'patch' });
+  assert.equal(rule.automerge, false);
+  assert.equal(rule.platformAutomerge, false);
+  const lockText = await readFile(lockfile, 'utf8');
+  observations.npm = {
+    manifest,
+    lockfile,
+    lockfile_sha256: createHash('sha256').update(lockText).digest('hex'),
+    version: dependency.currentValue,
+  };
 });
 
 test('the official PyPI datasource resolves the previously failed SciPy lookup', async () => {

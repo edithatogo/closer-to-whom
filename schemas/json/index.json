@@ -44,6 +44,16 @@
       "model": "ResearchDesign",
       "path": "ResearchDesign.schema.json",
       "title": "ResearchDesign"
+    },
+    {
+      "model": "CostComponent",
+      "path": "CostComponent.schema.json",
+      "title": "CostComponent"
+    },
+    {
+      "model": "CostSummary",
+      "path": "CostSummary.schema.json",
+      "title": "CostSummary"
     }
   ],
   "schema_version": "1.0.0"

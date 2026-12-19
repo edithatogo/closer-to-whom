@@ -1,0 +1,35 @@
+{
+  "claim_boundary": "Invented aggregate fixtures verify methods only; no national parameter, clinical conclusion or replacement freeze is established.",
+  "classification": "synthetic",
+  "evidence_grade": "synthetic_software_correctness_only",
+  "fixture_set_id": "CTW-080f-independent-oracles-v1",
+  "fixtures": [
+    {
+      "path": "aggregate.json",
+      "sha256": "f503e0a7f01eeadca674b6d4af7417a143220e9ea614cf38ac948bf1c0824ac7"
+    },
+    {
+      "path": "costs.json",
+      "sha256": "df32be3a8378f4dbc6c5b7f1b20f08ae6a67f1dc1fefd2c67f347fde7312e5f4"
+    },
+    {
+      "path": "decisions.json",
+      "sha256": "6fa5af6d45cbe692a26a4df5778be02ab1e5a0e1ae1d5726722a402e8024fb55"
+    },
+    {
+      "path": "seeded-reference.json",
+      "sha256": "c6b623b6629a1ea64d844484eab04907e29333e47322da09769f1247ecc133cd"
+    }
+  ],
+  "licence_state": "open",
+  "related_evidence_receipts": [
+    {
+      "kind": "retained_candidate_receiving_not_original_frozen_replay",
+      "path": "conductor/receipts/CTW-080g-candidate-receiving-2026-12-19.json",
+      "scope": "Registers existing hosted and retained candidate evidence separately from these synthetic checks. This is not a hosted run of the new oracle suite.",
+      "sha256": "3dca894d79a526227c4e995bec8c04c925dc285973c7e12f6d841c62e2335181"
+    }
+  ],
+  "schema_version": "1.0.0",
+  "source_id": "synthetic.parameter-fixture"
+}

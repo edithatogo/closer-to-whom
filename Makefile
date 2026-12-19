@@ -5,7 +5,7 @@ UV ?= uv
 SEED ?= 20260711
 OUT ?= artifacts/demo
 
-.PHONY: help bootstrap sync sync-locked lock generate format lint typecheck test test-fast contracts governance security docs build demo benchmark clean-room check verify full release-gate release archive clean repository-controls scientific-inputs
+.PHONY: help bootstrap sync sync-locked lock generate format lint typecheck test test-fast contracts governance security docs build demo benchmark clean-room check verify full release-gate release archive clean repository-controls scientific-inputs scientific-oracles
 
 help: ## Show available targets
 	@awk 'BEGIN {FS = ":.*## "; printf "Usage: make <target>\n\n"} /^[a-zA-Z0-9_-]+:.*## / {printf "  %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -47,6 +47,9 @@ typecheck: ## Run mypy and Pyright
 test-fast: ## Fast local unit and property tests
 	HYPOTHESIS_PROFILE=dev $(UV) run pytest -q --no-cov
 
+scientific-oracles: ## Check independent numerical references and retain exact fixture/source hashes
+	$(UV) run python -m scripts.check_scientific_oracles --receipt artifacts/scientific-oracle-receipt.json
+
 test: ## Full test suite with branch coverage gate
 	HYPOTHESIS_PROFILE=ci_extended $(UV) run pytest \
 		--cov=closer_to_whom --cov-branch --cov-report=term-missing --cov-fail-under=89
@@ -66,6 +69,7 @@ contracts: ## Validate schemas, assumptions, source registry, generated files, a
 	$(UV) run python scripts/check_governance_review.py
 	$(UV) run python scripts/check_national_analysis_receipt.py
 	$(UV) run python scripts/check_national_scientific_outputs.py
+	$(UV) run python -m scripts.check_scientific_oracles --receipt artifacts/scientific-oracle-receipt.json
 	$(UV) run python scripts/restore_scientific_inputs.py --check
 	$(UV) run python scripts/build_publication_licence_receipt.py
 	$(UV) run python scripts/materialize_treatment_delivery_scenarios.py --output reports/national-analysis/treatment-delivery-scenarios.json

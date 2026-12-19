@@ -328,3 +328,35 @@ assumptions:
     source_ids: [protocol.licensing]
     uncertainty: none
     rationale: Live payloads remain private unless redistribution and dashboard permissions are explicit.
+  - id: C04
+    domain: clinical
+    name: captured_product_constraints
+    value: separate_from_unestimated_full_course_resources
+    status: hard_constraint
+    source_ids: [protocol.clinical-safety, candidate.medsafe-herceptin-iv, candidate.medsafe-herceptin-sc, candidate.medsafe-phesgo, candidate.pharmac-schedule-trastuzumab-current, synthetic.clinical-fixture]
+    uncertainty: pathway_specific
+    rationale: Captured per-administration and observation constraints retain their conditions and source identities; they do not establish a national treatment mix, full-course visits, setting time, capability, or patient/provider travel. Synthetic course profiles remain separate.
+  - id: K06
+    domain: cost
+    name: incomplete_cost_perspectives_and_transfers
+    value: explicit_unknown_totals_and_non_additive_views
+    status: hard_constraint
+    source_ids: [candidate.ird-kilometre-rates, candidate.healthnz-nta, protocol.capacity]
+    uncertainty: structural
+    rationale: Reimbursement is a signed transfer, not an additional resource cost. Financial expenses and resource valuations are alternative non-additive views. Missing components remain null; the available national vehicle scenario covers one return journey per expected course without a full-course visit multiplier.
+  - id: O03
+    domain: optimisation
+    name: source_bound_candidate_frontier
+    value: access_worst_known_quintile_vehicle_resources_and_hypothetical_site_removal
+    status: method
+    source_ids: [candidate.nzdep2023, candidate.ird-kilometre-rates, protocol.capacity]
+    uncertainty: structural
+    rationale: Compare the declared candidate networks on the same keyed inputs, retaining all dominated alternatives and unknown deprivation. The resource dimension excludes unestimated facility, staffing, time and other transport costs. A dominating network is not a least-cost service design or an operational recommendation; one-site removals are undefined and excluded explicitly.
+  - id: R03
+    domain: reproducibility
+    name: independent_numerical_method_oracles
+    value: registered_synthetic_references_and_source_bound_receipts
+    status: method
+    source_ids: [protocol.architecture]
+    uncertainty: none
+    rationale: Hand-calculated and independently enumerated references verify numerical methods and invalid-input rejection. Fixture, implementation, runtime and hosted receipt hashes retain the evidence. These checks do not substitute for the missing original frozen inputs or establish empirical uncertainty.

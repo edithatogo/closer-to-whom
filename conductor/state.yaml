@@ -2,8 +2,8 @@ schema_version: "1.0.0"
 project_id: closer-to-whom
 updated_at: 2026-12-19
 version: "0.2.0"
-active_track: CTW-100-publication-release-completion
-phase: post_scientific_product_completeness_planned
+active_track: CTW-080-national-scientific-completeness
+phase: scientific_method_qualification
 software_status: upstream_compatibility_harness_verified
 model_status: historical_optimisation_unqualified_corrected_candidate_validated
 publication_status: published_free_static_space
@@ -24,6 +24,22 @@ operating_model:
   agent_output_is_approval: false
 next_tracks:
   - CTW-100-publication-release-completion
+current_method_followthrough:
+  status: local_implementation_verified_receiving_pending
+  local_receipt: conductor/receipts/CTW-080-method-local-verification-2026-12-19.json
+  historical_scientific_replay_passed: false
+  replacement_freeze_approved: false
+  original_four_inputs_recovered: false
+  source_product_constraints: captured_values_projected_without_complete_course_estimates
+  cost_perspectives: seven_distinct_ledgers_five_incomplete_perspectives
+  candidate_frontier: source_bound_four_dimensions_partial_vehicle_resources_only
+  independent_oracle_groups: 14
+  fixture_registry: tests/fixtures/scientific-oracles/registry.json
+  hosted_oracle_artifact: pending_new_source_revision
+  retained_candidate_qualification: pending_clean_committed_analysis_revision
+  native_validator: Renovate_45.43.6_Node_24.24.0_integrity_locked
+  npm_audit: three_upstream_affected_entries_one_high_two_moderate_unresolved
+  dependency_owner: https://github.com/edithatogo/closer-to-whom/issues/214
 external_dependencies:
   - protected credentials for future optional integrations and republication
   - optional cross-repository publication of prepared upstream proposals requires separate repository scope
@@ -34,8 +50,8 @@ verification_status:
   profile: quality_frontier_completed
   status: software_assurance_qualified_scientific_replay_held
   receipt: conductor/receipts/SEC-023-completion-2026-12-19.json
-  tests: 459
-  test_count_basis: actual_locked_all_tests_passed_without_coverage_current_matrix_alignment_repair
+  tests: 667
+  test_count_basis: actual_locked_full_method_integration_pytest_success
   test_count_is_pass: true
   make_check: failed_missing_four_original_frozen_scientific_inputs_before_materialization
   native_application_coverage: passed

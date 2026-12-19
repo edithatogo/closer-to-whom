@@ -11,6 +11,8 @@ claim_boundary: >-
 work_packages:
   - id: CTW-080a
     title: National treatment, delivery-setting, and capability-evidence scenarios
+    implementation_status: captured_product_projection_implemented_empirical_course_and_capability_scope_open
+    method_contract: current_v1_1_source_product_constraints_not_course_estimates
     acceptance:
       - Materialize IV, SC, PHESGO, hospital, satellite, community, home/mobile, and hybrid scenarios only where frozen evidence and clinical hard constraints permit.
       - Distinguish confirmed-current, plausible expansion, commissioning counterfactual, and exploratory infrastructure networks.
@@ -24,12 +26,18 @@ work_packages:
       - Preserve overlapping ethnicity, ecological interpretation, suppression, and unknown states.
   - id: CTW-080c
     title: Implied capacity, resource envelopes, and national cost perspectives
+    implementation_status: distinct_reimbursement_and_five_incomplete_perspectives_implemented
+    method_contract: current_v1_1_distinct_reimbursement_and_incomplete_perspectives
+    empirical_boundary: national_eligibility_uptake_and_full_resource_costs_remain_unestimated
     acceptance:
       - Materialize administrations, chair hours, active nursing hours, FTE-equivalent requirements, peak activity, and provider workload under transparent envelopes.
       - Keep implied requirements distinct from observed capacity and operational feasibility.
       - Separate patient, whanau, reimbursement, provider, and resource-cost ledgers and mark incomplete perspectives explicitly.
   - id: CTW-080d
     title: National optimisation, Pareto frontier, and resilience
+    implementation_status: source_bound_candidate_frontier_implemented_verification_in_progress
+    method_contract: current_v1_1_source_bound_partial_resource_frontier
+    empirical_boundary: vehicle_only_resource_dimension_does_not_establish_least_cost_service_design
     acceptance:
       - Materialize p-median, p-centre, maximal coverage, robust, and outage analyses where tractable.
       - Compare heuristic and exact solutions and report solver, gap, bound, runtime, and optimality status.
@@ -43,6 +51,9 @@ work_packages:
       - Evaluate feasible aggregate evidence questions before any future microdata escalation.
   - id: CTW-080f
     title: Scientific validation and regression coverage
+    implementation_status: fourteen_registered_independent_oracle_groups_hosted_receiving_pending
+    oracle_command: make scientific-oracles
+    fixture_registry: tests/fixtures/scientific-oracles/registry.json
     acceptance:
       - Add independent oracles for demand and assignment conservation, referential integrity, weighted summaries, costs, optimisation feasibility, and seeded MCDA/VOI reproducibility.
       - Validate scientific dimensions and claim boundaries, not only filenames.
@@ -67,6 +78,7 @@ work_packages:
       - Keep demand and facility matrix indices numeric, verify alignment and reported selections against independent keyed-input regressions, and complete corrected evaluation on the same retained inputs before qualifying optimisation results.
       - Accept a local NZDep workbook only when its regular-file bytes match the frozen SHA256; record verified local transport and exclude the raw workbook from common evidence artifacts.
       - Preserve failed-stage evidence and identify receiving exceptions explicitly; omit only .gitkeep placeholders from derived-input retention without relaxing scientific-file validation or synthesizing missing artifact members.
+      - Qualify changed analysis methods separately and offline against explicitly pinned completed-candidate and routing receipts, checking every retained member, producer revision, current clean commit, and active locked scientific runtime. Require all current method contracts, preserve the original replay guard, and retain outputs without adopting a new freeze.
 verification_contract:
   - Every new national report has a schema, deterministic generator, tests, source and assumption fingerprints, and an immutable receipt.
   - make check passes and the hosted analysis artifact independently validates.
