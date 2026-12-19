@@ -53,7 +53,7 @@ release, or close the wider security and testing work in issues
 [#187](https://github.com/edithatogo/closer-to-whom/issues/187) and
 [#188](https://github.com/edithatogo/closer-to-whom/issues/188).
 
-## SEC-022 receiving plan
+## SEC-022 implementation
 
 [Grouped Actions PR #260][receiver] succeeds [PR #241][previous-receiver], which Dependabot
 closed without merging. The four-file recovery patch retained in
@@ -84,12 +84,37 @@ checks. `make check` passed its test and schema stages before reaching the exist
 `data/derived/national-demand-cells.parquet` prerequisite. The [SEC-022 receipt][receipt] retains
 the full gate outcome and source/log hashes. Historical Codecov evidence remains unchanged.
 
-**Protected reception and fresh Scorecard evidence remain pending at preparation.** After the
-applicable protected checks and reception, retain the
-report's exact source SHA, engine version, timestamp, run/attempt and separate computation,
-SARIF-processing and public-publication outcomes in [#55][issue55]. Compare every check with the
-baseline, but do not attribute a delta solely to repository edits when the engine also changes.
-Keep an unavailable public result explicit with its actual retries and follow-up ownership.
+## Received verification: 19 December 2026
+
+PR #260 merged normally to `478f3cfec60d8a162b856ba4fc3fa9827a38525a`, with all seven required
+checks and 14 checks overall passing. Pages deployment was correctly skipped on the PR.
+The received tree `2535c27a53e99bf8209ee09c3ed51f789f3bb27e` matches the locally qualified tree.
+The signed GitHub merge retained zero mandatory human approvals and unchanged protections.
+
+[The fresh main-push scan][received-run], attempt 1, generated its report at
+`2026-12-19T08:26:28Z` using Scorecard `v5.7.0` at engine commit
+`d7552fb3cdc05e9f6426177d3328887304fce554`. Its source is exactly the received main revision.
+The overall score is **6.8/10**, a **0.0** delta. Maintained changed from **5 to 6**; the other
+17 check scores are unchanged. The engine changed from v5.5.0, so this comparison does not
+attribute the activity change solely to repository edits.
+
+Computation, artifact retention and GitHub SARIF processing all succeeded in
+[analysis job 155713496161][received-job]. The downloaded [artifact 17300213300][received-artifact]
+contains exactly `results.json` and `results.sarif`; its ZIP SHA-256 is
+`74775fa039d6e9d18c169b5ab386cff59ce0b57ff706066b15585eb0ee5ff189`.
+The receipt records both file hashes and the 30-day retention expiry of 18 January 2027.
+
+Public publication is independently verified: an HTTPS GET of the [public Scorecard API][public-api]
+returned **HTTP 200**, with the same source revision, report timestamp, engine, score and all
+18 checks as the downloaded artifact. The runner logs confirm that publication outputs were set
+but omit their values; the receipt does not invent an unobserved POST status or output value.
+The earlier permanent HTTP 400 rejection is resolved for this received scan.
+
+SEC-022 is complete for this bounded remediation. [The consolidated receipt][receipt] preserves
+both raw reports, all check deltas, official pin verification, local and hosted evidence and the
+public API verification. The residual decisions above remain applicable, with Maintained now 6.
+The existing missing derived-input gate, Codecov follow-up, scientific work and release acceptance
+retain their separate ownership. [Issue #55][issue55] is the reconciliation record for this delivery.
 
 ## Historical adjudication: July 2026
 
@@ -122,3 +147,8 @@ suppression rule and does not change scanner thresholds or branch protection.
 [security-policy]: https://github.com/edithatogo/closer-to-whom/blob/main/SECURITY.md
 
 [receipt]: https://github.com/edithatogo/closer-to-whom/blob/main/conductor/receipts/SEC-022-scorecard-remediation-2026-12-19.json
+
+[received-run]: https://github.com/edithatogo/closer-to-whom/actions/runs/50465170796
+[received-job]: https://github.com/edithatogo/closer-to-whom/actions/runs/50465170796/job/155713496161
+[received-artifact]: https://github.com/edithatogo/closer-to-whom/actions/runs/50465170796/artifacts/17300213300
+[public-api]: https://api.scorecard.dev/projects/github.com/edithatogo/closer-to-whom
