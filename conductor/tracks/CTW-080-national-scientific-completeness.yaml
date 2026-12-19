@@ -49,6 +49,10 @@ work_packages:
       - Register deterministic fixture and hosted-artifact hashes.
   - id: CTW-080g
     title: Frozen-input recovery and scientific replay
+    status: in_progress
+    evidence_receipts:
+      - conductor/receipts/CTW-080g-source-recovery-continuation-2026-12-19.json
+      - conductor/receipts/CTW-080g-matrix-alignment-2026-12-19.json
     acceptance:
       - Recover the four required scientific inputs from approved storage or deterministic reconstruction using their recorded sources, rights, and exact SHA256 identities.
       - Treat any new Stats NZ API capture as a separate acquisition with current attribution, terms evidence, and transformation notices; verify its bytes against the frozen source before using it for reconstruction.
@@ -58,6 +62,10 @@ work_packages:
       - Run the complete scientific make check chain with the recovered inputs and retain its source-bound result before claiming reproducibility.
       - Keep this dependency open when required inputs remain unavailable or fail identity checks, and document a permitted recovery location or the remaining storage gap.
       - Evaluate any changed source vintage in an isolated candidate workflow with exact source and output identities, both baseline and spatial matrices, all ten reports from one candidate input set, post-generation source and scientific checks, numeric and categorical comparisons, and an explicit unapproved replacement-freeze state.
+      - Reuse a retained routing candidate only with its exact verified inventory and an explicit producer-revision pin when analysis software differs; validate producer receipt hashes against that Git revision and keep historical data, reports, assumptions and runtime files unchanged.
+      - Keep demand and facility matrix indices numeric, verify alignment and reported selections against independent keyed-input regressions, and complete corrected evaluation on the same retained inputs before qualifying optimisation results.
+      - Accept a local NZDep workbook only when its regular-file bytes match the frozen SHA256; record verified local transport and exclude the raw workbook from common evidence artifacts.
+      - Preserve failed-stage evidence and identify receiving exceptions explicitly; omit only .gitkeep placeholders from derived-input retention without relaxing scientific-file validation or synthesizing missing artifact members.
 verification_contract:
   - Every new national report has a schema, deterministic generator, tests, source and assumption fingerprints, and an immutable receipt.
   - make check passes and the hosted analysis artifact independently validates.

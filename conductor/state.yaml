@@ -5,12 +5,15 @@ version: "0.2.0"
 active_track: CTW-100-publication-release-completion
 phase: post_scientific_product_completeness_planned
 software_status: upstream_compatibility_harness_verified
-model_status: national_aggregate_analysis_complete
+model_status: materialized_national_outputs_optimisation_requalification_pending
 publication_status: published_free_static_space
 current_claim_boundary: >-
-  The reviewed nine-report public aggregate analysis is published on a free static Space and tied to
-  verified GitHub and Space revisions. Candidate locations remain plausible, observed capacity and
-  operational feasibility remain unknown, and the site is not clinical guidance or a policy recommendation.
+  The existing public aggregate analysis remains published at its recorded revisions. A confirmed
+  optimisation-comparison matrix-index defect requires corrected same-input regeneration before
+  its exact, robust and derived-frontier results can be numerically requalified. The retained
+  December routing candidate has not completed scientific analysis and does not replace the
+  historical freeze. Candidate locations remain plausible; capacity and operational feasibility
+  remain unknown, and no result is clinical guidance or a policy recommendation.
 operating_model:
   type: single_person_repository
   human_authority: owner_only
@@ -30,22 +33,32 @@ verification_status:
   profile: quality_frontier_completed
   status: software_assurance_qualified_scientific_replay_held
   receipt: conductor/receipts/SEC-023-completion-2026-12-19.json
-  tests: 451
-  test_count_basis: historical_381_plus_70_new_cases_hosted_verification_pending
-  test_count_is_pass: false
-  make_check: not_completed_workspace_resource_failure
+  tests: 459
+  test_count_basis: actual_locked_all_tests_passed_without_coverage_current_matrix_alignment_repair
+  test_count_is_pass: true
+  make_check: failed_missing_four_original_frozen_scientific_inputs_before_materialization
   native_application_coverage: passed
-  hosted_receiving_checks: passed
-  hosted_source_revision: 3d5d65b12478eac52cb9c92283b5739bbbf48599
+  hosted_receiving_checks: passed_on_previous_main_current_repair_pending
+  hosted_source_revision: e9517c6b459a3630b7cbda59008bd97883994957
+  hosted_run_id: 50482810122
   dependency_receiving_revision: de880ea59e46939c7b3e67c03165e7ac6ee97906
   quality_testing: completed_and_received
   dependency_migration: received_renovate_single_version_updater
-  scientific_input_recovery: original_capture_identity_failed_candidate_evaluation_in_progress
-  frozen_source_verification: focused_regressions_passed_hosted_verification_pending
-  candidate_routing: implemented_hosted_execution_pending
-  candidate_analysis: implemented_hosted_execution_pending
+  scientific_input_recovery: original_four_inputs_unavailable_retained_candidate_replay_pending
+  frozen_source_verification: received_on_e951_historical_identity_checks_unchanged
+  candidate_routing: materialized_retained_and_verified_not_frozen_replay
+  candidate_routing_run: 50482930265
+  candidate_routing_artifact: 17307419607
+  candidate_analysis: failed_at_nzdep_http403_corrected_local_source_replay_pending
+  exact_nzdep_workbook: recovered_local_cache_sha256_matches_frozen_source
+  matrix_alignment_repair: implemented_two_targeted_regressions_passed
+  replay_transport_tests_passed: 33
+  current_repair_full_verification: local_tests_and_contracts_passed_hosted_verification_pending
+  original_scientific_input_gate: failed_closed_before_report_writes
   source_recovery_receipt: conductor/receipts/CTW-080g-source-recovery-continuation-2026-12-19.json
+  matrix_alignment_receipt: conductor/receipts/CTW-080g-matrix-alignment-2026-12-19.json
   native_combined_coverage_percent: 89.74
+  native_coverage_source_revision: e9517c6b459a3630b7cbda59008bd97883994957
   focused_repository_controls_tests_passed: 34
 historical_verification_status_before_sec_023:
   profile: scorecard_remediation_received

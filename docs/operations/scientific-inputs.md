@@ -185,3 +185,103 @@ preserved alongside explicit candidate provenance and qualification notices.
 This candidate evaluation does not run or pass the original frozen-input `make check` path.
 No replacement freeze is approved by the workflow, and issue #116 remains open until its
 recorded acceptance is resolved.
+
+## Retained candidate and matrix-alignment repair
+
+The [candidate run on 19 December 2026](https://github.com/edithatogo/closer-to-whom/actions/runs/50482930265)
+used producer revision `e9517c6b459a3630b7cbda59008bd97883994957`. It completed the
+population and geography stages, the pinned OSRM graph, 43,947 baseline routes
+(2,313 origins by 19 sites), and 601,312 spatial-sensitivity routes
+(31,648 origins by 19 sites). Census stratifiers also completed. The scientific
+stage then received HTTP 403 for the NZDep workbook, before deprivation, rurality,
+national demand or any of the ten national reports were generated. The overall
+candidate analysis therefore failed; successful routing does not qualify national science.
+
+The retained artifact is `17307419607`, 46,764,451 bytes, with ZIP SHA256
+`23d3ccd9a4fa3bd2788c7c1f705ed775489820919674a71310729acef3dc5a4d`.
+Receiving verified the archive and all 359 files listed in its routing receipt.
+The two matrix identities are:
+
+| Candidate input | SHA256 |
+| --- | --- |
+| `inputs/route-matrix.parquet` | `bec11ec6c472b42e611606f941ca0ae8245399a9abc04cccfb283250b1f22ceb` |
+| `inputs/route-matrix-spatial-sensitivity.parquet` | `47a42fbff4cf2bfae0515f364b9bf07a8da3e90b16e56fad5f2243437aeec487` |
+
+The failed scientific receipt listed one empty `partial-inputs/.gitkeep` placeholder
+that Actions omitted under its default hidden-file policy. Record that exception
+without reconstructing a file and pretending it was downloaded. Retention now
+excludes only `.gitkeep` from derived-input copies; scientific-file hash checks and
+the upload policy remain unchanged.
+
+The exact NZDep workbook survived in the existing local source cache. Its
+122,773 bytes match SHA256
+`9a7392a72f6412399ce44fc4d7ae84fd816514f31e4eb03327d298407d1b0f2a`.
+Recovery required no network request, credential or access workaround. Keep this
+raw workbook in approved private storage and outside common evidence artifacts.
+It is one recovered source workbook, not recovery of the four missing historical Parquets.
+
+### Correct matrix ordering before qualifying exact results
+
+In `materialize_optimisation_comparison.py`, replacing string IDs with integer
+indices preserved the string column type. Sorting those replacements placed index
+`10` before `2`, then reshaping paired route rows with differently ordered demand
+weights and facility labels. Both axes now use `replace_strict` with an explicit
+`UInt32` result. Solver algorithms, model parameters and historical source identities
+are unchanged.
+
+Two regressions use reversed 12-by-12 keyed inputs with distinct costs and
+nonuniform weights. One checks every reconstructed cell and axis; the other
+recomputes reported exact, coverage, robust and frontier values directly by input
+IDs. Before correction, 140 of 144 fixture cells were misplaced and the reported
+one-site label was `site-04` rather than `site-02`. These are synthetic software
+findings, not estimates of a national effect. Both regressions pass after correction.
+
+An independent synthetic check of the unmodified core loader at 2,313 by 19 dimensions found
+zero minute or kilometre alignment mismatches. The same permutation pattern was
+not found in other national generators, and none consumes the comparison report.
+Static-Space builders and manuscript packaging do include it downstream. Existing
+comparison-derived results require numerical requalification; the audit is not a
+general certification of other scientific outputs.
+
+Source hashes and a passing cross-report status cannot detect this internal
+misinterpretation of correctly hashed input bytes. Preserve the retained inputs,
+run the corrected analysis, and quantify effects on those same inputs. Do not infer
+missing historical values or adopt a new freeze from the result.
+
+### Resume without rebuilding routing
+
+Run from a committed analysis revision containing both the matrix correction and
+the replay transport changes. The helper executes native generators from `HEAD`
+in a detached worktree; uncommitted generator changes are not used. Select the
+verified retained artifact and a fresh output directory:
+
+```bash
+CTW_CANDIDATE=/path/to/verified/retained-candidate
+CTW_NZDEP=/private/path/NZDep2023_WgtAvSA2.xlsx
+uv run --locked --no-sync python scripts/replay_scientific_input_candidate.py \
+  --candidate-dir "$CTW_CANDIDATE" \
+  --output "$CTW_CANDIDATE/scientific-replay-corrected" \
+  --routing-source-revision e9517c6b459a3630b7cbda59008bd97883994957 \
+  --nzdep-workbook "$CTW_NZDEP"
+```
+
+Without the explicit producer pin, differing source revisions still fail. With it,
+the full 40-hex revision must match the routing receipt, and every protected receipt
+hash is checked against that Git revision. Historical `data/public`, `reports`,
+`assumptions`, `uv.lock`, `pyproject.toml` and `compose.osrm.yaml` must remain unchanged.
+Conductor records may describe the later software revision; all current tracked
+files are snapshotted and verified before and after execution. Receipts distinguish
+`routing_source_revision` from `analysis_source_revision` and `source_revision`.
+
+The local workbook must be a regular, nonsymlink file with the exact approved hash
+before copying, and the copy is verified again. Its source capture records verified
+local transport without claiming an HTTP retrieval. The raw workbook remains in
+the temporary worktree and is excluded from retained outputs.
+
+The integrated local suite passed 459 tests and 35 subtests without coverage
+measurement. The final `make check` passed Conductor coherence and the pre-generation
+contracts, then stopped at the four missing original Parquets before any scientific
+materializer wrote reports. It did not pass the complete scientific check. Hosted
+verification of this repair and the corrected candidate analysis remain pending.
+DEC-042 and `conductor/receipts/CTW-080g-matrix-alignment-2026-12-19.json` record this
+implementation correction within the existing CTW-080g work package and issue #116.
