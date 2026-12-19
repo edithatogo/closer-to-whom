@@ -1,6 +1,20 @@
 schema_version: "1.0.0"
-policy_id: SEC-020e
+policy_id: SEC-023-dependency-ownership
+supersedes: SEC-020e
 authoritative_update_system: dependabot
+target_update_system: renovate
+migration:
+  status: awaiting_hosted_coverage
+  issue: https://github.com/edithatogo/closer-to-whom/issues/187
+  dashboard: https://github.com/edithatogo/closer-to-whom/issues/214
+  central_preset: github>edithatogo/renovate-config
+  reviewed_preset_revision: c16e72dbc29f0df4a06b2ea7094ebb5e3b539970
+  dependabot_config_retained: true
+  required_before_retirement:
+    - Native Renovate configuration and effective-policy validation pass on the receiving revision.
+    - Hosted Renovate detects Python manifests and uv.lock, Docker manifests, and every immutable Action reference.
+    - The receiving Dependency Dashboard has no unresolved package lookup or configuration errors.
+    - Record the exact receiving revision and provider evidence before removing Dependabot version-update configuration.
 ecosystems:
   python:
     manifest: pyproject.toml
@@ -9,23 +23,46 @@ ecosystems:
     schedule: weekly
     grouping: python-runtime
     automerge: false
+    target_managers: [pep621, pip_requirements]
+    additional_manifests: [containers/uv-requirements.txt]
   github-actions:
     manifest: .github/workflows
     owner: dependabot
     schedule: weekly
     grouping: actions
     automerge: false
+    target_managers: [github-actions]
+    target_grouping: github-actions
   docker:
     manifest: Dockerfile
     owner: dependabot
     schedule: weekly
-    grouping: docker
+    grouping: individual
     automerge: false
+    target_managers: [dockerfile, docker-compose]
+    additional_manifests: [containers/huggingface.Dockerfile, compose.osrm.yaml]
+renovate_policy:
+  schedule_source: central_preset
+  minimum_release_age_source: central_security_presets
+  automerge: false
+  platform_automerge: false
+  preserve_manifest_ranges: true
+  lockfile_maintenance: true
+  immutable_action_pins: true
+  allowed_python_series: "3.14"
+  rust_channel: stable
+  runtime_managers: [mise, pyenv, rust-toolchain]
+  runtime_manifests: [mise.toml, .python-version, rust-toolchain.toml]
 security_requirements:
   - pip-audit remains a required hosted check
   - Bandit remains a required hosted check
   - immutable GitHub Action commit references remain mandatory
   - every update must pass the protected Python 3.14 CI path
+  - GitHub vulnerability alerts and independent security scanning remain enabled
 boundaries:
-  - No second dependency-update bot is configured.
+  - Dependabot remains the declared authority while Renovate replacement coverage is qualified.
+  - Parallel updater configuration is a temporary migration state, not completed single-bot ownership.
+  - Remove Dependabot version-update configuration only after the receiving evidence above is retained.
+  - Removing version-update configuration does not disable GitHub vulnerability alerts or security scanning.
+  - Python 3.15 requires separate wheel-availability and compatibility qualification.
   - Manual upgrades remain allowed when accompanied by lockfile and verification evidence.

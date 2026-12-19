@@ -5,7 +5,7 @@ UV ?= uv
 SEED ?= 20260711
 OUT ?= artifacts/demo
 
-.PHONY: help bootstrap sync sync-locked lock generate format lint typecheck test test-fast contracts governance security docs build demo benchmark clean-room check verify full release-gate release archive clean
+.PHONY: help bootstrap sync sync-locked lock generate format lint typecheck test test-fast contracts governance security docs build demo benchmark clean-room check verify full release-gate release archive clean repository-controls scientific-inputs
 
 help: ## Show available targets
 	@awk 'BEGIN {FS = ":.*## "; printf "Usage: make <target>\n\n"} /^[a-zA-Z0-9_-]+:.*## / {printf "  %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -60,6 +60,7 @@ contracts: ## Validate schemas, assumptions, source registry, generated files, a
 	$(UV) run python scripts/check_source_receipts.py
 	$(UV) run python scripts/check_service_census_capabilities.py
 	$(UV) run python scripts/check_input_freeze.py
+	$(UV) run python scripts/restore_scientific_inputs.py --manifest-only
 	$(UV) run python scripts/check_clinical_review_receipt.py
 	$(UV) run python scripts/check_clinical_pathway_evidence.py
 	$(UV) run python scripts/check_governance_review.py
@@ -127,6 +128,12 @@ clean-room: ## Build/install/reproduce in an isolated environment
 	$(UV) run python scripts/clean_room_verify.py
 
 check: lint typecheck test-fast contracts governance ## Run the fast local quality and governance gate
+
+repository-controls: ## Verify live GitHub controls, or a recent complete SNAPSHOT, and retain drift evidence
+	$(UV) run python scripts/check_repository_controls.py $(if $(SNAPSHOT),--snapshot "$(SNAPSHOT)",)
+
+scientific-inputs: ## Verify scientific inputs, or restore a verified frozen SOURCE bundle without overwrite
+	$(UV) run python scripts/restore_scientific_inputs.py $(if $(SOURCE),--source "$(SOURCE)",--check)
 
 verify: generate lint typecheck test contracts governance docs build demo ## Run the local publication-oriented verification set
 	$(UV) run python scripts/release_gate.py --profile local

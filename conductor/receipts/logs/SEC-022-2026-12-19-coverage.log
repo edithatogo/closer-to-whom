@@ -1,0 +1,68 @@
+........................................................................ [ 25%]
+........................................................................ [ 51%]
+........................................................................ [ 77%]
+................................................................/tmp/ctw-scorecard55-venv/lib/python3.14/site-packages/coverage/inorout.py:577: CoverageWarning: Module closer_to_whom was previously imported, but not measured (module-not-measured); see https://coverage.readthedocs.io/en/7.15.1/messages.html#warning-module-not-measured
+  self.warn(msg, slug="module-not-measured")
+                                              [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.11-final-0 _______________
+
+Name                                                     Stmts   Miss Branch BrPart  Cover   Missing
+----------------------------------------------------------------------------------------------------
+src/closer_to_whom/__main__.py                               2      2      0      0     0%   3-5
+src/closer_to_whom/accel/jax_backend.py                     43      4      4      2    87%   40-41, 81, 97
+src/closer_to_whom/accel/jax_psa.py                         42      2      0      0    95%   96-97
+src/closer_to_whom/assignment.py                            19      2     10      2    86%   32, 37
+src/closer_to_whom/capacity.py                              25      3      8      3    82%   29, 31, 53
+src/closer_to_whom/cli.py                                  134     31     40     15    70%   48, 64, 89, 100, 110, 121, 134, 146, 157, 160, 164->166, 180, 183, 202, 204-217, 223-226
+src/closer_to_whom/contracts.py                             51      1     12      1    97%   99->101, 159
+src/closer_to_whom/costs.py                                 44      1      6      1    96%   35
+src/closer_to_whom/demand.py                                53      5     22      5    87%   55, 73, 79, 92, 94
+src/closer_to_whom/equity.py                                31      1      8      1    95%   18
+src/closer_to_whom/integrations/adoption.py                  8      1      4      1    83%   20
+src/closer_to_whom/integrations/capabilities.py             19      2      0      0    89%   24-25
+src/closer_to_whom/integrations/healthpoint.py              31      1      8      1    95%   32
+src/closer_to_whom/integrations/sourceright_adapter.py      15      2      4      2    79%   19, 21
+src/closer_to_whom/integrations/voiage_adapter.py           17      0      6      2    91%   19->25, 21->25
+src/closer_to_whom/io.py                                    22      0      2      1    96%   49->51
+src/closer_to_whom/mcda.py                                  57      4     14      4    89%   32, 34, 53, 77
+src/closer_to_whom/models.py                               163      2     20      2    98%   54, 224
+src/closer_to_whom/optimisation.py                         117      6     42      6    92%   36, 38, 40, 44, 119, 187
+src/closer_to_whom/optimisation_highs.py                    61      6     18      6    85%   38, 41, 43, 45, 47, 91
+src/closer_to_whom/osrm.py                                  76     14     26      7    77%   26, 31-36, 51, 53, 57, 64, 66, 80, 82
+src/closer_to_whom/registry.py                              35      4     12      4    83%   34, 36, 45, 79
+src/closer_to_whom/resilience.py                            32      4     20      4    85%   30, 32, 34, 41
+src/closer_to_whom/routing.py                               79      6     18      4    90%   29, 39, 49, 106, 143, 145
+src/closer_to_whom/simulation.py                            71      3     20      2    95%   26, 64, 168
+src/closer_to_whom/source_fetch.py                          76      2     12      1    97%   109, 124
+src/closer_to_whom/uncertainty.py                          113     15     44     11    81%   45, 59, 66, 80-82, 84-86, 92, 104, 107, 131, 167, 171
+src/closer_to_whom/validation.py                            38      1      4      2    93%   77, 98->106
+src/closer_to_whom/voi.py                                   98     13     36     13    81%   39, 41, 82, 84, 87, 99, 101, 117, 119, 121, 140, 181, 185
+----------------------------------------------------------------------------------------------------
+TOTAL                                                     1954    138    474    103    90%
+
+14 files skipped due to complete coverage.
+Coverage XML written to file coverage.xml
+Required test coverage of 89% reached. Total coverage: 89.58%
+============================= slowest 20 durations =============================
+0.48s call     tests/unit/test_codecov_publication.py::test_export_rejects_numeric_forgeries_and_untyped_measurements[line_past_end]
+0.45s call     tests/test_jax_psa.py::test_jax_differential_when_available
+0.39s call     tests/property/test_properties.py::test_haversine_symmetry
+0.37s call     tests/property/test_properties.py::test_course_burden_nonnegative_and_monotone
+0.34s call     tests/integration/test_demo_pipeline.py::test_demo_pipeline_and_reproducibility
+0.26s setup    tests/unit/test_codecov_publication.py::test_export_refuses_changed_or_incomplete_measurement[branch]
+0.24s call     tests/fuzz/test_fuzz_models.py::test_model_fuzz_target_accepts_arbitrary_bytes
+0.23s call     tests/contract/test_repository_contracts.py::test_machine_readable_contracts
+0.22s call     tests/unit/test_codecov_publication.py::test_real_database_preserves_partial_missed_and_empty_files
+0.21s call     tests/unit/test_contracts.py::test_table_fingerprint_is_sort_stable
+0.20s call     tests/unit/test_codecov_publication.py::test_real_cli_matches_the_direct_export_and_emits_only_bound_outputs
+0.17s call     tests/unit/test_codecov_publication.py::test_export_reconciles_actual_native_xml_with_the_same_database[total]
+0.16s setup    tests/unit/test_codecov_publication.py::test_export_reconciles_actual_native_xml_with_the_same_database[omitted_class]
+0.15s setup    tests/unit/test_codecov_publication.py::test_export_reconciles_actual_native_xml_with_the_same_database[line]
+0.15s call     tests/smoke/test_cli.py::test_cli_schema_and_demo
+0.15s setup    tests/unit/test_codecov_publication.py::test_actual_inline_verifier_accepts_only_the_data_bundle
+0.15s call     tests/unit/test_codecov_publication.py::test_actual_inline_verifier_accepts_only_the_data_bundle
+0.15s setup    tests/unit/test_codecov_publication.py::test_export_binds_the_tested_commit_and_a_separate_new_destination
+0.15s setup    tests/unit/test_codecov_publication.py::test_export_closes_version_database_on_success_and_failure[True]
+0.15s setup    tests/unit/test_codecov_publication.py::test_export_reconciles_actual_native_xml_with_the_same_database[extra_class]
+280 passed, 35 subtests passed in 20.37s

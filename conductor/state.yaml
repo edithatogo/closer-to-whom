@@ -1,6 +1,6 @@
 schema_version: "1.0.0"
 project_id: closer-to-whom
-updated_at: 2026-08-03
+updated_at: 2026-12-19
 version: "0.2.0"
 active_track: CTW-100-publication-release-completion
 phase: post_scientific_product_completeness_planned
@@ -27,11 +27,56 @@ external_dependencies:
   - source-backed probability distributions are required before empirical national PSA or monetary VOI
   - author disclosures and authenticated journal submission remain human-controlled publication actions
 verification_status:
+  profile: quality_frontier_candidate
+  status: local_software_checks_passed_scientific_input_hold
+  receipt: conductor/receipts/SEC-023-quality-frontier-local-2026-12-19.json
+  tests: 381
+  test_count_basis: actual_full_locked_pytest_success
+  test_count_is_pass: true
+  make_check: failed_missing_frozen_scientific_inputs
+  native_application_coverage: passed
+  hosted_receiving_checks: pending
+  scientific_input_recovery: no_exact_payload_recovered_from_accessible_retained_sources
+  native_combined_coverage_percent: 89.74
+  focused_repository_controls_tests_passed: 34
+historical_verification_status_before_sec_023:
+  profile: scorecard_remediation_received
+  status: received_with_existing_data_prerequisite_hold
+  receipt: conductor/receipts/SEC-022-scorecard-remediation-2026-12-19.json
+  tests: 280
+  test_count_basis: actual_full_locked_pytest_success
+  test_count_is_pass: true
+  focused_workflow_tests_passed: 15
+  focused_workflow_subtests_passed: 35
+  make_check: failed_missing_derived_materialization_input
+  native_application_coverage: passed
+  native_combined_coverage_percent: 89.58
+  hosted_receiving_checks: passed
+  post_merge_scorecard: passed
+  scorecard_source_revision: 478f3cfec60d8a162b856ba4fc3fa9827a38525a
+  scorecard_engine: v5.7.0
+  scorecard_score: 6.8
+  public_scorecard_publication: verified_current_report_via_http_200
+historical_verification_status_before_sec_022:
+  profile: coverage_publication_candidate
+  status: incomplete
+  receipt: conductor/receipts/COV-010-source-bound-codecov-publication.json
+  tests: 266
+  test_count_basis: actual_full_locked_pytest_success
+  test_count_is_pass: true
+  focused_boundary_tests_passed: 83
+  make_check: failed_missing_derived_materialization_input
+  native_application_coverage: passed
+  native_combined_coverage_percent: 89.58
+  complete_local_handover: incomplete_make_check_materialization_prerequisite
+  hosted_native_and_provider: pending_secure_parser_successor
+historical_verification_status_before_cov_010:
+  source_snapshot: d5d728abf3482ec52c333bcb4900f136d89f802b
   profile: local
   status: passed
   receipt: release/verification-receipt.json
   coverage: 89.43
-  tests: 179
+  tests: 183
   optional_not_run:
     - Docker container health check
     - Mojo canary

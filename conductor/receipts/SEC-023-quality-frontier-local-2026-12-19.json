@@ -1,0 +1,254 @@
+{
+  "additional_non_data_gates": [
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--no-sync",
+        "python",
+        "scripts/check_microdata_voi_decision.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.069
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--no-sync",
+        "python",
+        "scripts/check_publication_gate.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.067
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--no-sync",
+        "python",
+        "scripts/check_upstream_compatibility.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.253
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--no-sync",
+        "python",
+        "scripts/check_generated_files.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.598
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--no-sync",
+        "python",
+        "scripts/check_lockfile_portability.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.069
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--no-sync",
+        "python",
+        "scripts/check_version_consistency.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.044
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--no-sync",
+        "python",
+        "scripts/check_workflows.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.096
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--no-sync",
+        "python",
+        "scripts/check_workflow_hardening.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.1
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--no-sync",
+        "python",
+        "scripts/check_claim_boundaries.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.04
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--no-sync",
+        "python",
+        "scripts/check_privacy_and_licences.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.214
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--no-sync",
+        "python",
+        "scripts/publication_readiness.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.146
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--no-sync",
+        "python",
+        "scripts/secret_scan.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.184
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--no-sync",
+        "bandit",
+        "-c",
+        ".bandit",
+        "-q",
+        "-r",
+        "src",
+        "scripts"
+      ],
+      "exit_code": 0,
+      "seconds": 1.03
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--no-sync",
+        "mkdocs",
+        "build",
+        "--strict",
+        "--site-dir",
+        "/tmp/ctw-docs-check"
+      ],
+      "exit_code": 0,
+      "seconds": 1.319
+    }
+  ],
+  "basis_commit": "5f7b084732382f3e887f6295044b7aab46a5877c",
+  "claim_boundary": "Software and repository-policy evidence. Full scientific regeneration, a release, and hosted candidate acceptance remain separate; incomplete or unavailable evidence is not a pass.",
+  "client_timezone": "Australia/Brisbane",
+  "coverage_publication": {
+    "authentication": "short_lived_oidc",
+    "baseline_provider_report": "complete_for_5f7b084732382f3e887f6295044b7aab46a5877c",
+    "hosted_candidate_verification": "pending",
+    "permission_scope": "isolated_data_only_publisher",
+    "static_credentials_added": false
+  },
+  "dependency_migration": {
+    "central_preset": "github>edithatogo/renovate-config",
+    "dependabot_retired": false,
+    "executable_action_revisions_changed": false,
+    "native_hosted_validation": "pending"
+  },
+  "logs_sha256": {
+    "integrated-additional-gates.log": "c082d5a8d7191b56a4b212995a4fd8b5b3bcaf56b2d923126e491ff76cf34147",
+    "integrated-make-check.log": "09814103152b927495f98c7d225fa35251478b46ff9a449158fe52af67340080",
+    "integrated-native-coverage.log": "e12e5fa5497861fe91f54fbdd69a4f5f5cbff78ba405a7a522140663867ede32"
+  },
+  "make_check": {
+    "command": [
+      "make",
+      "check"
+    ],
+    "exit_code": 2,
+    "log": "integrated-make-check.log",
+    "seconds": 45.016
+  },
+  "native_tests": {
+    "combined_coverage_percent": 89.74,
+    "coverage_floor": 89,
+    "measurement": "native coverage.py lines and branches",
+    "passed": 381,
+    "subtests_passed": 35
+  },
+  "receiving_pull_request": "https://github.com/edithatogo/closer-to-whom/pull/206",
+  "repository_controls": {
+    "complete_authenticated_observation": "passed",
+    "mandatory_human_approvals": 0,
+    "observation_sha256": "64e70e4adc31c6bc6d8b6fb85f84381892f3876c782f20d2b7ca17ca484abc1e",
+    "policy_sha256": "678d5120dba288cf95bbc173b9463af8d9c4a215202ab6799cc95eaac533a754",
+    "public_observation": "unverified_hidden_fields",
+    "ruleset_changed": false
+  },
+  "reviewed_on": "2026-12-19",
+  "schema_version": "1.0.0",
+  "scientific_inputs": {
+    "follow_up": "https://github.com/edithatogo/closer-to-whom/issues/116",
+    "gate_removed": false,
+    "hashes_changed": false,
+    "inputs_installed": false,
+    "manifest": "data/public/scientific-inputs-manifest.json",
+    "missing_files": [
+      "national-demand-cells.parquet",
+      "route-matrix.parquet",
+      "sa2-ethnicity.parquet",
+      "sa2-vehicle-access.parquet"
+    ],
+    "status": "not_recovered"
+  },
+  "status": "locally_verified_software_candidate_with_scientific_input_hold",
+  "tool_versions": {
+    "PyYAML": "6.0.3",
+    "bandit": "1.9.4",
+    "coverage": "7.15.1",
+    "hypothesis": "6.156.6",
+    "mypy": "2.3.0",
+    "pyright": "1.1.411",
+    "pytest": "9.1.1",
+    "ruff": "0.15.21"
+  },
+  "track": "SEC-023-solo-maintainer-quality-context"
+}

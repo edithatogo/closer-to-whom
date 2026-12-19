@@ -1,0 +1,28 @@
+schema_version: "1.0.0"
+track_id: SEC-023-solo-maintainer-quality-context
+status: in_progress
+github_issue: https://github.com/edithatogo/closer-to-whom/issues/187
+objective: Complete observable repository controls, dependency ownership, and authenticated coverage acceptance.
+dependencies: [SEC-020-harness-and-supply-chain-hardening, SEC-022-scorecard-remediation]
+claim_boundary: >-
+  Repository assurance does not qualify scientific inputs or a release. Preserve the active CTW-100
+  publication track, zero mandatory human approvals, existing branch protection and source rights.
+acceptance:
+  - Link one canonical agent, contribution, and security contract to the live sole-maintainer controls.
+  - Provide one read-only command that validates repository settings and records source-bound drift evidence.
+  - Treat unavailable or incomplete settings observations as unverified rather than passing.
+  - Preserve strict required checks, conversation resolution, no bypass actors, and force/deletion blocking.
+  - Inherit the central Renovate preset while retaining explicit local review and runtime policies.
+  - Verify healthy Python, Docker, and immutable Actions update coverage before removing duplicate version updates.
+  - Preserve vulnerability alerts and independent dependency/security scanning.
+  - Authenticate Codecov using short-lived OIDC only in the isolated data-only publisher job.
+  - Preserve the native 89 percent coverage gate, exact artifact verification, and source attribution.
+  - Verify actual provider processing and a result for the measured commit before coverage qualification.
+  - Restore scientific check inputs only from approved sources with their recorded identities and rights.
+verification_contract:
+  - Use focused boundary regressions for settings drift, dependency ownership, and publisher privileges.
+  - Run locked Python 3.14 lint, types, coverage, and make check before committing.
+  - Record absent data and unavailable external services explicitly without bypassing a gate.
+  - Require ordinary protected pull-request checks and verify the received default branch.
+  - Retain source identities, tool versions, results, hashes, and reconciliation evidence.
+  - Reconcile issues 186, 187, and 188 only against completed acceptance or justified applicability decisions.

@@ -1,0 +1,1194 @@
+{
+  "schema_version": "1.0.0",
+  "track_id": "SEC-022-scorecard-remediation",
+  "reviewed_on": "2026-12-19",
+  "canonical_issue": "https://github.com/edithatogo/repository-standards/issues/55",
+  "receiving_pull_request": "https://github.com/edithatogo/closer-to-whom/pull/260",
+  "source_base": "9919a371476aba3381a893ee6af92664c22ef222",
+  "received_main_before_change": "15d4f30869be545f03ebd76ca686ac42f3872d0e",
+  "status": "completed_for_scorecard_scope_with_existing_data_prerequisite_hold",
+  "source_received": true,
+  "baseline": {
+    "source": {
+      "workflow_run": 49968438277,
+      "attempt": 2,
+      "job": 155177985413,
+      "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/49968438277/attempts/2",
+      "raw_json_extracted_from_job_log": true
+    },
+    "observed": {
+      "workflow_conclusion": "success",
+      "calculation": "success",
+      "github_sarif_upload": "success",
+      "public_scorecard_publication": "failed",
+      "publication_attempts": 4,
+      "publication_http_status": 400,
+      "publication_error": "workflow verification failed: imposter commit: 1ad29ea4a422cce9a242a9fae469541dcd08addc does not belong to github/codeql-action/upload-sarif"
+    },
+    "raw_scorecard_report": {
+      "date": "2026-12-18T13:44:38Z",
+      "repo": {
+        "name": "github.com/edithatogo/closer-to-whom",
+        "commit": "d5d728abf3482ec52c333bcb4900f136d89f802b"
+      },
+      "scorecard": {
+        "version": "v5.5.0",
+        "commit": "c395761df6afe1a69e476bc60a013a94bcbc153f"
+      },
+      "score": 6.8,
+      "checks": [
+        {
+          "details": null,
+          "score": 0,
+          "reason": "Found 0/23 approved changesets -- score normalized to 0",
+          "name": "Code-Review",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#code-review",
+            "short": "Determines if the project requires human code review before pull requests (aka merge requests) are merged."
+          }
+        },
+        {
+          "details": null,
+          "score": 5,
+          "reason": "6 commit(s) and 0 issue activity found in the last 90 days -- score normalized to 5",
+          "name": "Maintained",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#maintained",
+            "short": "Determines if the project is \"actively maintained\"."
+          }
+        },
+        {
+          "details": null,
+          "score": 10,
+          "reason": "no binaries found in the repo",
+          "name": "Binary-Artifacts",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#binary-artifacts",
+            "short": "Determines if the project has generated executable (binary) artifacts in the source repository."
+          }
+        },
+        {
+          "details": [
+            "Info: security policy file detected: SECURITY.md:1",
+            "Info: Found linked content: SECURITY.md:1",
+            "Info: Found disclosure, vulnerability, and/or timelines in security policy: SECURITY.md:1",
+            "Info: Found text in security policy: SECURITY.md:1"
+          ],
+          "score": 10,
+          "reason": "security policy file detected",
+          "name": "Security-Policy",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#security-policy",
+            "short": "Determines if the project has published a security policy."
+          }
+        },
+        {
+          "details": [
+            "Info: detected update tool: Dependabot: .github/dependabot.yml:1",
+            "Info: detected update tool: RenovateBot: renovate.json:1"
+          ],
+          "score": 10,
+          "reason": "update tool detected",
+          "name": "Dependency-Update-Tool",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#dependency-update-tool",
+            "short": "Determines if the project uses a dependency update tool."
+          }
+        },
+        {
+          "details": null,
+          "score": 10,
+          "reason": "no dangerous workflow patterns detected",
+          "name": "Dangerous-Workflow",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#dangerous-workflow",
+            "short": "Determines if the project's GitHub Action workflows avoid dangerous patterns."
+          }
+        },
+        {
+          "details": [
+            "Info: jobLevel 'contents' permission set to 'read': .github/workflows/dashboard.yml:19",
+            "Info: jobLevel 'contents' permission set to 'read': .github/workflows/dependency-review.yml:19",
+            "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/release.yml:16",
+            "Info: jobLevel 'contents' permission set to 'read': .github/workflows/scorecard.yml:19",
+            "Info: jobLevel 'contents' permission set to 'read': .github/workflows/security.yml:46",
+            "Info: jobLevel 'contents' permission set to 'read': .github/workflows/supply-chain.yml:20",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/ci.yml:8",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/clean-room.yml:4",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/contract-compatibility.yml:4",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/contracts.yml:39",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/dashboard.yml:10",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/dependency-review.yml:4",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/docs.yml:10",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/ecosystem-drift.yml:9",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/fuzz.yml:10",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/manuscript.yml:4",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/mojo-canary.yml:7",
+            "Info: topLevel 'actions' permission set to 'read': .github/workflows/national-analysis.yml:17",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/national-analysis.yml:18",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/national-routing.yml:17",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/nightly.yml:7",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/privacy-secrets.yml:13",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/publish-space.yml:11",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/release.yml:7",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/reproducibility.yml:9",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/scorecard.yml:10",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/security.yml:10",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/source-stats-nz-population.yml:24",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/space-monitor.yml:9",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/supply-chain.yml:4",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/upstream-watch.yml:7"
+          ],
+          "score": 10,
+          "reason": "GitHub workflow tokens follow principle of least privilege",
+          "name": "Token-Permissions",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#token-permissions",
+            "short": "Determines if the project's workflows follow the principle of least privilege."
+          }
+        },
+        {
+          "details": [
+            "Warn: no GitHub/GitLab publishing workflow detected."
+          ],
+          "score": -1,
+          "reason": "packaging workflow not detected",
+          "name": "Packaging",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#packaging",
+            "short": "Determines if the project is published as a package that others can easily download, install, easily update, and uninstall."
+          }
+        },
+        {
+          "details": [
+            "Info:  67 out of  67 GitHub-owned GitHubAction dependencies pinned",
+            "Info:  26 out of  26 third-party GitHubAction dependencies pinned",
+            "Info:   3 out of   3 containerImage dependencies pinned",
+            "Info:   3 out of   3 pipCommand dependencies pinned"
+          ],
+          "score": 10,
+          "reason": "all dependencies are pinned",
+          "name": "Pinned-Dependencies",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#pinned-dependencies",
+            "short": "Determines if the project has declared and pinned the dependencies of its build process."
+          }
+        },
+        {
+          "details": null,
+          "score": 0,
+          "reason": "no effort to earn an OpenSSF best practices badge detected",
+          "name": "CII-Best-Practices",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#cii-best-practices",
+            "short": "Determines if the project has an OpenSSF (formerly CII) Best Practices Badge."
+          }
+        },
+        {
+          "details": null,
+          "score": 10,
+          "reason": "0 existing vulnerabilities detected",
+          "name": "Vulnerabilities",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#vulnerabilities",
+            "short": "Determines if the project has open, known unfixed vulnerabilities."
+          }
+        },
+        {
+          "details": [
+            "Info: SAST configuration detected: CodeQL",
+            "Info: all commits (30) are checked with a SAST tool"
+          ],
+          "score": 10,
+          "reason": "SAST tool is run on all commits",
+          "name": "SAST",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#sast",
+            "short": "Determines if the project uses static code analysis."
+          }
+        },
+        {
+          "details": [
+            "Info: project has a license file: LICENSE:0",
+            "Info: FSF or OSI recognized license: MIT License: LICENSE:0"
+          ],
+          "score": 10,
+          "reason": "license file detected",
+          "name": "License",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#license",
+            "short": "Determines if the project has defined a license."
+          }
+        },
+        {
+          "details": [
+            "Warn: release artifact v0.2.0-rc.1 not signed: https://api.github.com/repos/edithatogo/closer-to-whom/releases/368434496",
+            "Warn: release artifact v0.2.0-rc.1 does not have provenance: https://api.github.com/repos/edithatogo/closer-to-whom/releases/368434496"
+          ],
+          "score": 0,
+          "reason": "Project has not signed or included provenance with any releases.",
+          "name": "Signed-Releases",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#signed-releases",
+            "short": "Determines if the project cryptographically signs release artifacts."
+          }
+        },
+        {
+          "details": [
+            "Warn: no fuzzer integrations found"
+          ],
+          "score": 0,
+          "reason": "project is not fuzzed",
+          "name": "Fuzzing",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#fuzzing",
+            "short": "Determines if the project uses fuzzing."
+          }
+        },
+        {
+          "details": [
+            "Info: 'allow deletion' disabled on branch 'main'",
+            "Info: 'force pushes' disabled on branch 'main'",
+            "Info: 'branch protection settings apply to administrators' is required to merge on branch 'main'",
+            "Info: 'stale review dismissal' is required to merge on branch 'main'",
+            "Warn: branch 'main' does not require approvers",
+            "Warn: codeowners review is not required on branch 'main'",
+            "Warn: 'last push approval' is disabled on branch 'main'",
+            "Info: 'up-to-date branches' is required to merge on branch 'main'",
+            "Info: status check found to merge onto on branch 'main'",
+            "Info: PRs are required in order to make changes on branch 'main'"
+          ],
+          "score": 4,
+          "reason": "branch protection is not maximal on development and all release branches",
+          "name": "Branch-Protection",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#branch-protection",
+            "short": "Determines if the default and release branches are protected with GitHub's branch protection settings."
+          }
+        },
+        {
+          "details": [
+            "Info: found contributions from: rare insights"
+          ],
+          "score": 3,
+          "reason": "project has 1 contributing companies or organizations -- score normalized to 3",
+          "name": "Contributors",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#contributors",
+            "short": "Determines if the project has a set of contributors from multiple organizations (e.g., companies)."
+          }
+        },
+        {
+          "details": null,
+          "score": 10,
+          "reason": "30 out of 30 merged PRs checked by a CI test -- score normalized to 10",
+          "name": "CI-Tests",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#ci-tests",
+            "short": "Determines if the project runs tests before pull requests are merged."
+          }
+        }
+      ],
+      "metadata": null
+    },
+    "durable_receipt": "https://github.com/edithatogo/repository-standards/issues/55#issuecomment-7842274395"
+  },
+  "upstream_revisions": [
+    {
+      "repository": "actions/setup-python",
+      "sha": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+      "url": "https://github.com/actions/setup-python/commit/6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+      "verification": {
+        "verified": true,
+        "reason": "valid"
+      },
+      "commit_date": "2026-10-22T02:33:06Z",
+      "title": "Cache upgrade to 6.3.0 (#1370)"
+    },
+    {
+      "repository": "astral-sh/setup-uv",
+      "sha": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "url": "https://github.com/astral-sh/setup-uv/commit/36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "verification": {
+        "verified": true,
+        "reason": "valid"
+      },
+      "commit_date": "2026-12-02T10:40:15Z",
+      "title": "Respect the mirror setting when selecting the version manifest (#1164)"
+    },
+    {
+      "repository": "actions/upload-artifact",
+      "sha": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "url": "https://github.com/actions/upload-artifact/commit/cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "verification": {
+        "verified": true,
+        "reason": "valid"
+      },
+      "commit_date": "2026-10-07T10:00:52Z",
+      "title": "Merge pull request #822 from actions/tunc-d-prepare-upload-v7-0-2"
+    },
+    {
+      "repository": "anchore/sbom-action",
+      "sha": "dfcb83b97731532d72be422cbc51ee64adb6fd56",
+      "url": "https://github.com/anchore/sbom-action/commit/dfcb83b97731532d72be422cbc51ee64adb6fd56",
+      "verification": {
+        "verified": true,
+        "reason": "valid"
+      },
+      "commit_date": "2026-11-23T22:26:46Z",
+      "title": "chore(deps-dev): bump prettier from 3.8.5 to 3.10.1 (#786)"
+    },
+    {
+      "repository": "actions/dependency-review-action",
+      "sha": "bbc44d14a204704ccc493733616cd1e93a0321ec",
+      "url": "https://github.com/actions/dependency-review-action/commit/bbc44d14a204704ccc493733616cd1e93a0321ec",
+      "verification": {
+        "verified": true,
+        "reason": "valid"
+      },
+      "commit_date": "2026-11-17T22:02:12Z",
+      "title": "Merge pull request #1188 from actions/v501"
+    },
+    {
+      "repository": "actions/deploy-pages",
+      "sha": "368f82528645a54fb793d4d04e342629a3f51346",
+      "url": "https://github.com/actions/deploy-pages/commit/368f82528645a54fb793d4d04e342629a3f51346",
+      "verification": {
+        "verified": true,
+        "reason": "valid"
+      },
+      "commit_date": "2026-09-01T21:29:43Z",
+      "title": "Merge pull request #444 from actions/yoannchaudet-deployment-polling-backoff"
+    },
+    {
+      "repository": "softprops/action-gh-release",
+      "sha": "b8fc24e13ab96efed5a0dd7ec0e96411a26065e3",
+      "url": "https://github.com/softprops/action-gh-release/commit/b8fc24e13ab96efed5a0dd7ec0e96411a26065e3",
+      "verification": {
+        "verified": true,
+        "reason": "valid"
+      },
+      "commit_date": "2026-12-17T04:16:25Z",
+      "title": "test: cover replacement uploads interrupted before and after commit (#921)"
+    },
+    {
+      "repository": "ossf/scorecard-action",
+      "sha": "23f22cd43608bae7a1f1fa2603d7314dee9538a5",
+      "url": "https://github.com/ossf/scorecard-action/commit/23f22cd43608bae7a1f1fa2603d7314dee9538a5",
+      "verification": {
+        "verified": true,
+        "reason": "valid"
+      },
+      "commit_date": "2026-11-19T05:07:51Z",
+      "title": ":seedling: Bump action tag for v2.6.0 release (#1749)"
+    },
+    {
+      "repository": "github/codeql-action",
+      "sha": "ae92842b0e1a71cb1096410484456aebdbfe6541",
+      "url": "https://github.com/github/codeql-action/commit/ae92842b0e1a71cb1096410484456aebdbfe6541",
+      "verification": {
+        "verified": true,
+        "reason": "valid"
+      },
+      "commit_date": "2026-12-15T17:34:35Z",
+      "title": "Merge pull request #4379 from github/dependabot/npm_and_yarn/multi-cf27f061a1"
+    }
+  ],
+  "local_verification": {
+    "python": "3.14.11",
+    "tools": {
+      "ruff": "0.15.21",
+      "pytest": "9.1.1",
+      "PyYAML": "6.0.3",
+      "coverage": "7.15.1",
+      "mypy": "2.3.0",
+      "pyright": "1.1.411"
+    },
+    "tests_collected": 280,
+    "tests_passed": 280,
+    "subtests_passed": 35,
+    "focused_workflow_tests_passed": 15,
+    "focused_workflow_subtests_passed": 35,
+    "application_combined_coverage_percent": 89.58,
+    "coverage_floor_percent": 89,
+    "make_check": {
+      "command": [
+        "make",
+        "check"
+      ],
+      "exit_code": 2,
+      "duration_seconds": 43.61,
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "thread_limit": 2
+    },
+    "make_check_failure": {
+      "stage": "contracts",
+      "script": "scripts/materialize_distributional_equity.py",
+      "reason": "missing frozen derived input data/derived/national-demand-cells.parquet",
+      "existing_hold": true,
+      "prior_receipt": "conductor/receipts/COV-010-source-bound-codecov-publication.json",
+      "no_substituted_inputs": true
+    },
+    "additional_checks": [
+      {
+        "name": "coverage",
+        "command": [
+          "uv",
+          "run",
+          "--locked",
+          "--no-sync",
+          "pytest",
+          "-q",
+          "--cov=closer_to_whom",
+          "--cov-report=xml",
+          "--cov-report=term-missing",
+          "--cov-fail-under=89"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 22.27
+      },
+      {
+        "name": "workflow-contracts",
+        "command": [
+          "uv",
+          "run",
+          "--locked",
+          "--no-sync",
+          "python",
+          "scripts/check_workflows.py"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 0.09
+      },
+      {
+        "name": "workflow-hardening",
+        "command": [
+          "uv",
+          "run",
+          "--locked",
+          "--no-sync",
+          "python",
+          "scripts/check_workflow_hardening.py"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 0.1
+      },
+      {
+        "name": "conductor-coherence",
+        "command": [
+          "uv",
+          "run",
+          "--locked",
+          "--no-sync",
+          "python",
+          "scripts/check_conductor_coherence.py"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 2.27
+      },
+      {
+        "name": "format",
+        "command": [
+          "uv",
+          "run",
+          "--locked",
+          "--no-sync",
+          "ruff",
+          "format",
+          "--check",
+          "src",
+          "tests",
+          "scripts"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 0.03
+      },
+      {
+        "name": "governance",
+        "command": [
+          "make",
+          "governance"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 0.3
+      }
+    ],
+    "review": "independent four-file code and publisher review found no blocking findings",
+    "logs": [
+      {
+        "path": "conductor/receipts/logs/SEC-022-2026-12-19-make-check.log",
+        "sha256": "5d08f84f942985a2e51766b55e57da134e55a3e5d3b2d585ac20e72a75b9f754"
+      },
+      {
+        "path": "conductor/receipts/logs/SEC-022-2026-12-19-coverage.log",
+        "sha256": "2a6382697612cf61da15365d451b40665a70e31c60d51d6d4fd37fea43122bae"
+      }
+    ]
+  },
+  "source_sha256": {
+    ".github/workflows/scorecard.yml": "61c103e527e25741daa3c1498c9d1cc48fc2b21387202292831e19ffc569284e",
+    ".github/workflows/security.yml": "c03de566ef5e24844019b888c2dcc04a068870b1267f0ad4e7af9c9fb0e29271",
+    "scripts/check_workflow_hardening.py": "4653f0aa297e057e4bb0ca766a52b7cbc6b0d4c56b318ce02e682bd78eee8735",
+    "tests/unit/test_workflow_hardening.py": "f8fd10765ad38dcadf83c8196708a42cce3cba294ecba5089de0c35c71baa4d1",
+    "conductor/state.yaml": "7fdea794a66f4d1a45b9ff1e5749acbe652c7b2083c30eb19cfc51200b456717",
+    "conductor/task-graph.json": "219070de575a3ebe1747e7094d3c930e303a9670db7376e7b0c15b7cee92070f",
+    "conductor/decisions/decision-log.yaml": "475cfd1da3a6206187312b5c8cf129263cd1661fcc0229a8d4a1f80368a2b274",
+    "conductor/tracks/SEC-022-scorecard-remediation.yaml": "d26768be83b4a4ccdeed2d173e51d4d2b5be8898aa58f8e9808e683208e57a25",
+    "docs/operations/scorecard-adjudication.md": "414f9f40b8aac1c4272baea1f5986139997f07f1cbf9c394362e9b4efc9e8c87"
+  },
+  "controls": {
+    "required_human_approvals": 0,
+    "bypass_actors": [],
+    "protections_unchanged": true,
+    "free_public_runners_only": true,
+    "permanent_publication_rejection_fails": true,
+    "transient_publication_outage_may_warn": true,
+    "artifact_retention_days": 30,
+    "raw_formats": [
+      "results.json",
+      "results.sarif"
+    ],
+    "new_release_or_registry_publication": false
+  },
+  "receiving_evidence": {
+    "status": "verified",
+    "source_revision": "478f3cfec60d8a162b856ba4fc3fa9827a38525a",
+    "source_tree": "2535c27a53e99bf8209ee09c3ed51f789f3bb27e",
+    "merge_method": "ordinary_squash",
+    "merge_commit_signature_verified": true,
+    "required_checks": [
+      "full",
+      "test-matrix (3.14)",
+      "contracts",
+      "review",
+      "python-audit",
+      "codeql",
+      "CodeQL"
+    ],
+    "candidate_checks": [
+      {
+        "name": "Publish validated Python coverage",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50464975390/job/155713272023"
+      },
+      {
+        "name": "deploy",
+        "conclusion": "skipped",
+        "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50464975387/job/155713052871"
+      },
+      {
+        "name": "CodeQL",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/closer-to-whom/runs/155713044322"
+      },
+      {
+        "name": "test-matrix (3.14)",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50464975390/job/155712858988"
+      },
+      {
+        "name": "python-audit",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50464975476/job/155712858915"
+      },
+      {
+        "name": "generated-and-schema-contracts",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50464975357/job/155712858867"
+      },
+      {
+        "name": "full",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50464975390/job/155712858791"
+      },
+      {
+        "name": "contracts",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50464975386/job/155712858770"
+      },
+      {
+        "name": "codeql",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50464975476/job/155712858759"
+      },
+      {
+        "name": "render",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50464975438/job/155712858751"
+      },
+      {
+        "name": "build-smoke",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50464975356/job/155712858660"
+      },
+      {
+        "name": "model-fuzz",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50464975350/job/155712858444"
+      },
+      {
+        "name": "build",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50464975387/job/155712858260"
+      },
+      {
+        "name": "review",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50464975345/job/155712858233"
+      },
+      {
+        "name": "privacy-and-secrets",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50464975348/job/155712858109"
+      }
+    ],
+    "scan": {
+      "run_id": 50465170796,
+      "attempt": 1,
+      "job_id": 155713496161,
+      "trigger": "push",
+      "ref": "refs/heads/main",
+      "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50465170796",
+      "calculation": "success",
+      "artifact_retention": "success",
+      "github_sarif_upload_and_processing": "success",
+      "public_publication": "verified_current_report_via_public_api",
+      "native_output_values": "not printed by runner; not inferred"
+    },
+    "raw_scorecard_report": {
+      "date": "2026-12-19T08:26:28Z",
+      "repo": {
+        "name": "github.com/edithatogo/closer-to-whom",
+        "commit": "478f3cfec60d8a162b856ba4fc3fa9827a38525a"
+      },
+      "scorecard": {
+        "version": "v5.7.0",
+        "commit": "d7552fb3cdc05e9f6426177d3328887304fce554"
+      },
+      "score": 6.8,
+      "checks": [
+        {
+          "details": null,
+          "score": 0,
+          "reason": "Found 0/22 approved changesets -- score normalized to 0",
+          "name": "Code-Review",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#code-review",
+            "short": "Determines if the project requires human code review before pull requests (aka merge requests) are merged."
+          }
+        },
+        {
+          "details": [
+            "Info: detected update tool: Dependabot: .github/dependabot.yml:1",
+            "Info: detected update tool: RenovateBot: renovate.json:1"
+          ],
+          "score": 10,
+          "reason": "update tool detected",
+          "name": "Dependency-Update-Tool",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#dependency-update-tool",
+            "short": "Determines if the project uses a dependency update tool."
+          }
+        },
+        {
+          "details": [
+            "Info: security policy file detected: SECURITY.md:1",
+            "Info: Found linked content: SECURITY.md:1",
+            "Info: Found disclosure, vulnerability, and/or timelines in security policy: SECURITY.md:1",
+            "Info: Found text in security policy: SECURITY.md:1"
+          ],
+          "score": 10,
+          "reason": "security policy file detected",
+          "name": "Security-Policy",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#security-policy",
+            "short": "Determines if the project has published a security policy."
+          }
+        },
+        {
+          "details": null,
+          "score": 6,
+          "reason": "8 commit(s) and 0 issue activity found in the last 90 days -- score normalized to 6",
+          "name": "Maintained",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#maintained",
+            "short": "Determines if the project is \"actively maintained\"."
+          }
+        },
+        {
+          "details": null,
+          "score": 10,
+          "reason": "no binaries found in the repo",
+          "name": "Binary-Artifacts",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#binary-artifacts",
+            "short": "Determines if the project has generated executable (binary) artifacts in the source repository."
+          }
+        },
+        {
+          "details": [
+            "Info: jobLevel 'contents' permission set to 'read': .github/workflows/ci.yml:116",
+            "Info: jobLevel 'contents' permission set to 'read': .github/workflows/dashboard.yml:19",
+            "Info: jobLevel 'contents' permission set to 'read': .github/workflows/dependency-review.yml:19",
+            "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/release.yml:16",
+            "Info: jobLevel 'contents' permission set to 'read': .github/workflows/scorecard.yml:19",
+            "Info: jobLevel 'contents' permission set to 'read': .github/workflows/security.yml:48",
+            "Info: jobLevel 'contents' permission set to 'read': .github/workflows/supply-chain.yml:20",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/ci.yml:8",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/clean-room.yml:4",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/contract-compatibility.yml:4",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/contracts.yml:39",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/dashboard.yml:10",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/dependency-review.yml:4",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/docs.yml:10",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/ecosystem-drift.yml:9",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/fuzz.yml:10",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/manuscript.yml:4",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/mojo-canary.yml:7",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/national-analysis.yml:18",
+            "Info: topLevel 'actions' permission set to 'read': .github/workflows/national-analysis.yml:17",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/national-routing.yml:17",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/nightly.yml:7",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/privacy-secrets.yml:13",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/publish-space.yml:11",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/release.yml:7",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/reproducibility.yml:9",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/scorecard.yml:10",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/security.yml:10",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/source-stats-nz-population.yml:24",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/space-monitor.yml:9",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/supply-chain.yml:4",
+            "Info: topLevel 'contents' permission set to 'read': .github/workflows/upstream-watch.yml:7"
+          ],
+          "score": 10,
+          "reason": "GitHub workflow tokens follow principle of least privilege",
+          "name": "Token-Permissions",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#token-permissions",
+            "short": "Determines if the project's workflows follow the principle of least privilege."
+          }
+        },
+        {
+          "details": null,
+          "score": 10,
+          "reason": "no dangerous workflow patterns detected",
+          "name": "Dangerous-Workflow",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#dangerous-workflow",
+            "short": "Determines if the project's GitHub Action workflows avoid dangerous patterns."
+          }
+        },
+        {
+          "details": [
+            "Info:  71 out of  71 GitHub-owned GitHubAction dependencies pinned",
+            "Info:  27 out of  27 third-party GitHubAction dependencies pinned",
+            "Info:   3 out of   3 pipCommand dependencies pinned",
+            "Info:   3 out of   3 containerImage dependencies pinned"
+          ],
+          "score": 10,
+          "reason": "all dependencies are pinned",
+          "name": "Pinned-Dependencies",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#pinned-dependencies",
+            "short": "Determines if the project has declared and pinned the dependencies of its build process."
+          }
+        },
+        {
+          "details": [
+            "Warn: no GitHub/GitLab publishing workflow detected."
+          ],
+          "score": -1,
+          "reason": "packaging workflow not detected",
+          "name": "Packaging",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#packaging",
+            "short": "Determines if the project is published as a package that others can easily download, install, easily update, and uninstall."
+          }
+        },
+        {
+          "details": [
+            "Info: project has a license file: LICENSE:0",
+            "Info: FSF or OSI recognized license: MIT License: LICENSE:0"
+          ],
+          "score": 10,
+          "reason": "license file detected",
+          "name": "License",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#license",
+            "short": "Determines if the project has defined a license."
+          }
+        },
+        {
+          "details": null,
+          "score": 0,
+          "reason": "no effort to earn an OpenSSF best practices badge detected",
+          "name": "CII-Best-Practices",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#cii-best-practices",
+            "short": "Determines if the project has an OpenSSF (formerly CII) Best Practices Badge."
+          }
+        },
+        {
+          "details": null,
+          "score": 10,
+          "reason": "0 existing vulnerabilities detected",
+          "name": "Vulnerabilities",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#vulnerabilities",
+            "short": "Determines if the project has open, known unfixed vulnerabilities."
+          }
+        },
+        {
+          "details": [
+            "Warn: release artifact v0.2.0-rc.1 not signed: https://api.github.com/repos/edithatogo/closer-to-whom/releases/368434496",
+            "Warn: release artifact v0.2.0-rc.1 is not immutable: https://api.github.com/repos/edithatogo/closer-to-whom/releases/368434496",
+            "Warn: release artifact v0.2.0-rc.1 does not have provenance: https://api.github.com/repos/edithatogo/closer-to-whom/releases/368434496"
+          ],
+          "score": 0,
+          "reason": "Project has not signed or included provenance with any releases.",
+          "name": "Signed-Releases",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#signed-releases",
+            "short": "Determines if the project cryptographically signs release artifacts."
+          }
+        },
+        {
+          "details": [
+            "Warn: no fuzzer integrations found"
+          ],
+          "score": 0,
+          "reason": "project is not fuzzed",
+          "name": "Fuzzing",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#fuzzing",
+            "short": "Determines if the project uses fuzzing."
+          }
+        },
+        {
+          "details": [
+            "Info: SAST configuration detected: CodeQL",
+            "Info: all commits (30) are checked with a SAST tool"
+          ],
+          "score": 10,
+          "reason": "SAST tool is run on all commits",
+          "name": "SAST",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#sast",
+            "short": "Determines if the project uses static code analysis."
+          }
+        },
+        {
+          "details": [
+            "Info: 'allow deletion' disabled on branch 'main'",
+            "Info: 'force pushes' disabled on branch 'main'",
+            "Info: 'branch protection settings apply to administrators' is required to merge on branch 'main'",
+            "Info: 'stale review dismissal' is required to merge on branch 'main'",
+            "Warn: branch 'main' does not require approvers",
+            "Warn: codeowners review is not required on branch 'main'",
+            "Warn: 'last push approval' is disabled on branch 'main'",
+            "Info: 'up-to-date branches' is required to merge on branch 'main'",
+            "Info: status check found to merge onto on branch 'main'",
+            "Info: PRs are required in order to make changes on branch 'main'"
+          ],
+          "score": 4,
+          "reason": "branch protection is not maximal on development and all release branches",
+          "name": "Branch-Protection",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#branch-protection",
+            "short": "Determines if the default and release branches are protected with GitHub's branch protection settings."
+          }
+        },
+        {
+          "details": [
+            "Info: found contributions from: rare insights"
+          ],
+          "score": 3,
+          "reason": "project has 1 contributing companies or organizations -- score normalized to 3",
+          "name": "Contributors",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#contributors",
+            "short": "Determines if the project has a set of contributors from multiple organizations (e.g., companies)."
+          }
+        },
+        {
+          "details": null,
+          "score": 10,
+          "reason": "30 out of 30 merged PRs checked by a CI test -- score normalized to 10",
+          "name": "CI-Tests",
+          "documentation": {
+            "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#ci-tests",
+            "short": "Determines if the project runs tests before pull requests are merged."
+          }
+        }
+      ],
+      "metadata": null
+    },
+    "comparison": {
+      "baseline_source": {
+        "name": "github.com/edithatogo/closer-to-whom",
+        "commit": "d5d728abf3482ec52c333bcb4900f136d89f802b"
+      },
+      "baseline_engine": {
+        "version": "v5.5.0",
+        "commit": "c395761df6afe1a69e476bc60a013a94bcbc153f"
+      },
+      "received_source": {
+        "name": "github.com/edithatogo/closer-to-whom",
+        "commit": "478f3cfec60d8a162b856ba4fc3fa9827a38525a"
+      },
+      "received_engine": {
+        "version": "v5.7.0",
+        "commit": "d7552fb3cdc05e9f6426177d3328887304fce554"
+      },
+      "baseline_score": 6.8,
+      "received_score": 6.8,
+      "overall_delta": 0.0,
+      "checks": [
+        {
+          "name": "Binary-Artifacts",
+          "before": 10,
+          "after": 10,
+          "delta": 0
+        },
+        {
+          "name": "Branch-Protection",
+          "before": 4,
+          "after": 4,
+          "delta": 0
+        },
+        {
+          "name": "CI-Tests",
+          "before": 10,
+          "after": 10,
+          "delta": 0
+        },
+        {
+          "name": "CII-Best-Practices",
+          "before": 0,
+          "after": 0,
+          "delta": 0
+        },
+        {
+          "name": "Code-Review",
+          "before": 0,
+          "after": 0,
+          "delta": 0
+        },
+        {
+          "name": "Contributors",
+          "before": 3,
+          "after": 3,
+          "delta": 0
+        },
+        {
+          "name": "Dangerous-Workflow",
+          "before": 10,
+          "after": 10,
+          "delta": 0
+        },
+        {
+          "name": "Dependency-Update-Tool",
+          "before": 10,
+          "after": 10,
+          "delta": 0
+        },
+        {
+          "name": "Fuzzing",
+          "before": 0,
+          "after": 0,
+          "delta": 0
+        },
+        {
+          "name": "License",
+          "before": 10,
+          "after": 10,
+          "delta": 0
+        },
+        {
+          "name": "Maintained",
+          "before": 5,
+          "after": 6,
+          "delta": 1
+        },
+        {
+          "name": "Packaging",
+          "before": -1,
+          "after": -1,
+          "delta": 0
+        },
+        {
+          "name": "Pinned-Dependencies",
+          "before": 10,
+          "after": 10,
+          "delta": 0
+        },
+        {
+          "name": "SAST",
+          "before": 10,
+          "after": 10,
+          "delta": 0
+        },
+        {
+          "name": "Security-Policy",
+          "before": 10,
+          "after": 10,
+          "delta": 0
+        },
+        {
+          "name": "Signed-Releases",
+          "before": 0,
+          "after": 0,
+          "delta": 0
+        },
+        {
+          "name": "Token-Permissions",
+          "before": 10,
+          "after": 10,
+          "delta": 0
+        },
+        {
+          "name": "Vulnerabilities",
+          "before": 10,
+          "after": 10,
+          "delta": 0
+        }
+      ],
+      "engine_change": true
+    },
+    "artifact": {
+      "artifact_id": 17300213300,
+      "run_id": 50465170796,
+      "run_attempt": 1,
+      "name": "scorecard-evidence-478f3cfec60d8a162b856ba4fc3fa9827a38525a-1",
+      "sha256": "74775fa039d6e9d18c169b5ab386cff59ce0b57ff706066b15585eb0ee5ff189",
+      "bytes": 19471,
+      "contents": [
+        {
+          "name": "results.json",
+          "bytes": 11066,
+          "sha256": "9e38ae78b5b22dacb75831fae4d549a3a213525c7ddbcb477c1bb3a0b0943bf4"
+        },
+        {
+          "name": "results.sarif",
+          "bytes": 73888,
+          "sha256": "2442cd0404d29b12181f3905c01d21ea72243ed9b5a556596a0eedd422f9fb49"
+        }
+      ],
+      "retention_days": 30,
+      "expires_at": "2027-01-18T08:26:43Z"
+    },
+    "public_api_verification": {
+      "url": "https://api.scorecard.dev/projects/github.com/edithatogo/closer-to-whom",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 11050,
+      "sha256": "8cd834141f2ab4239310116ad9943a61e2169eabf5bcedd10f1e4f2f57fb8354",
+      "repo": {
+        "name": "github.com/edithatogo/closer-to-whom",
+        "commit": "478f3cfec60d8a162b856ba4fc3fa9827a38525a"
+      },
+      "date": "2026-12-19T08:26:28Z",
+      "score": 6.8,
+      "scorecard": {
+        "version": "v5.7.0",
+        "commit": "d7552fb3cdc05e9f6426177d3328887304fce554"
+      },
+      "matches_artifact_report_fields": [
+        "date",
+        "repo",
+        "scorecard",
+        "score",
+        "checks"
+      ],
+      "only_key_presence_difference": [
+        "metadata"
+      ],
+      "successful_post_status_not_observed": true
+    },
+    "analysis_log_sha256": "bb77412d17670a3024d7824d96038edef609aff95ec7b235f812b1d1ee1f29c6",
+    "authoritative_record": "https://github.com/edithatogo/repository-standards/issues/55",
+    "main_checks": [
+      {
+        "name": "Publish validated Python coverage",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50465170815/job/155713834932"
+      },
+      {
+        "name": "deploy",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50465170840/job/155713618508"
+      },
+      {
+        "name": "privacy-and-secrets",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50465171132/job/155713497257"
+      },
+      {
+        "name": "test-matrix (3.14)",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50465170815/job/155713496857"
+      },
+      {
+        "name": "build",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50465170840/job/155713496736"
+      },
+      {
+        "name": "codeql",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50465170811/job/155713496579"
+      },
+      {
+        "name": "full",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50465170815/job/155713496550"
+      },
+      {
+        "name": "model-fuzz",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50465170865/job/155713496489"
+      },
+      {
+        "name": "python-audit",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50465170811/job/155713496378"
+      },
+      {
+        "name": "analysis",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50465170796/job/155713496161"
+      }
+    ]
+  },
+  "residual_decisions": "docs/operations/scorecard-adjudication.md",
+  "wider_work_preserved": [
+    "COV-010-source-bound-codecov-publication",
+    "CTW-100-publication-release-completion",
+    "https://github.com/edithatogo/closer-to-whom/issues/187",
+    "https://github.com/edithatogo/closer-to-whom/issues/188"
+  ],
+  "qualified_candidate": {
+    "sha": "a6a52f021cfc543f403d077937f4142ff1e8ed50",
+    "tree": "2535c27a53e99bf8209ee09c3ed51f789f3bb27e",
+    "sha256_scope": "source_sha256 records the candidate files before this completion update"
+  },
+  "completion_record_verification": {
+    "command": [
+      "make",
+      "check"
+    ],
+    "exit_code": 2,
+    "duration_seconds": 34.99,
+    "tests_passed": 280,
+    "subtests_passed": 35,
+    "conductor_nodes": 16,
+    "failure": "same existing missing data/derived/national-demand-cells.parquet",
+    "log_sha256": "b59c28488e2eaed066ccfe6586cfef50dc615e9e939570fcebfbcc8ddbabe55e",
+    "source_code_and_workflow_bytes_unchanged_from_received_commit": true
+  }
+}

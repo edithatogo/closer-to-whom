@@ -9,12 +9,12 @@ import platform
 import subprocess
 import sys
 from collections.abc import Iterable, Mapping
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime, time
 from pathlib import Path
 from typing import Any
 
-import orjson
 import yaml
+from pydantic_core import to_json
 
 
 def sha256_bytes(payload: bytes) -> str:
@@ -31,9 +31,30 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _canonical_json_value(value: Any) -> Any:
+    """Order JSON objects and preserve the historical YAML date representation."""
+    if value is None or isinstance(value, (str, bool, float)):
+        return value
+    if isinstance(value, int):
+        if not -(2**63) <= value < 2**64:
+            raise TypeError("Canonical JSON integers must fit the historical 64-bit range")
+        return value
+    if isinstance(value, (datetime, date, time)):
+        if isinstance(value, time) and value.tzinfo is not None:
+            raise TypeError("Canonical JSON time values must not have a timezone")
+        return value.isoformat()
+    if isinstance(value, (list, tuple)):
+        return [_canonical_json_value(item) for item in value]
+    if isinstance(value, dict):
+        if any(not isinstance(key, str) for key in value):
+            raise TypeError("Canonical JSON object keys must be strings")
+        return {key: _canonical_json_value(value[key]) for key in sorted(value)}
+    raise TypeError("Canonical JSON requires JSON-compatible values or YAML dates")
+
+
 def canonical_json_bytes(value: Any) -> bytes:
-    """Serialise a JSON-compatible value in canonical key order."""
-    return orjson.dumps(value, option=orjson.OPT_SORT_KEYS)
+    """Serialise JSON values with byte-compatible provenance fingerprints."""
+    return to_json(_canonical_json_value(value), inf_nan_mode="null")
 
 
 def fingerprint_mapping(value: Mapping[str, Any]) -> str:

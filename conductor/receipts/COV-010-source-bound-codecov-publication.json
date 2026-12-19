@@ -1,0 +1,554 @@
+{
+  "schema_version": "1.0.0",
+  "track_id": "COV-010-source-bound-codecov-publication",
+  "related_issue": "https://github.com/edithatogo/repository-standards/issues/3",
+  "source_base": "d5d728abf3482ec52c333bcb4900f136d89f802b",
+  "status": "local_native_passed_with_make_check_data_prerequisite_hold",
+  "qualified": false,
+  "native_scope": {
+    "configured_package": "closer_to_whom",
+    "source_directory": "src/closer_to_whom",
+    "explicit_omission": "src/closer_to_whom/dashboard/app.py",
+    "combined_coverage_floor_percent": 89,
+    "application_source_and_lock_unchanged": true
+  },
+  "publication_boundary": {
+    "single_numeric_report": true,
+    "same_database_and_native_xml_reconciliation": true,
+    "exact_same_run_artifact": true,
+    "publisher_has_source_checkout": false,
+    "publisher_permissions": {
+      "contents": "read"
+    },
+    "authentication": "existing_public_tokenless_access",
+    "oidc": false,
+    "empty_enumeration_root": true,
+    "report_discovery": false,
+    "file_fixes": false,
+    "normal_commit_branch_and_pr_attribution": true,
+    "public_tokenless_prerequisite_observation_sha256": "5ad5f8121b23ba1e9f66f5ab4137074a49764ad5cbe20f92beace7d43134bd2a"
+  },
+  "historical_existing_native": {
+    "source_commit": "d5d728abf3482ec52c333bcb4900f136d89f802b",
+    "run_id": 49968438538,
+    "job_id": 154020528583,
+    "tests_passed": 183,
+    "native_combined_percent": 89.58,
+    "candidate_pass": false
+  },
+  "historical_initial_contract_red": {
+    "tests": 4,
+    "failed": 3,
+    "native_preservation_control_passed": 1,
+    "exit_code": 1,
+    "log_sha256": "c8d531bd8ee0b5bbadf33b709c2a08485c3cac08189b4b18171c336aeb71678b",
+    "test_source_sha256": "b000d5803a08221dceb804680b54401f29c674e2e91306663442a992a9944a3d"
+  },
+  "runtime": {
+    "python": "3.14.11",
+    "coverage": "7.15.1",
+    "pytest": "9.1.1",
+    "ruff": "0.15.21",
+    "installer": "uv 0.13.15",
+    "locked_all_extras_install": "passed",
+    "lock_sha256": "65d19e976efa7dcf9638cf03fab9b7368394749811eafd9d90e99217950f9dca",
+    "defusedxml": "0.7.1",
+    "bandit": "1.9.4"
+  },
+  "historical_initial_candidate_validation": {
+    "focused_boundary": {
+      "status": "passed_as_part_of_full_native_suite",
+      "boundary_cases": 75,
+      "full_suite_tests_passed": 258,
+      "log_sha256": "0e97feb7a837029e431650db9baf92a8d7866daead9373fe2487e17edb8ba5a7",
+      "implementation_sha256": {
+        ".github/workflows/ci.yml": "c3d99b0eb1bfefbc918219b85e335bd3b61b5697a6683dcdadb985ea88186b31",
+        "scripts/prepare_codecov_report.py": "9626240cc2c1605df5c721094e6634cd49c16c9ba5367674a28f3a53ea31587d",
+        "tests/unit/test_codecov_publication.py": "e57c13f3e9bd27dc915d794314cc7cdfd477d1e0cc73d01b2951742b0b2dac76"
+      },
+      "fixture_isolation": "The test preserves the live collector identity; a separate owned collector is stopped before inspection and admits both exporter and fixture paths. The completed real outer database contains only 43 actual application modules."
+    },
+    "full_test_collection": {
+      "status": "collected",
+      "tests": 258,
+      "is_test_pass": false,
+      "log_sha256": "635cd736006f2bc03f74ffeceb12091d16cf9682d4db1e284105a24a170b53ea"
+    },
+    "make_check": {
+      "status": "failed_missing_derived_materialization_input",
+      "exit_code": 2,
+      "tests_passed": 258,
+      "log_sha256": "6a7a8dc238945abd31ba8a8d7f75b796d9cb0ff1cc237d9fd70321a46e5146cc",
+      "implementation_sha256": {
+        ".github/workflows/ci.yml": "c3d99b0eb1bfefbc918219b85e335bd3b61b5697a6683dcdadb985ea88186b31",
+        "scripts/prepare_codecov_report.py": "9626240cc2c1605df5c721094e6634cd49c16c9ba5367674a28f3a53ea31587d",
+        "tests/unit/test_codecov_publication.py": "e57c13f3e9bd27dc915d794314cc7cdfd477d1e0cc73d01b2951742b0b2dac76"
+      },
+      "failed_command": "uv run python scripts/materialize_distributional_equity.py --output reports/national-analysis/distributional-equity.json",
+      "missing_input": "data/derived/national-demand-cells.parquet",
+      "input_is_ignored_and_not_tracked": true,
+      "additional_missing_upstream_inputs": [
+        "data/derived/route-matrix.parquet",
+        "data/derived/sa2-demographic-allocation.parquet",
+        "data/derived/sa2-routing-points.parquet",
+        "data/derived/sa2-rurality.parquet",
+        "data/derived/sa2-deprivation.parquet"
+      ],
+      "data_substitution_or_gate_change": false,
+      "existing_generated_release_receipt_restored": "Native materializer output was retained separately; the existing CTW-100 receipt remains byte-identical to the source base."
+    },
+    "native_application_coverage": {
+      "status": "passed",
+      "exit_code": 0,
+      "tests_passed": 258,
+      "log_sha256": "0e97feb7a837029e431650db9baf92a8d7866daead9373fe2487e17edb8ba5a7",
+      "implementation_sha256": {
+        ".github/workflows/ci.yml": "c3d99b0eb1bfefbc918219b85e335bd3b61b5697a6683dcdadb985ea88186b31",
+        "scripts/prepare_codecov_report.py": "9626240cc2c1605df5c721094e6634cd49c16c9ba5367674a28f3a53ea31587d",
+        "tests/unit/test_codecov_publication.py": "e57c13f3e9bd27dc915d794314cc7cdfd477d1e0cc73d01b2951742b0b2dac76"
+      },
+      "totals": {
+        "covered_lines": 1816,
+        "num_statements": 1954,
+        "percent_covered": 89.57990115321252,
+        "percent_covered_display": "90",
+        "missing_lines": 138,
+        "excluded_lines": 13,
+        "percent_statements_covered": 92.93756397134084,
+        "percent_statements_covered_display": "93",
+        "num_branches": 474,
+        "num_partial_branches": 103,
+        "covered_branches": 359,
+        "missing_branches": 115,
+        "percent_branches_covered": 75.73839662447257,
+        "percent_branches_covered_display": "76"
+      },
+      "configured_files_reported": 43,
+      "dashboard_omission_preserved": true,
+      "all_recorded_paths_inside_real_application": true,
+      "synthetic_fixture_paths_present": false,
+      "completed_database_scope_receipt_sha256": "f8aaa957acf458bcd3697532ba4e5e204c8d66238fb289600aec6f8b090c336c",
+      "warning_retained": "coverage.py emits module-not-measured at normal reporting; no warning policy is changed. The complete database, native JSON/XML and Git source inventory reconcile."
+    },
+    "complete_local_handover": {
+      "status": "incomplete_make_check_materialization_prerequisite",
+      "additional_individual_commands_passed": 20,
+      "all_declared_pr_and_local_handover_command_categories_exercised": true,
+      "individual_results": [
+        {
+          "name": "handover-compile",
+          "exit_code": 0,
+          "elapsed_seconds": 0.52,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "handover-protocol",
+          "exit_code": 0,
+          "elapsed_seconds": 0.174,
+          "log_sha256": "f36973e972fa67a87884488a9c25b59fd6129ed09a30abf7de9a59ca3b8587a7"
+        },
+        {
+          "name": "handover-format",
+          "exit_code": 0,
+          "elapsed_seconds": 0.132,
+          "log_sha256": "d8cc52b50ca13fedc6693fcd96fb5f6d82b81aeec14f6c97b4f905d167fdbd96"
+        },
+        {
+          "name": "handover-check-microdata-voi-decision",
+          "exit_code": 0,
+          "elapsed_seconds": 0.216,
+          "log_sha256": "f92e816a577c4b7df9a986246fdf481a906ff4c9d5aa56f284fd2806a639ca06"
+        },
+        {
+          "name": "handover-check-publication-gate",
+          "exit_code": 0,
+          "elapsed_seconds": 0.156,
+          "log_sha256": "7c2fc9383bcd36e266a52af266a2db6fa20a11023bea9c20c1f9d3bb9b8eeafa"
+        },
+        {
+          "name": "handover-check-upstream-compatibility",
+          "exit_code": 0,
+          "elapsed_seconds": 0.592,
+          "log_sha256": "633f08cbc41b0292b66d11a7e0fe263924762915b06d58c9eedb49d9729800af"
+        },
+        {
+          "name": "handover-check-generated-files",
+          "exit_code": 0,
+          "elapsed_seconds": 1.564,
+          "log_sha256": "702e81eb80a1efbd5fba69c59456c716435215f784971a87840c6c7655b6c456"
+        },
+        {
+          "name": "handover-check-lockfile-portability",
+          "exit_code": 0,
+          "elapsed_seconds": 0.141,
+          "log_sha256": "26a43e046641d14c23f870558fce29e043bb7de7b3af0aa45021c4189d9e36e0"
+        },
+        {
+          "name": "handover-check-version-consistency",
+          "exit_code": 0,
+          "elapsed_seconds": 0.324,
+          "log_sha256": "50239e8146f7f7ddaee7c6523bb0db48fea720641eda8f5ee60e7ce335a0d9b1"
+        },
+        {
+          "name": "handover-check-workflows",
+          "exit_code": 0,
+          "elapsed_seconds": 0.174,
+          "log_sha256": "155a5de144fcee04d455fc46e82b99492677138a9caa94881f12ff6557e64595"
+        },
+        {
+          "name": "handover-check-workflow-hardening",
+          "exit_code": 0,
+          "elapsed_seconds": 0.15,
+          "log_sha256": "51e0c5f45089f611370e7c92b522c1164618f954bb53701615339b4dfb4bd038"
+        },
+        {
+          "name": "handover-check-claim-boundaries",
+          "exit_code": 0,
+          "elapsed_seconds": 0.059,
+          "log_sha256": "2a1ae88fec68bc5f4579e5dc04afc0e19c162f8cacf9b8659bfe1a8ede5deb5a"
+        },
+        {
+          "name": "handover-check-privacy-and-licences",
+          "exit_code": 0,
+          "elapsed_seconds": 0.188,
+          "log_sha256": "b665f008f9e151852a9781a9060c4be6dffc810e735134b7bf0deb63f041614a"
+        },
+        {
+          "name": "handover-publication-readiness",
+          "exit_code": 0,
+          "elapsed_seconds": 0.138,
+          "log_sha256": "5c9037798a84f5d3b5a6083ba05cc9cca17c3b0e468db2b245dfb7ea703f038a"
+        },
+        {
+          "name": "handover-secret-scan",
+          "exit_code": 0,
+          "elapsed_seconds": 0.189,
+          "log_sha256": "5f1b545aa927a9adff2d281ea85fcaef60645131835c190a41e08d0a8f52b1fd"
+        },
+        {
+          "name": "handover-docs",
+          "exit_code": 0,
+          "elapsed_seconds": 5.351,
+          "log_sha256": "ec03f8a3dad0e07993c9da4e2516cb8cdfac7188c95b9386bfd80a350be4a58a"
+        },
+        {
+          "name": "handover-package-build",
+          "exit_code": 0,
+          "elapsed_seconds": 19.858,
+          "log_sha256": "dd9472fd887602ad084eb7e4ad7aa4aa0c5659f41c33ca7db1e9a03abe5b578f"
+        },
+        {
+          "name": "handover-package-smoke",
+          "exit_code": 0,
+          "elapsed_seconds": 15.621,
+          "log_sha256": "f42f49f0a36853f0e18c0a880064e6a547ac9ac23bfca37ea9c8760e532759d6"
+        },
+        {
+          "name": "handover-deterministic-demo",
+          "exit_code": 0,
+          "elapsed_seconds": 2.463,
+          "log_sha256": "83ed4b542445645aa0bb311b993eb85d681abe5bf57392be796a44590153aa33"
+        },
+        {
+          "name": "handover-jax-differential",
+          "exit_code": 0,
+          "elapsed_seconds": 1.338,
+          "log_sha256": "4382606394f3e3fbb55bdd0b3e49fcb6935e97cb3a452b77486ec45224260db2"
+        }
+      ],
+      "aggregate_release_gate_invoked": false,
+      "reason": "The listed commands were collected independently after make check stopped at its missing derived input. No complete make-check, release-candidate, clean-room, publication or receiving qualification is claimed."
+    },
+    "independent_review": "Exact final-byte review is retained in the separate source-publication handoff; no hosted acceptance is implied.",
+    "hosted_native": "pending",
+    "provider_processing": "pending",
+    "provider_issued_result": "pending",
+    "receiving_default_branch": "pending",
+    "historical_focused_helper_measurement_before_console_loader_repair": {
+      "scope": "helper only; distinct from the native application gate; child CLI is exercised separately",
+      "files": [
+        "scripts/prepare_codecov_report.py"
+      ],
+      "totals": {
+        "covered_lines": 271,
+        "num_statements": 308,
+        "percent_covered": 86.7713004484305,
+        "percent_covered_display": "87",
+        "missing_lines": 37,
+        "excluded_lines": 0,
+        "percent_statements_covered": 87.98701298701299,
+        "percent_statements_covered_display": "88",
+        "num_branches": 138,
+        "num_partial_branches": 20,
+        "covered_branches": 116,
+        "missing_branches": 22,
+        "percent_branches_covered": 84.05797101449275,
+        "percent_branches_covered_display": "84"
+      },
+      "report_sha256": "ba4f74676888281dcf65f0437e588f26cd1c303fc2b40f9cb35507d5e35131b1",
+      "test_source_sha256": "e2d180a1267da75a712ba65bcf59f447531fbc2dd47bdc32a7454422fd796512"
+    },
+    "historical_make_check_before_console_loader_repair": {
+      "status": "failed",
+      "exit_code": 2,
+      "tests_failed": 71,
+      "tests_passed": 187,
+      "cause": "The console pytest launcher did not place the repository root on sys.path; new tests could not import the scripts namespace. No application failure or provider run is claimed.",
+      "log_sha256": "4fa6b6e8d280deb9f5c91857226cb9277477fdc0734429cbfe240caf963daa5f",
+      "input_hashes": {
+        "scripts/prepare_codecov_report.py": "9626240cc2c1605df5c721094e6634cd49c16c9ba5367674a28f3a53ea31587d",
+        "tests/unit/test_codecov_publication.py": "e2d180a1267da75a712ba65bcf59f447531fbc2dd47bdc32a7454422fd796512",
+        ".github/workflows/ci.yml": "f365f77633880c49662b89779ad0eb5a4010fc59cf28f11c89c90ab92a897b1f",
+        "pyproject.toml": "6df0af5540873aa4d28a8a2605ae24474362f41927973f914151889eefd70a9f",
+        "uv.lock": "65d19e976efa7dcf9638cf03fab9b7368394749811eafd9d90e99217950f9dca",
+        "conductor/state.yaml": "3d57e76d19a68bcac739cb3ad5c184fa43ed74944d186f32caaf3fa362e94c27",
+        "conductor/task-graph.json": "817a70929978f2e078a8e82c3bba35a39788ff91ada08c029b6a7e93ea4fff13",
+        "conductor/tracks/COV-010-source-bound-codecov-publication.yaml": "1276af6a40e1e7bbe83aabfed06a3570bd7c5d33335a84af2aa4d22518e665fc",
+        "conductor/receipts/COV-010-source-bound-codecov-publication.json": "6d3b8025ded59ea28a3b40668a94ff114288f85ecfb35b5bb5a02c227c0d9bbc"
+      }
+    },
+    "historical_focused_boundary_before_live_collector_repair": {
+      "status": "passed",
+      "tests": 75,
+      "launcher": "native uv run pytest console entry point",
+      "log_sha256": "42e6379fb4b08055d3c58a51d2232278eff132c5ad0d28cafb4efaf4f03a4a5e",
+      "input_hashes": {
+        "scripts/prepare_codecov_report.py": "9626240cc2c1605df5c721094e6634cd49c16c9ba5367674a28f3a53ea31587d",
+        "tests/unit/test_codecov_publication.py": "44c8b83fed855f88c2ffcd9697a892408cffd47972601785137ac61eea13cd45",
+        ".github/workflows/ci.yml": "f365f77633880c49662b89779ad0eb5a4010fc59cf28f11c89c90ab92a897b1f",
+        "pyproject.toml": "6df0af5540873aa4d28a8a2605ae24474362f41927973f914151889eefd70a9f",
+        "uv.lock": "65d19e976efa7dcf9638cf03fab9b7368394749811eafd9d90e99217950f9dca"
+      }
+    },
+    "historical_native_coverage_before_live_collector_repair": {
+      "status": "failed",
+      "exit_code": 1,
+      "tests_failed": 1,
+      "tests_passed": 257,
+      "log_sha256": "c2c68e93359116573caccd8a3190631b09094f4b5bcd27cc3fa11e46fca46717",
+      "test_source_sha256": "44c8b83fed855f88c2ffcd9697a892408cffd47972601785137ac61eea13cd45",
+      "cause": "A new isolation assertion called get_data on the live pytest-cov collector and triggered its premature unmeasured-package warning under warnings-as-errors. The repair inspects a stopped owned collector without suppressing warnings."
+    },
+    "real_native_report_and_isolated_verifier": {
+      "status": "passed_locally_not_hosted",
+      "producer_exit_code": 0,
+      "producer_log_sha256": "bb33e0f7f3d28115baf5de78a52042b333b27704637b0449b3b6660e2a26df2c",
+      "verifier_exit_code": 0,
+      "verifier_log_sha256": "1fee96ef628828b3561fff09c7ad6e2b83cac0e1c8dd97cc39c679d6f7671adf",
+      "database_sha256": "83331baec900983cddee001faac18a2804c288074e753b82a232149f98ef30cf",
+      "native_json_sha256": "42764afef60756528a648bd83be48c25383845855e6f8866b73d583525b807e0",
+      "native_xml_sha256": "a0d4b415c72a636173b6e50bbb0dc6f44cf4aabb7f42d0dfcfcd52e281bbd72d",
+      "report_sha256": "2e5029d4d741727b7dc4fb3e4b84a24a4c48d1fbbc8968df9da6d03b4ca19a49",
+      "receipt_sha256": "fcb0399bc8b6d3c790ea715ef82121ddc6b720d72477df0b3b0c7979ee4936dc",
+      "source_commit_for_unchanged_application_and_configuration": "d5d728abf3482ec52c333bcb4900f136d89f802b",
+      "source_files": 43,
+      "zero_executable_files": 2,
+      "run_identity": "Local validation placeholders only; not an actual GitHub run or provider upload. The candidate implementation hashes are bound separately above."
+    }
+  },
+  "historical_first_hosted_candidate": {
+    "head": "7261dd2a32d4cfbecfbfd92176f220dd92300b3d",
+    "tested_merge": "6b5803a8f7b6b5dfec7ffeb4efa4435202dce3f5",
+    "source_tree": "7d9b9c03b66fe8331eccb29307a4f28d85fb6305",
+    "pull_request": 259,
+    "status": "held_known_python_audit_failure",
+    "check_counts": {
+      "success": 9,
+      "failure": 1
+    },
+    "native_execution": {
+      "ci_run": 50318482363,
+      "full_job": 155214750284,
+      "full_conclusion": "success",
+      "full_tests_passed": 258,
+      "full_test_duration_seconds": 17.25,
+      "native_combined_coverage_percent": 89.58,
+      "unchanged_native_floor_percent": 89,
+      "coverage_statement_count": 1954,
+      "coverage_missed_statements": 138,
+      "coverage_branch_edges": 474,
+      "coverage_partial_branches": 103,
+      "matrix_job": 155214750854,
+      "matrix_tests_passed": 241,
+      "matrix_skipped": 1,
+      "matrix_test_duration_seconds": 24.93,
+      "contracts_run": 50318482361,
+      "contracts_job": 155214750411,
+      "contracts_conclusion": "success",
+      "full_native_steps": "Static quality, tests/coverage, contracts/boundaries, reproducibility, JAX differential, original coverage retention and publication export all succeeded."
+    },
+    "python_audit": {
+      "job_id": 155214751412,
+      "pip_audit": "No known vulnerabilities; the project package is skipped, as retained in the actual job log.",
+      "bandit_findings": [
+        "B405",
+        "B314"
+      ],
+      "downstream_audit_steps": "skipped after Bandit failure"
+    },
+    "provider_processing_qualified": false,
+    "monitor_receipt_sha256": "c919cdc41321bc926cd6cdac799d50b5cbc1b56aac5de6fd8223afee6962e688",
+    "successor_pass": false
+  },
+  "candidate_validation": {
+    "repair": {
+      "kind": "hardened_native_XML_parser",
+      "existing_dependency": "defusedxml 0.7.1",
+      "forbid_dtd": true,
+      "forbid_entities": true,
+      "forbid_external": true,
+      "construction": "A constant safely parsed root and public Element.makeelement build numeric output; defusedxml tostring serializes it.",
+      "output_semantics_identical_to_prior_real_report": true,
+      "output_formatting_change": "Indentation removed; deterministic numeric XML structure and values unchanged.",
+      "dependency_workflow_application_or_scanner_policy_changed": false
+    },
+    "focused_boundary": {
+      "status": "passed_as_part_of_full_native_suite",
+      "boundary_cases": 83,
+      "full_suite_tests_passed": 266,
+      "log_sha256": "406ccd3c22f9288276fc642c35546e6c3f8ac47c5654636b1c8a35e1d51a7a8e",
+      "implementation_sha256": {
+        ".github/workflows/ci.yml": "c3d99b0eb1bfefbc918219b85e335bd3b61b5697a6683dcdadb985ea88186b31",
+        "scripts/prepare_codecov_report.py": "3e93208849b6a8a8b8f31525c7ce25461494f56796aad6c0aa92652bffd1e731",
+        "tests/unit/test_codecov_publication.py": "3d6efd798cac303f0104d84d6971f611c53c6f9bd2c7a42cb31b9e4456bda445"
+      },
+      "fixture_isolation": "The completed outer database contains exactly the 43 real application modules; fixture source remains in separate child measurements."
+    },
+    "full_test_collection": {
+      "status": "collected_then_executed_in_full_native_suite",
+      "tests": 266,
+      "is_test_pass": true,
+      "log_sha256": "406ccd3c22f9288276fc642c35546e6c3f8ac47c5654636b1c8a35e1d51a7a8e",
+      "earlier_collection_log_sha256": "5159f040064d338ccf430ce594f9a30eb9a35a1baeea38109581edce44014792"
+    },
+    "native_application_coverage": {
+      "status": "passed",
+      "exit_code": 0,
+      "tests_passed": 266,
+      "log_sha256": "406ccd3c22f9288276fc642c35546e6c3f8ac47c5654636b1c8a35e1d51a7a8e",
+      "implementation_sha256": {
+        ".github/workflows/ci.yml": "c3d99b0eb1bfefbc918219b85e335bd3b61b5697a6683dcdadb985ea88186b31",
+        "scripts/prepare_codecov_report.py": "3e93208849b6a8a8b8f31525c7ce25461494f56796aad6c0aa92652bffd1e731",
+        "tests/unit/test_codecov_publication.py": "3d6efd798cac303f0104d84d6971f611c53c6f9bd2c7a42cb31b9e4456bda445"
+      },
+      "totals": {
+        "covered_lines": 1816,
+        "num_statements": 1954,
+        "percent_covered": 89.57990115321252,
+        "percent_covered_display": "90",
+        "missing_lines": 138,
+        "excluded_lines": 13,
+        "percent_statements_covered": 92.93756397134084,
+        "percent_statements_covered_display": "93",
+        "num_branches": 474,
+        "num_partial_branches": 103,
+        "covered_branches": 359,
+        "missing_branches": 115,
+        "percent_branches_covered": 75.73839662447257,
+        "percent_branches_covered_display": "76"
+      },
+      "configured_files_reported": 43,
+      "dashboard_omission_preserved": true,
+      "synthetic_fixture_paths_present": false,
+      "completed_database_scope_and_serialization_receipt_sha256": "f48566f4d44923ab458a65dc84755947f17e280253a8b2e5d06bb81b6506c1e9",
+      "warning_retained": "The pre-existing module-not-measured warning at normal reporting is retained; no warning policy is changed."
+    },
+    "make_check": {
+      "status": "failed_missing_derived_materialization_input",
+      "exit_code": 2,
+      "tests_passed": 266,
+      "log_sha256": "97eeff67345700aaa53ff26284025f6a22ed662b4c734e5ee8406b11acfb73ca",
+      "implementation_sha256": {
+        ".github/workflows/ci.yml": "c3d99b0eb1bfefbc918219b85e335bd3b61b5697a6683dcdadb985ea88186b31",
+        "scripts/prepare_codecov_report.py": "3e93208849b6a8a8b8f31525c7ce25461494f56796aad6c0aa92652bffd1e731",
+        "tests/unit/test_codecov_publication.py": "3d6efd798cac303f0104d84d6971f611c53c6f9bd2c7a42cb31b9e4456bda445"
+      },
+      "failed_command": "uv run python scripts/materialize_distributional_equity.py --output reports/national-analysis/distributional-equity.json",
+      "missing_input": "data/derived/national-demand-cells.parquet",
+      "input_is_ignored_and_not_tracked": true,
+      "additional_missing_upstream_inputs": [
+        "data/derived/route-matrix.parquet",
+        "data/derived/sa2-demographic-allocation.parquet",
+        "data/derived/sa2-routing-points.parquet",
+        "data/derived/sa2-rurality.parquet",
+        "data/derived/sa2-deprivation.parquet"
+      ],
+      "data_substitution_or_gate_change": false,
+      "generated_owner_receipt_restoration_sha256": "60e6eb80c6d9e9abcb9f5c7050fd46ce0382a519e9b44b96066e00c600ee413e"
+    },
+    "exact_hosted_bandit": {
+      "command": "uv run bandit -c .bandit -q -r src scripts",
+      "version": "1.9.4",
+      "status": "passed_locally",
+      "exit_code": 0,
+      "log_sha256": "ba878d425840934adea138f9e6c2441d6550b37fbe57fe38584d4b8c2fb9e50f",
+      "implementation_sha256": "3e93208849b6a8a8b8f31525c7ce25461494f56796aad6c0aa92652bffd1e731",
+      "existing_configuration_unchanged": true,
+      "new_suppression_or_rule_exception": false,
+      "warnings": "Existing release_gate.py serialization-only comment warnings remain unchanged."
+    },
+    "scoped_static": {
+      "scoped-ruff-final": {
+        "exit_code": 0,
+        "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      "scoped-format-final": {
+        "exit_code": 0,
+        "log_sha256": "3bc53bf3e981a98a34a852e175bf9b77af841edea74fca595d9aedcbaf9a4938"
+      }
+    },
+    "benign_encoding_regressions": {
+      "encodings": [
+        "UTF-8",
+        "UTF-16",
+        "UTF-16 little endian with BOM",
+        "UTF-16 big endian with BOM"
+      ],
+      "inputs": "Valid native coverage XML and an empty DTD declaration only; no entities, expansion or external resources.",
+      "corrected_red": {
+        "failed": 3,
+        "passed": 5,
+        "log_sha256": "2a81e52ae5d8f0e33166cd14b397b3cab19a74cc3f58feddaaae8631d74cefff"
+      },
+      "green": "All eight new controls pass within the final 266-test native run.",
+      "initial_fixture_correction_receipt_sha256": "3384da60a581487af1215866c280f08b106ef013196f9317ae4c296da87bb3fd",
+      "initial_fixture_failure_log_sha256": "6adcd2f785df374e29ab8ade365e482def0156ad6e8430d0e1e94623c6f92c17"
+    },
+    "real_native_report_and_isolated_verifier": {
+      "status": "passed_locally_not_hosted",
+      "producer_exit_code": 0,
+      "producer_log_sha256": "7cff91552ace5fb60da082d3735feb91b3211399268499eff21a81d83c143dcb",
+      "verifier_exit_code": 0,
+      "verifier_log_sha256": "aae26b65315f466a67da33a33eeb80d9959ada2a71323d586cb47d30a5a39155",
+      "database_sha256": "83331baec900983cddee001faac18a2804c288074e753b82a232149f98ef30cf",
+      "native_json_sha256": "0fbee341d350bdfca766c4cfc06a67a82507f150a0bc60aaf6092898fc2b462f",
+      "native_xml_sha256": "d90d4240b5a8177850b48ac3365f5b32a0972a9f16fd7f30c70b8be16b407c2c",
+      "report_sha256": "7d07bf89094a103e6a0bd88733d336852a1bef78e53d28193a68f06091cff871",
+      "receipt_sha256": "fe7a7f9303c7bc72914142bb9482e566775992c6c5e0c8bc0851c1a8c03a5f2f",
+      "source_commit_for_unchanged_application_and_configuration": "8582bd90b23b4111617630d4e0448e077e18712e",
+      "source_files": 43,
+      "zero_executable_files": 2,
+      "run_identity": "Local validation placeholders 1/1 only; no actual GitHub run or provider upload. The hardened-parser implementation hashes are bound separately."
+    },
+    "complete_local_handover": {
+      "status": "incomplete_make_check_materialization_prerequisite",
+      "additional_individual_commands": "The original 20 passed commands remain dated history below; they were not redundantly repeated for this parser-only change.",
+      "aggregate_release_gate_invoked": false,
+      "full_handover_or_release_pass_claimed": false
+    },
+    "hosted_native": "pending_secure_parser_successor",
+    "provider_processing": "pending_secure_parser_successor",
+    "provider_issued_result": "pending_secure_parser_successor",
+    "receiving_default_branch": "pending",
+    "independent_review": "The separate final-byte source review and gate packet must accompany publication; no hosted acceptance is implied."
+  },
+  "release_boundary": "No new model, clinical, operational, licence, release, archive, journal or Space publication authority is claimed. CTW-100 remains active and its responsibilities are unchanged.",
+  "source_draft_and_release_boundary": {
+    "governing_path": "AGENTS.md",
+    "exact_clause": "Run `make check` before committing and `make release-gate` before a release candidate.",
+    "make_check_attempted": true,
+    "make_check_passed": false,
+    "explicit_no_draft_clause_identified": false,
+    "merge_and_receiving_qualification": "Fresh applicable protected checks and actual hosted source/artifact/provider evidence remain required; this local receipt does not waive or satisfy them."
+  }
+}
