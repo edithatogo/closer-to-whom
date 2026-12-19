@@ -388,3 +388,34 @@ decisions:
       dependency. The repair changes no package versions or parser safeguards. Its synthetic smoke
       test verifies runtime installation only; original scientific bytes and replay remain separately
       held under CTW-080g and issue 116 until exact recovery succeeds.
+  - id: DEC-040
+    date: 2026-12-19
+    status: accepted
+    decision: >-
+      Verify population CSV and Parquet identities from the recorded latest SA2 capture before
+      either frozen reconstruction workflow consumes a new download. Verify the PBF SHA256,
+      size and MD5 against the existing road-network freeze before building its routing graph.
+      Check all four input byte identities before make check materializes reports, and validate
+      the cross-report scientific contract after generation as well as before it. Keep separately
+      identified candidate experiments outside the historical input and report acceptance path.
+    rationale: >-
+      The original-query capture on main succeeded but returned different bytes and a different
+      population subtotal for the same recorded 49-area subset. Shape-only checks could therefore
+      mislabel a current source as frozen. The repair preserves historical identities, model
+      parameters, source rights, and the scientific replay hold.
+  - id: DEC-041
+    date: 2026-12-19
+    status: accepted
+    decision: >-
+      Continue the requested recovery work with a separately identified candidate scientific
+      experiment on a standard free public GitHub runner. Bind the retained December population
+      artifact, dated December road-network extract, original pinned OSRM engine, captured
+      geography responses and both actual route matrices. Generate the complete demand and strata
+      inputs and all ten national reports in a detached worktree, validate their shared input
+      identities, and compare numeric, categorical and structural changes. Preserve the original
+      freeze and reports; retain completed input stages even if a later candidate step fails.
+    rationale: >-
+      The owner asked to continue after the original recovery failure was reported. Source
+      acquisition and isolated scientific evaluation are necessary to prepare a concrete
+      reconciliation. This experiment does not adopt a replacement freeze, publish new scientific
+      results, or declare that the historical results were reproduced.

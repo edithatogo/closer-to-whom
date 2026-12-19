@@ -74,6 +74,10 @@ jobs:
           uv run python scripts/materialize_stats_nz_population.py \
             artifacts/source/population.csv data/derived/stats-nz-population.parquet \
             artifacts/source/population-quality.json
+          uv run python scripts/check_frozen_source.py population \
+            --csv artifacts/source/population.csv \
+            --parquet data/derived/stats-nz-population.parquet \
+            > artifacts/source/population-identity.json
           uv run python scripts/materialize_sa2_census_stratifiers.py
           uv run python scripts/materialize_national_demand_calibration.py
           uv run python scripts/materialize_national_analysis_demand.py \
@@ -120,6 +124,7 @@ jobs:
           path: |
             artifacts/national-analysis
             artifacts/source/population-quality.json
+            artifacts/source/population-identity.json
             reports/national-demand-calibration.json
           if-no-files-found: error
           retention-days: 14
