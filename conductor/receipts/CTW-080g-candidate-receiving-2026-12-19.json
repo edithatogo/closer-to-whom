@@ -1,0 +1,306 @@
+{
+  "analysis_revision": "9ca7e77d6b20ee9bc6936ff28937b9076bf8d1ec",
+  "archive_receiving": {
+    "exact_original_nzdep_workbook_saved_privately_separately": true,
+    "library_version_metadata_verified": true,
+    "prior_failed_routing_checkpoint_preserved_separately": true,
+    "saved_in_owner_library": true,
+    "uploaded_size_and_sha256_verified": true
+  },
+  "candidate_execution": {
+    "completed_stages": [
+      {
+        "name": "census_stratifiers",
+        "status": "passed"
+      },
+      {
+        "name": "deprivation",
+        "status": "passed"
+      },
+      {
+        "name": "rurality",
+        "status": "passed"
+      },
+      {
+        "name": "national_demand",
+        "status": "passed"
+      },
+      {
+        "name": "materialize_national_analysis.py",
+        "status": "passed"
+      },
+      {
+        "name": "materialize_treatment_delivery_scenarios.py",
+        "status": "passed"
+      },
+      {
+        "name": "materialize_distributional_equity.py",
+        "status": "passed"
+      },
+      {
+        "name": "materialize_capacity_cost_perspective.py",
+        "status": "passed"
+      },
+      {
+        "name": "materialize_resilience_sensitivity.py",
+        "status": "passed"
+      },
+      {
+        "name": "materialize_optimisation_comparison.py",
+        "status": "passed"
+      },
+      {
+        "name": "check_national_scientific_outputs.py",
+        "status": "passed"
+      }
+    ],
+    "generated_reports": 10,
+    "native_cross_report_count": 9,
+    "native_cross_report_validation": {
+      "claim_boundary": "Scientific contract validation only; outputs remain aggregate policy simulations, not clinical or operational evidence.",
+      "configuration_count": 5,
+      "report_names": [
+        "scenario_summary",
+        "optimisation_frontier",
+        "uncertainty_analysis",
+        "mcda_outputs",
+        "voi_outputs",
+        "distributional-equity",
+        "capacity-cost-perspective",
+        "resilience-sensitivity",
+        "optimisation-comparison"
+      ],
+      "report_sha256": {
+        "capacity-cost-perspective": "16b535a2f126151937a977b72e87f3c9bd0cd9ac6628df81c7f2d8fe3a116d2b",
+        "distributional-equity": "16e9e348e72ed4a78d4014f36544835e936e25f75e25c926b124f78e7cc82ed7",
+        "mcda_outputs": "286532011baa2488af3c5af3319fb85940d174b149a80bd182aaaa1724631bda",
+        "optimisation-comparison": "bc885e543e1f9b23b17bfba01cb2861fe551fd96beac12cdebbc3dc5ea6278b7",
+        "optimisation_frontier": "343847e8a9afb1b306983eb767d83f686465abac5c6aae6b57aab22df4bed5bc",
+        "resilience-sensitivity": "96ebb89f006a9eb416fa82d6dab1b8ae5f273bd7c0604efe6a493af30d80f6f1",
+        "scenario_summary": "8851849bd5e22a7b2732fbb737c490b285717e97b0113ae6646f3524fbd433b3",
+        "uncertainty_analysis": "7c64ebfcfaac16f693d9c23eb0baaa4556937645f4e911ec156f930b9906b9d3",
+        "voi_outputs": "7a83075af9be39ae871b027357aad08135f67f903f4c04db18376cb7be195d1e"
+      },
+      "schema_version": "1.0.0",
+      "status": "passed",
+      "uncertainty_types": [
+        "deterministic_cost_scenario",
+        "spatial_structural",
+        "temporal_scenario"
+      ]
+    },
+    "receipt_sha256": "8e68a5d0bdb70d3d50edcefccf2aecc6d8a68ba5853fcf33c38dda4d2c9cf6ef",
+    "retained_files": 560,
+    "scope": "The native cross-report validator covers nine numerical reports; the tenth generated file is the separately bounded treatment/delivery scenario register.",
+    "source_bindings": {
+      "core_inputs": {
+        "aggregate_demand": "b2a371f465dc66afa7f78aaebe68229230292e891106499fc32d7d9b1d51fe2c",
+        "baseline_osrm_routes": "bec11ec6c472b42e611606f941ca0ae8245399a9abc04cccfb283250b1f22ceb",
+        "candidate_facilities": "372339503d80aaf9d2caf982ee911d41c199f218286b23d1163a14516cb78c54",
+        "spatial_sensitivity_osrm_routes": "47a42fbff4cf2bfae0515f364b9bf07a8da3e90b16e56fad5f2243437aeec487",
+        "travel_cost_parameters": "eaf6b3c9bc0a5bd369c509727bc327ebefa6567e0a2622958bc5e83cc915560d"
+      },
+      "extension_inputs": {
+        "capacity-cost-perspective": {
+          "national_demand_cells_sha256": "22171f50d9cf631074dbdc9250964dc1d296539e9ea379508c967caeb49b8b8c",
+          "scenario_summary_sha256": "8851849bd5e22a7b2732fbb737c490b285717e97b0113ae6646f3524fbd433b3",
+          "travel_cost_parameters_sha256": "eaf6b3c9bc0a5bd369c509727bc327ebefa6567e0a2622958bc5e83cc915560d"
+        },
+        "distributional-equity": {
+          "demand_cells_sha256": "b2a371f465dc66afa7f78aaebe68229230292e891106499fc32d7d9b1d51fe2c",
+          "ethnicity_sha256": "a96eb1f9ea2f254356b4abf3060f6fa0076a5aa26f241a599ed808d42a9d8a4c",
+          "route_matrix_sha256": "bec11ec6c472b42e611606f941ca0ae8245399a9abc04cccfb283250b1f22ceb",
+          "vehicle_access_sha256": "f49583ca072df8ecd580e171b0c954d903dbad0fa1e80f9469d312115ee6a769"
+        },
+        "optimisation-comparison": {
+          "demand_cells_sha256": "b2a371f465dc66afa7f78aaebe68229230292e891106499fc32d7d9b1d51fe2c",
+          "route_matrix_sha256": "bec11ec6c472b42e611606f941ca0ae8245399a9abc04cccfb283250b1f22ceb"
+        },
+        "resilience-sensitivity": {
+          "national_demand_cells_sha256": "b2a371f465dc66afa7f78aaebe68229230292e891106499fc32d7d9b1d51fe2c",
+          "route_matrix_sha256": "bec11ec6c472b42e611606f941ca0ae8245399a9abc04cccfb283250b1f22ceb",
+          "scenario_summary_sha256": "8851849bd5e22a7b2732fbb737c490b285717e97b0113ae6646f3524fbd433b3"
+        }
+      },
+      "status": "passed"
+    },
+    "source_capture_count": 255
+  },
+  "candidate_id": "CTW-080g-20261219",
+  "claim_boundary_checks": {
+    "capacity_profiles_remain_synthetic": true,
+    "capacity_remains_unknown": true,
+    "clinical_safety_not_compensatory": true,
+    "microdata_enbs_not_estimable": true,
+    "monetary_evpi_not_estimated": true,
+    "operational_recommendation_false": true,
+    "scenario_capability_unknown": true,
+    "scenario_eligibility_not_estimated": true
+  },
+  "complete_historical_make_check_passed": false,
+  "historical_and_analysis_tracked_files_unchanged": true,
+  "historical_scientific_replay_passed": false,
+  "implementation_ci": {
+    "all_required_contexts_passed": true,
+    "all_seven_workflows_passed": true,
+    "full": {
+      "coverage_percent": 89.74,
+      "formatted_files": 219,
+      "job_id": 155776780438,
+      "mypy_files": 44,
+      "pyright_errors": 0,
+      "pyright_warnings": 0,
+      "pytest_seconds": 21.42,
+      "required_coverage_percent": 89,
+      "status": "success",
+      "subtests_passed": 35,
+      "tests_passed": 459
+    },
+    "head_revision": "9ca7e77d6b20ee9bc6936ff28937b9076bf8d1ec",
+    "matrix": {
+      "job_id": 155776780802,
+      "pytest_seconds": 30.91,
+      "python_version": "3.14",
+      "status": "success",
+      "subtests_passed": 35,
+      "tests_passed": 440,
+      "tests_skipped": 1
+    },
+    "publisher": {
+      "expected_context_sha": "f34456cb24fe7a1e649386343e7779eb2330724f",
+      "expected_source_sha": "f34456cb24fe7a1e649386343e7779eb2330724f",
+      "job_id": 155777078509,
+      "observed_upload_result": "Upload queued for processing complete",
+      "producer_and_verifier_totals_match": true,
+      "remote_processing_independently_verified": false,
+      "status": "success",
+      "totals": {
+        "covered_branches": 361,
+        "covered_lines": 1818,
+        "files": 43,
+        "num_branches": 474,
+        "num_statements": 1954
+      }
+    },
+    "run_id": 50485577785,
+    "summary_sha256": "5142272817488b60ebae0eb713329a438d07a5ba86fcefb76ac9fd6f31d790df",
+    "tested_merge_revision": "f34456cb24fe7a1e649386343e7779eb2330724f"
+  },
+  "independent_numerical_validation": {
+    "all_checked_metrics_match_source_ids": true,
+    "core_configurations_verified": 5,
+    "corrected_exact_rows_verified": 9,
+    "corrected_frontier_rows_verified": 4,
+    "corrected_robust_rows_verified": 9,
+    "greedy_exact_scope_checks_passed": true,
+    "historical_normalization": "Historical optimiser inputs remain unavailable; no inferred historical denominator is treated as verified.",
+    "independent_one_site_enumeration_passed": true,
+    "receipt_sha256": "6ef4c4d2e08c3a6c83caf55b10f6f547eef34d01c338b529d8aad2d4f573f659",
+    "same_input_file_hashes": {
+      "demand_cells_sha256": "b2a371f465dc66afa7f78aaebe68229230292e891106499fc32d7d9b1d51fe2c",
+      "route_matrix_sha256": "bec11ec6c472b42e611606f941ca0ae8245399a9abc04cccfb283250b1f22ceb"
+    },
+    "same_input_pre_fix_revision": "e9517c6b459a3630b7cbda59008bd97883994957",
+    "scientific_result_values": "Retained privately in the evidence bundle; this public receipt records qualification evidence and identities only.",
+    "status": "independent_candidate_comparison_passed"
+  },
+  "new_scientific_publication_performed": false,
+  "observed_date": "2026-12-19",
+  "private_candidate_archive": {
+    "bytes": 67096730,
+    "filename": "closer-to-whom-scientific-candidate-2026-12-19.zip",
+    "members": 921,
+    "raw_nzdep_workbook_included": false,
+    "sha256": "502a89c5c8afdc6ce352b2ecfb20a46c0869ccf9fa088e014dddc7d1be9dbf98",
+    "uncompressed_bytes": 174314433,
+    "verified_receipts": [
+      {
+        "files_verified": 359,
+        "receipt": "receipt.json",
+        "sha256": "2631385ad2e5b0b2d00380b1e1dc5e4e37e04d6ac2e48f721cd06361e25248d7"
+      },
+      {
+        "files_verified": 560,
+        "receipt": "scientific-replay-corrected/receipt.json",
+        "sha256": "8e68a5d0bdb70d3d50edcefccf2aecc6d8a68ba5853fcf33c38dda4d2c9cf6ef"
+      }
+    ]
+  },
+  "pull_request": "https://github.com/edithatogo/closer-to-whom/pull/265",
+  "receipt_id": "CTW-080g-candidate-receiving-2026-12-19",
+  "receiving_local_gate": {
+    "command": "make check",
+    "exit_code": 2,
+    "log_sha256": "3166a464dd2b2818a531ce1a22d3b195cee8d6a1145c5c7cf83b71b99bbccb26",
+    "scientific_code_and_historical_files_identical_to_analysis_revision": true,
+    "status": "passed_software_and_pre_generation_contracts_then_held_on_original_four_inputs",
+    "subtests_passed": 35,
+    "tests_passed": 459
+  },
+  "remaining_work": [
+    "The four historical Parquets have not been recovered from accessible storage; preserve their exact hashes and the original make-check hold.",
+    "The validated candidate is not an adopted replacement freeze or newly published analysis.",
+    "Issues 117, 119 and 120 retain the documented treatment-mix, cost/capability and source-backed frontier work.",
+    "Historical comparison-derived scientific claims remain unqualified where the original inputs cannot be rerun."
+  ],
+  "replacement_freeze_approved": false,
+  "repository": "edithatogo/closer-to-whom",
+  "routing_revision": "e9517c6b459a3630b7cbda59008bd97883994957",
+  "runtime": {
+    "numpy": "2.5.1",
+    "polars": "1.42.1",
+    "pyarrow": "25.0.0",
+    "python": "3.14.11 (main, Dec 11 2026, 14:43:08) [Clang 23.1.3 ]",
+    "scipy": "1.18.0"
+  },
+  "schema_version": "1.0.0",
+  "seeded_repeatability": {
+    "actual_excluded_metadata_paths": [
+      "/generated_at"
+    ],
+    "all_scientific_content_equal": true,
+    "receipt_sha256": "dff2ba2ad6ad47cec9ef5fca0a30875fcb96fbb4e4fcf91ff87b078614c2555a",
+    "same_five_inputs_verified": {
+      "aggregate_demand": "b2a371f465dc66afa7f78aaebe68229230292e891106499fc32d7d9b1d51fe2c",
+      "baseline_osrm_routes": "bec11ec6c472b42e611606f941ca0ae8245399a9abc04cccfb283250b1f22ceb",
+      "candidate_facilities": "372339503d80aaf9d2caf982ee911d41c199f218286b23d1163a14516cb78c54",
+      "spatial_sensitivity_osrm_routes": "47a42fbff4cf2bfae0515f364b9bf07a8da3e90b16e56fad5f2243437aeec487",
+      "travel_cost_parameters": "eaf6b3c9bc0a5bd369c509727bc327ebefa6567e0a2622958bc5e83cc915560d"
+    },
+    "sampling": {
+      "draws": 16384,
+      "seed": 20260727
+    },
+    "scientific_content_sha256": {
+      "mcda_outputs": "964ddb832d242a20db5971f2698d86d7b4ff97dea74fd3dea636748bc23c7011",
+      "voi_outputs": "cd90ac35fc9ae39a505f68c2cbd0c30557d4329227b460671c3a0a1029f3b04a"
+    },
+    "scope": "Second native core generation on identical retained candidate inputs in the same locked runtime. Full numeric and categorical MCDA/VOI content compared; no routing or full ten-report rerun.",
+    "source_revision": "9ca7e77d6b20ee9bc6936ff28937b9076bf8d1ec",
+    "status": "seeded_core_repeatability_passed"
+  },
+  "separate_private_upstream_backups": [
+    {
+      "bytes": 122773,
+      "filename": "closer-to-whom-NZDep2023_WgtAvSA2.xlsx",
+      "saved_in_owner_library": true,
+      "sha256": "9a7392a72f6412399ce44fc4d7ae84fd816514f31e4eb03327d298407d1b0f2a",
+      "source": "University of Otago NZDep2023; workbook Notes records CC BY 4.0 attribution",
+      "transport": "existing_verified_local_cache",
+      "uploaded_identity_and_library_version_verified": true
+    },
+    {
+      "bytes": 407662662,
+      "filename": "new-zealand-261218.osm.pbf",
+      "md5": "80a40be5e85c34484424ace254d48260",
+      "saved_in_owner_library": true,
+      "sha256": "7f44329359c4ed4154184efba5b0669b49a087f59277b97a68d0a4679f8d1aad",
+      "source": "OpenStreetMap contributors via Geofabrik; original ODbL attribution and candidate source receipt retained",
+      "source_url": "https://download.geofabrik.de/australia-oceania/new-zealand/new-zealand-261218.osm.pbf",
+      "transport": "verified_https_http200_same_candidate_vintage",
+      "uploaded_identity_and_library_version_verified": true
+    }
+  ],
+  "status": "candidate_generated_and_independently_validated_historical_replay_held",
+  "tracking_issue": "https://github.com/edithatogo/closer-to-whom/issues/116"
+}

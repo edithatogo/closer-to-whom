@@ -53,6 +53,7 @@ work_packages:
     evidence_receipts:
       - conductor/receipts/CTW-080g-source-recovery-continuation-2026-12-19.json
       - conductor/receipts/CTW-080g-matrix-alignment-2026-12-19.json
+      - conductor/receipts/CTW-080g-candidate-receiving-2026-12-19.json
     acceptance:
       - Recover the four required scientific inputs from approved storage or deterministic reconstruction using their recorded sources, rights, and exact SHA256 identities.
       - Treat any new Stats NZ API capture as a separate acquisition with current attribution, terms evidence, and transformation notices; verify its bytes against the frozen source before using it for reconstruction.

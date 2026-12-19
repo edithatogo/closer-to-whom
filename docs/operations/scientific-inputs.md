@@ -281,7 +281,45 @@ the temporary worktree and is excluded from retained outputs.
 The integrated local suite passed 459 tests and 35 subtests without coverage
 measurement. The final `make check` passed Conductor coherence and the pre-generation
 contracts, then stopped at the four missing original Parquets before any scientific
-materializer wrote reports. It did not pass the complete scientific check. Hosted
-verification of this repair and the corrected candidate analysis remain pending.
+materializer wrote reports. It did not pass the complete historical scientific check.
+The receiving evidence below supersedes the earlier candidate and hosted-verification hold.
 DEC-042 and `conductor/receipts/CTW-080g-matrix-alignment-2026-12-19.json` record this
 implementation correction within the existing CTW-080g work package and issue #116.
+
+
+### Completed candidate receiving
+
+The corrected run at analysis commit `9ca7e77d6b20ee9bc6936ff28937b9076bf8d1ec`
+completed all 11 stages and generated ten reports. The native cross-report validator
+passed for its nine numerical reports; the tenth is the bounded treatment/delivery
+scenario register. Independent input-hash checks bound core and extension outputs to
+the same retained candidate. All 604 tracked analysis-source files and the historical
+freeze remained unchanged.
+
+Independent calculations reconstructed all nine exact/coverage objectives, the robust
+and frontier metrics, and five core configurations directly from input IDs. A controlled
+pre-fix run used identical input bytes. Independent enumeration verified the one-site
+optimum and greedy/exact equality; the exact three- and five-site solutions were no
+worse than their greedy comparators. Historical report comparisons remain separate,
+and missing historical optimiser denominators are not inferred.
+
+A second native core run used the same five inputs, seed `20260727` and 16,384 draws.
+Complete MCDA and VOI scientific JSON content matched exactly; only generation
+timestamps differed. This establishes repeatability for this recorded input/runtime
+combination and does not establish empirical probability distributions or monetary VOI.
+
+The implementation passed all seven PR workflows: 459 full-suite tests and 35 subtests,
+440 matrix tests plus one skip and 35 subtests, and 89.74 percent native coverage. The
+complete candidate is retained privately as a 921-member, 67,096,730-byte archive with
+SHA256 `502a89c5c8afdc6ce352b2ecfb20a46c0869ccf9fa088e014dddc7d1be9dbf98`.
+Receiving verified all 359 routing-receipt files and 560 scientific-receipt files, then
+verified the uploaded archive bytes and Library version metadata. The raw NZDep workbook
+remains outside that common artifact and has a separate exact private backup. The exact
+dated candidate PBF also has a separate verified private backup, preserving its
+407,662,662 bytes and recorded SHA256 instead of depending on a future download.
+
+`conductor/receipts/CTW-080g-candidate-receiving-2026-12-19.json` binds these technical
+checks and artifact identities. Numerical result comparisons are retained privately.
+The original four derived inputs remain unrecovered, the original `make check` stays
+held, and no replacement freeze or scientific republication is approved by this receipt.
+Issue #116 also retains the substantive requirements in #117, #119 and #120.
