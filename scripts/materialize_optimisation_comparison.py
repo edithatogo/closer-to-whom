@@ -31,12 +31,18 @@ def _inputs(demand_path: Path, routes_path: Path) -> tuple[np.ndarray, np.ndarra
     routes = pl.read_parquet(routes_path).join(
         demand.select("demand_cell_id"), on="demand_cell_id", how="inner"
     )
+    # Keep indices numeric: string replacements sort index 10 before index 2.
     routes = routes.with_columns(
         pl.col("demand_cell_id")
-        .replace({value: index for index, value in enumerate(demand["demand_cell_id"].to_list())})
+        .replace_strict(
+            {value: index for index, value in enumerate(demand["demand_cell_id"].to_list())},
+            return_dtype=pl.UInt32,
+        )
         .alias("demand_index"),
         pl.col("facility_id")
-        .replace({value: index for index, value in enumerate(facilities)})
+        .replace_strict(
+            {value: index for index, value in enumerate(facilities)}, return_dtype=pl.UInt32
+        )
         .alias("facility_index"),
     ).sort("demand_index", "facility_index")
     costs = routes["one_way_minutes"].to_numpy().reshape(demand.height, len(facilities))

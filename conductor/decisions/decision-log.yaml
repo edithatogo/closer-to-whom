@@ -419,3 +419,22 @@ decisions:
       acquisition and isolated scientific evaluation are necessary to prepare a concrete
       reconciliation. This experiment does not adopt a replacement freeze, publish new scientific
       results, or declare that the historical results were reproduced.
+  - id: DEC-042
+    date: 2026-12-19
+    status: accepted
+    decision: >-
+      Repair the optimisation-comparison loader with explicit numeric indices on both matrix
+      axes and verify costs, weights and reported facility IDs against independent keyed-input
+      regressions. Reuse the verified retained December routing candidate through an explicit
+      producer-revision pin, preserving historical data, reports, assumptions and runtime files.
+      Permit the exact frozen NZDep workbook recovered from local cache as a verified local
+      transport, without inventing an HTTP retrieval or including the raw workbook in common
+      evidence. Keep source and analysis revisions distinct and protect all current tracked files.
+    rationale: >-
+      String-preserving replacements sorted index 10 before index 2 and could mislabel an exact
+      solution to a permuted problem. The separate candidate run completed both routing matrices
+      and census stratifiers but stopped at an NZDep HTTP 403 before national reports. The original
+      workbook survived locally with the exact frozen SHA256. Corrected same-input evaluation is
+      necessary before numerical qualification; software tests and cross-report status checks
+      alone cannot establish it. This is an implementation and transport correction under CTW-080g,
+      not a model-parameter change, historical replay, replacement-freeze adoption or publication.
