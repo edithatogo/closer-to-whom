@@ -30,28 +30,34 @@ REQUIRED_FILES = {
     "population/population.parquet": "data/derived/stats-nz-population.parquet",
     "inputs/sa2-routing-points.parquet": "data/derived/sa2-routing-points.parquet",
     "inputs/baseline-route-origins.parquet": "data/derived/baseline-route-origins.parquet",
-    "inputs/sa2-population-weighted-origins.parquet":
-        "data/derived/sa2-population-weighted-origins.parquet",
+    "inputs/sa2-population-weighted-origins.parquet": "data/derived/sa2-population-weighted-origins.parquet",
     "inputs/facility-registry.parquet": "data/derived/facility-registry.parquet",
     "inputs/route-matrix.parquet": "data/derived/route-matrix.parquet",
-    "inputs/route-matrix-spatial-sensitivity.parquet":
-        "data/derived/route-matrix-spatial-sensitivity.parquet",
+    "inputs/route-matrix-spatial-sensitivity.parquet": "data/derived/route-matrix-spatial-sensitivity.parquet",
     "reports/travel-cost-parameters.json": "reports/travel-cost-parameters.json",
 }
 CORE_REPORTS = (
-    "scenario_summary", "optimisation_frontier", "uncertainty_analysis",
-    "mcda_outputs", "voi_outputs",
+    "scenario_summary",
+    "optimisation_frontier",
+    "uncertainty_analysis",
+    "mcda_outputs",
+    "voi_outputs",
 )
 EXTENSIONS = (
-    "distributional-equity", "capacity-cost-perspective",
-    "resilience-sensitivity", "optimisation-comparison",
+    "distributional-equity",
+    "capacity-cost-perspective",
+    "resilience-sensitivity",
+    "optimisation-comparison",
 )
 REPORT_NAMES = (*CORE_REPORTS, "treatment-delivery-scenarios", *EXTENSIONS)
 ROW_KEYS = (
     ("configuration_id", "parameter"),
     ("configuration_id", "removed_candidate_facility_id"),
-    ("dimension", "group", "status"), ("site_count", "objective"),
-    ("configuration_id",), ("scenario_id",), ("label",),
+    ("dimension", "group", "status"),
+    ("site_count", "objective"),
+    ("configuration_id",),
+    ("scenario_id",),
+    ("label",),
 )
 
 
@@ -82,14 +88,17 @@ def safe_file(root: Path, relative: str) -> Path:
     """Resolve a regular, non-symlink file within an explicitly selected root."""
     item = PurePosixPath(relative)
     if (
-        not relative or "\\" in relative or item.is_absolute()
+        not relative
+        or "\\" in relative
+        or item.is_absolute()
         or any(part in {".", ".."} for part in item.parts)
         or item.as_posix() != relative
     ):
         raise ValueError(f"Unsafe receipt path: {relative!r}")
     path = root.joinpath(*item.parts)
-    if any(root.joinpath(*item.parts[:index]).is_symlink()
-           for index in range(1, len(item.parts) + 1)):
+    if any(
+        root.joinpath(*item.parts[:index]).is_symlink() for index in range(1, len(item.parts) + 1)
+    ):
         raise ValueError(f"Receipt path is a symlink: {relative}")
     if not path.is_file() or not path.resolve().is_relative_to(root.resolve()):
         raise ValueError(f"Receipt file is unavailable: {relative}")
@@ -147,14 +156,20 @@ def detached_worktree(root: Path, revision: str) -> Iterator[Path]:
         path = Path(temp) / "worktree"
         subprocess.run(
             ["git", "worktree", "add", "--detach", str(path), revision],
-            cwd=root, check=True, capture_output=True, text=True,
+            cwd=root,
+            check=True,
+            capture_output=True,
+            text=True,
         )
         try:
             yield path
         finally:
             subprocess.run(
                 ["git", "worktree", "remove", "--force", str(path)],
-                cwd=root, check=True, capture_output=True, text=True,
+                cwd=root,
+                check=True,
+                capture_output=True,
+                text=True,
             )
 
 
@@ -165,8 +180,12 @@ def python_command(worktree: Path, script: str, arguments: list[str], log: Path)
     command = [sys.executable, str(worktree / "scripts" / script), *arguments]
     with log.open("w", encoding="utf-8") as stream:
         subprocess.run(
-            command, cwd=worktree, env=environment, check=True,
-            stdout=stream, stderr=subprocess.STDOUT,
+            command,
+            cwd=worktree,
+            env=environment,
+            check=True,
+            stdout=stream,
+            stderr=subprocess.STDOUT,
         )
 
 
@@ -186,22 +205,28 @@ def import_materializer(worktree: Path, name: str) -> Any:
 def public_url(url: str) -> str:
     """Exclude transient query credentials from retained metadata."""
     parts = urlsplit(url)
-    query = urlencode(sorted(
-        (key, value) for key, value in parse_qsl(parts.query, keep_blank_values=True)
-        if key.lower() not in {"key", "token", "api_key", "access_token"}
-    ))
+    query = urlencode(
+        sorted(
+            (key, value)
+            for key, value in parse_qsl(parts.query, keep_blank_values=True)
+            if key.lower() not in {"key", "token", "api_key", "access_token"}
+        )
+    )
     return urlunsplit((parts.scheme, parts.netloc, parts.path, query, ""))
 
 
 def refuse_token_echo(url: str, payload: bytes) -> None:
     """Reject an echoed request credential before writing any source payload."""
     tokens = [
-        value for key, value in parse_qsl(urlsplit(url).query, keep_blank_values=True)
+        value
+        for key, value in parse_qsl(urlsplit(url).query, keep_blank_values=True)
         if key.lower() in {"key", "token", "api_key", "access_token"} and value
     ]
     for token in tokens:
         representations = {
-            token, quote(token, safe=""), quote_plus(token),
+            token,
+            quote(token, safe=""),
+            quote_plus(token),
             json.dumps(token, ensure_ascii=True)[1:-1],
         }
         if any(value.encode() in payload for value in representations):
@@ -222,9 +247,11 @@ def download(url: str, target: Path, *, limit: int) -> dict[str, Any]:
         refuse_token_echo(url, payload)
         refuse_token_echo(response.url, payload)
         metadata = {
-            "url": public_url(url), "resolved_url": public_url(response.url),
+            "url": public_url(url),
+            "resolved_url": public_url(response.url),
             "retrieved_at_utc": datetime.now(UTC).isoformat(),
-            "http_status": response.status, "content_type": response.headers.get("Content-Type"),
+            "http_status": response.status,
+            "content_type": response.headers.get("Content-Type"),
         }
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open("xb") as stream:
@@ -245,13 +272,16 @@ def verify_captures(output: Path, sources: list[dict[str, Any]]) -> None:
 
 def begin_stage(stages: list[dict[str, Any]], name: str, output: Path) -> None:
     """Persist the running stage so failures cannot resemble completed generation."""
-    stages.append({"name": name, "status": "running",
-                   "started_at_utc": datetime.now(UTC).isoformat()})
+    stages.append(
+        {"name": name, "status": "running", "started_at_utc": datetime.now(UTC).isoformat()}
+    )
     write_json(output / "stage-progress.json", stages)
 
 
 def finish_stage(
-    stages: list[dict[str, Any]], output: Path, report: Path | None = None,
+    stages: list[dict[str, Any]],
+    output: Path,
+    report: Path | None = None,
 ) -> None:
     """Preserve a completed input report before later stages can fail."""
     stage = stages[-1]
@@ -267,7 +297,10 @@ def finish_stage(
 
 
 def capture_nonrouting(
-    worktree: Path, output: Path, logs: Path, sources: list[dict[str, Any]],
+    worktree: Path,
+    output: Path,
+    logs: Path,
+    sources: list[dict[str, Any]],
     stages: list[dict[str, Any]],
 ) -> None:
     """Use the existing census, deprivation, rurality and demand materializers."""
@@ -305,10 +338,13 @@ def capture_nonrouting(
         return parsed
 
     census.materialize(
-        population, derived / "sa2-ethnicity.parquet",
-        derived / "sa2-vehicle-access.parquet", derived / "sa2-demographic-allocation.parquet",
+        population,
+        derived / "sa2-ethnicity.parquet",
+        derived / "sa2-vehicle-access.parquet",
+        derived / "sa2-demographic-allocation.parquet",
         worktree / "reports/sa2-census-stratifiers.json",
-        getter=census_getter, snapshot_dir=snapshots,
+        getter=census_getter,
+        snapshot_dir=snapshots,
     )
     finish_stage(stages, output, worktree / "reports/sa2-census-stratifiers.json")
     begin_stage(stages, "deprivation", output)
@@ -318,26 +354,50 @@ def capture_nonrouting(
     metadata = download(record["url"], workbook, limit=2 * 1024 * 1024)
     if metadata["sha256"] != NZDEP_SHA256:
         raise ValueError("NZDep workbook differs from its approved source identity")
-    sources.append({**metadata, "retained_path": None,
-                    "omission": "Raw workbook excluded from the common evidence artifact"})
-    python_command(worktree, "materialize_sa2_deprivation.py", [
-        "--source", str(workbook), "--population", str(population),
-    ], logs / "deprivation.log")
+    sources.append(
+        {
+            **metadata,
+            "retained_path": None,
+            "omission": "Raw workbook excluded from the common evidence artifact",
+        }
+    )
+    python_command(
+        worktree,
+        "materialize_sa2_deprivation.py",
+        [
+            "--source",
+            str(workbook),
+            "--population",
+            str(population),
+        ],
+        logs / "deprivation.log",
+    )
     finish_stage(stages, output, worktree / "reports/sa2-deprivation.json")
     begin_stage(stages, "rurality", output)
     rurality = import_materializer(worktree, "materialize_sa2_rurality")
     cache = output / "sources/rurality"
-    query = urlencode({
-        "where": "1=1",
-        "outFields": "UR2023_V1_00,UR2023_V1_00_NAME,IUR2023_V1_00,IUR2023_V1_00_NAME",
-        "returnGeometry": "true", "outSR": "4326", "f": "geojson",
-    })
+    query = urlencode(
+        {
+            "where": "1=1",
+            "outFields": "UR2023_V1_00,UR2023_V1_00_NAME,IUR2023_V1_00,IUR2023_V1_00_NAME",
+            "returnGeometry": "true",
+            "outSR": "4326",
+            "f": "geojson",
+        }
+    )
     metadata = download(
         f"{rurality.ARCGIS_LAYER_URL}/query?{query}",
-        cache / "stats-nz-ur2023-clipped.geojson", limit=128 * 1024 * 1024,
+        cache / "stats-nz-ur2023-clipped.geojson",
+        limit=128 * 1024 * 1024,
     )
-    sources.append({**metadata, "retained_path":
-                    (cache / "stats-nz-ur2023-clipped.geojson").relative_to(output).as_posix()})
+    sources.append(
+        {
+            **metadata,
+            "retained_path": (cache / "stats-nz-ur2023-clipped.geojson")
+            .relative_to(output)
+            .as_posix(),
+        }
+    )
 
     locks: dict[str, Any] = {}
     lock_registry = threading.Lock()
@@ -349,14 +409,22 @@ def capture_nonrouting(
             lock = locks.setdefault(key, threading.Lock())
         with lock:
             if not target.exists():
-                sources.append({**download(url, target, limit=8 * 1024 * 1024),
-                                "retained_path": target.relative_to(output).as_posix()})
+                sources.append(
+                    {
+                        **download(url, target, limit=8 * 1024 * 1024),
+                        "retained_path": target.relative_to(output).as_posix(),
+                    }
+                )
             return read_object(target)
 
     rurality.materialize(
-        derived / "sa2-routing-points.parquet", derived / "sa2-rurality.parquet",
-        worktree / "reports/sa2-rurality.json", cache_dir=cache,
-        source="arcgis", getter=refinement_getter, workers=4,
+        derived / "sa2-routing-points.parquet",
+        derived / "sa2-rurality.parquet",
+        worktree / "reports/sa2-rurality.json",
+        cache_dir=cache,
+        source="arcgis",
+        getter=refinement_getter,
+        workers=4,
     )
     finish_stage(stages, output, worktree / "reports/sa2-rurality.json")
     begin_stage(stages, "national_demand", output)
@@ -394,18 +462,23 @@ def verify_source_bindings(worktree: Path) -> dict[str, Any]:
     if core.get("inputs") != expected:
         raise ValueError("Core reports do not bind the complete candidate input set")
     outputs = core.get("outputs", [])
-    if len(outputs) != len(CORE_REPORTS) or {row.get("output") for row in outputs} != set(CORE_REPORTS):
+    if len(outputs) != len(CORE_REPORTS) or {row.get("output") for row in outputs} != set(
+        CORE_REPORTS
+    ):
         raise ValueError("Core report receipt has an incomplete output set")
     for row in outputs:
         name = row["output"]
-        if row.get("path") != f"{name}.json" or row.get("sha256") != sha256(reports / f"{name}.json"):
+        if row.get("path") != f"{name}.json" or row.get("sha256") != sha256(
+            reports / f"{name}.json"
+        ):
             raise ValueError(f"Core report receipt does not bind output: {name}")
     demand = "data/derived/national-demand-cells.parquet"
     routes = "data/derived/route-matrix.parquet"
     scenario = "reports/national-analysis/scenario_summary.json"
     bindings = {
         "distributional-equity": {
-            "demand_cells_sha256": demand, "route_matrix_sha256": routes,
+            "demand_cells_sha256": demand,
+            "route_matrix_sha256": routes,
             "ethnicity_sha256": "data/derived/sa2-ethnicity.parquet",
             "vehicle_access_sha256": "data/derived/sa2-vehicle-access.parquet",
         },
@@ -416,10 +489,12 @@ def verify_source_bindings(worktree: Path) -> dict[str, Any]:
         },
         "resilience-sensitivity": {
             "scenario_summary_sha256": scenario,
-            "national_demand_cells_sha256": demand, "route_matrix_sha256": routes,
+            "national_demand_cells_sha256": demand,
+            "route_matrix_sha256": routes,
         },
         "optimisation-comparison": {
-            "demand_cells_sha256": demand, "route_matrix_sha256": routes,
+            "demand_cells_sha256": demand,
+            "route_matrix_sha256": routes,
         },
     }
     observed = {}
@@ -453,10 +528,14 @@ def numeric_differences(old: Any, new: Any, *, limit: int = 200) -> dict[str, An
     def note(kind: str, path: str, before: Any, after: Any) -> None:
         counts[kind] = counts.get(kind, 0) + 1
         if len(structural) < limit:
-            structural.append({
-                "kind": kind, "path": path,
-                "historical": brief(before), "candidate": brief(after),
-            })
+            structural.append(
+                {
+                    "kind": kind,
+                    "path": path,
+                    "historical": brief(before),
+                    "candidate": brief(after),
+                }
+            )
 
     def visit(left: Any, right: Any, path: str) -> None:
         nonlocal changed
@@ -466,8 +545,14 @@ def numeric_differences(old: Any, new: Any, *, limit: int = 200) -> dict[str, An
             if left != right:
                 changed += 1
                 if len(changes) < limit:
-                    changes.append({"path": path, "historical": left, "candidate": right,
-                                    "difference": right - left})
+                    changes.append(
+                        {
+                            "path": path,
+                            "historical": left,
+                            "candidate": right,
+                            "difference": right - left,
+                        }
+                    )
         elif isinstance(left, dict) and isinstance(right, dict):
             ignored = {"generated_at", "runtime_seconds", "source_inputs"}
             for key in sorted((left.keys() - right.keys()) - ignored):
@@ -479,27 +564,39 @@ def numeric_differences(old: Any, new: Any, *, limit: int = 200) -> dict[str, An
         elif isinstance(left, list) and isinstance(right, list):
             for keys in ROW_KEYS:
                 rows = [*left, *right]
-                if rows and all(isinstance(row, dict) and all(key in row for key in keys)
-                                for row in rows):
+                if rows and all(
+                    isinstance(row, dict) and all(key in row for key in keys) for row in rows
+                ):
                     before = {tuple(str(row[key]) for key in keys): row for row in left}
                     after = {tuple(str(row[key]) for key in keys): row for row in right}
                     if len(before) != len(left) or len(after) != len(right):
                         continue
                     for identity in sorted(before.keys() - after.keys()):
-                        note("removed_identified_row", f"{path}/{'|'.join(identity)}",
-                             before[identity], None)
+                        note(
+                            "removed_identified_row",
+                            f"{path}/{'|'.join(identity)}",
+                            before[identity],
+                            None,
+                        )
                     for identity in sorted(after.keys() - before.keys()):
-                        note("added_identified_row", f"{path}/{'|'.join(identity)}",
-                             None, after[identity])
+                        note(
+                            "added_identified_row",
+                            f"{path}/{'|'.join(identity)}",
+                            None,
+                            after[identity],
+                        )
                     for identity in sorted(before.keys() & after.keys()):
                         visit(before[identity], after[identity], f"{path}/{'|'.join(identity)}")
                     return
             for index, (before, after) in enumerate(zip(left, right, strict=False)):
                 visit(before, after, f"{path}/{index}")
             for index in range(min(len(left), len(right)), max(len(left), len(right))):
-                note("removed_sequence_item" if index < len(left) else "added_sequence_item",
-                     f"{path}/{index}", left[index] if index < len(left) else None,
-                     right[index] if index < len(right) else None)
+                note(
+                    "removed_sequence_item" if index < len(left) else "added_sequence_item",
+                    f"{path}/{index}",
+                    left[index] if index < len(left) else None,
+                    right[index] if index < len(right) else None,
+                )
         elif type(left) is not type(right):
             note("type_or_null_transition", path, left, right)
         elif left != right:
@@ -510,9 +607,11 @@ def numeric_differences(old: Any, new: Any, *, limit: int = 200) -> dict[str, An
     visit(old, new, "")
     structural_count = sum(counts.values())
     return {
-        "changed_numeric_values": changed, "retained": changes,
+        "changed_numeric_values": changed,
+        "retained": changes,
         "truncated": changed > len(changes),
-        "structural_change_counts": counts, "structural_changes": structural,
+        "structural_change_counts": counts,
+        "structural_changes": structural,
         "structural_details_truncated": structural_count > len(structural),
         "comparison_boundary": (
             "Recorded historical report values only; missing original data are not inferred. "
@@ -524,21 +623,32 @@ def numeric_differences(old: Any, new: Any, *, limit: int = 200) -> dict[str, An
 def retain_outputs(worktree: Path, output: Path, candidate_id: str) -> dict[str, dict[str, Any]]:
     """Retain generated candidate inputs/reports without the raw NZDep workbook."""
     for relative in ("data/derived", "reports/national-analysis"):
-        destination = output / ("inputs" if relative == "data/derived" else "reports/national-analysis")
+        destination = output / (
+            "inputs" if relative == "data/derived" else "reports/national-analysis"
+        )
         shutil.copytree(worktree / relative, destination)
     for name in (
-        "sa2-census-stratifiers", "sa2-deprivation", "sa2-rurality",
-        "national-demand-cells", "national-demand-calibration", "travel-cost-parameters",
+        "sa2-census-stratifiers",
+        "sa2-deprivation",
+        "sa2-rurality",
+        "national-demand-cells",
+        "national-demand-calibration",
+        "travel-cost-parameters",
     ):
         shutil.copyfile(worktree / f"reports/{name}.json", output / f"reports/{name}.json")
     for name in REPORT_NAMES:
         report = output / f"reports/national-analysis/{name}.json"
-        write_json(report.with_suffix(".candidate.json"), {
-            "candidate_id": candidate_id, "report_sha256": sha256(report),
-            "qualification": "unqualified_candidate_evaluation",
-            "historical_scientific_replay_passed": False, "replacement_freeze_approved": False,
-            "metadata_notice": "Native generator wording is preserved; input identities belong to this candidate",
-        })
+        write_json(
+            report.with_suffix(".candidate.json"),
+            {
+                "candidate_id": candidate_id,
+                "report_sha256": sha256(report),
+                "qualification": "unqualified_candidate_evaluation",
+                "historical_scientific_replay_passed": False,
+                "replacement_freeze_approved": False,
+                "metadata_notice": "Native generator wording is preserved; input identities belong to this candidate",
+            },
+        )
     return {
         path.relative_to(output).as_posix(): {"bytes": path.stat().st_size, "sha256": sha256(path)}
         for path in sorted(output.rglob("*"))
@@ -552,7 +662,11 @@ def evaluate(candidate_dir: Path, output: Path, *, root: Path = ROOT) -> dict[st
     protected = receipt["protected_files"]
     verify_protected(root, protected)
     head = subprocess.run(
-        ["git", "rev-parse", "HEAD"], cwd=root, check=True, capture_output=True, text=True,
+        ["git", "rev-parse", "HEAD"],
+        cwd=root,
+        check=True,
+        capture_output=True,
+        text=True,
     ).stdout.strip()
     if head != receipt["source_revision"]:
         raise ValueError("Routing candidate and current source revision differ")
@@ -576,15 +690,19 @@ def evaluate(candidate_dir: Path, output: Path, *, root: Path = ROOT) -> dict[st
     sources: list[dict[str, Any]] = []
     stages: list[dict[str, Any]] = []
     result = {
-        "schema_version": "1.0.0", "candidate_id": receipt["candidate_id"],
-        "source_revision": head, "routing_receipt_sha256": sha256(candidate_dir / "receipt.json"),
+        "schema_version": "1.0.0",
+        "candidate_id": receipt["candidate_id"],
+        "source_revision": head,
+        "routing_receipt_sha256": sha256(candidate_dir / "receipt.json"),
         "started_at_utc": datetime.now(UTC).isoformat(),
         "disk_free_bytes_start": shutil.disk_usage(output).free,
-        "local_use_only": True, "replacement_freeze_approved": False,
+        "local_use_only": True,
+        "replacement_freeze_approved": False,
         "historical_scientific_replay_passed": False,
         "complete_historical_make_check_passed": False,
         "qualification": "unqualified_candidate_evaluation",
-        "source_captures": sources, "stages": stages,
+        "source_captures": sources,
+        "stages": stages,
     }
     try:
         with detached_worktree(root, head) as worktree:
@@ -605,7 +723,9 @@ def evaluate(candidate_dir: Path, output: Path, *, root: Path = ROOT) -> dict[st
                 verify_captures(output, sources)
                 for script, arguments in analysis_plan():
                     begin_stage(stages, script, output)
-                    python_command(worktree, script, list(arguments), logs / f"{Path(script).stem}.log")
+                    python_command(
+                        worktree, script, list(arguments), logs / f"{Path(script).stem}.log"
+                    )
                     finish_stage(stages, output)
                 result["cross_report_validation"] = json.loads(
                     (logs / "check_national_scientific_outputs.log").read_text(encoding="utf-8")
@@ -615,12 +735,15 @@ def evaluate(candidate_dir: Path, output: Path, *, root: Path = ROOT) -> dict[st
                 result["source_binding_validation"] = verify_source_bindings(worktree)
                 result["numeric_report_comparison"] = {
                     name: numeric_differences(
-                        historical[name], read_object(worktree / f"reports/national-analysis/{name}.json"),
+                        historical[name],
+                        read_object(worktree / f"reports/national-analysis/{name}.json"),
                         limit=100,
                     )
                     for name in REPORT_NAMES
                 }
-                write_json(output / "numeric-report-comparison.json", result["numeric_report_comparison"])
+                write_json(
+                    output / "numeric-report-comparison.json", result["numeric_report_comparison"]
+                )
                 verify_captures(output, sources)
                 result["files"] = retain_outputs(worktree, output, receipt["candidate_id"])
                 result["status"] = "candidate_scientific_reports_materialized_and_validated"
@@ -640,7 +763,8 @@ def evaluate(candidate_dir: Path, output: Path, *, root: Path = ROOT) -> dict[st
                         shutil.copyfile(path, destination)
                 result["partial_files"] = {
                     path.relative_to(output).as_posix(): {
-                        "bytes": path.stat().st_size, "sha256": sha256(path),
+                        "bytes": path.stat().st_size,
+                        "sha256": sha256(path),
                     }
                     for directory in ("partial-inputs", "partial-reports", "input-stage-reports")
                     for path in sorted((output / directory).rglob("*"))
@@ -673,22 +797,35 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     result = evaluate(args.candidate_dir.resolve(), args.output.resolve())
-    print(json.dumps({
-        "status": result["status"], "candidate_id": result["candidate_id"],
-        "source_revision": result["source_revision"],
-        "historical_scientific_replay_passed": False, "replacement_freeze_approved": False,
-        "historical_freeze_unchanged": result["historical_freeze_unchanged"],
-        "cross_report_validation": result["cross_report_validation"],
-        "source_binding_validation": result["source_binding_validation"],
-        "numeric_report_comparison": {
-            name: {**summary, "retained": summary["retained"][:8],
-                   "structural_changes": summary["structural_changes"][:8],
-                   "log_detail_truncated": (len(summary["retained"]) > 8
-                                            or len(summary["structural_changes"]) > 8)}
-            for name, summary in result["numeric_report_comparison"].items()
-        },
-        "receipt_sha256": sha256(args.output / "receipt.json"),
-    }, indent=2, sort_keys=True, allow_nan=False))
+    print(
+        json.dumps(
+            {
+                "status": result["status"],
+                "candidate_id": result["candidate_id"],
+                "source_revision": result["source_revision"],
+                "historical_scientific_replay_passed": False,
+                "replacement_freeze_approved": False,
+                "historical_freeze_unchanged": result["historical_freeze_unchanged"],
+                "cross_report_validation": result["cross_report_validation"],
+                "source_binding_validation": result["source_binding_validation"],
+                "numeric_report_comparison": {
+                    name: {
+                        **summary,
+                        "retained": summary["retained"][:8],
+                        "structural_changes": summary["structural_changes"][:8],
+                        "log_detail_truncated": (
+                            len(summary["retained"]) > 8 or len(summary["structural_changes"]) > 8
+                        ),
+                    }
+                    for name, summary in result["numeric_report_comparison"].items()
+                },
+                "receipt_sha256": sha256(args.output / "receipt.json"),
+            },
+            indent=2,
+            sort_keys=True,
+            allow_nan=False,
+        )
+    )
     return 0
 
 

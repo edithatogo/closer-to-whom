@@ -36,13 +36,21 @@ def candidate(tmp_path: Path) -> Path:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(f"synthetic inventory fixture: {relative}".encode())
         files[relative] = {"bytes": path.stat().st_size, "sha256": replay.sha256(path)}
-    write(directory / "receipt.json", {
-        "schema_version": "1.0.0", "candidate_id": "test-candidate",
-        "source_revision": "a" * 40, "status": replay.EXPECTED_STATUS,
-        "local_use_only": True, "replacement_freeze_approved": False,
-        "historical_freeze_unchanged": True, "historical_scientific_replay_passed": False,
-        "files": files, "protected_files": {"data/public/input-freeze.yaml": "b" * 64},
-    })
+    write(
+        directory / "receipt.json",
+        {
+            "schema_version": "1.0.0",
+            "candidate_id": "test-candidate",
+            "source_revision": "a" * 40,
+            "status": replay.EXPECTED_STATUS,
+            "local_use_only": True,
+            "replacement_freeze_approved": False,
+            "historical_freeze_unchanged": True,
+            "historical_scientific_replay_passed": False,
+            "files": files,
+            "protected_files": {"data/public/input-freeze.yaml": "b" * 64},
+        },
+    )
     return directory
 
 
@@ -63,9 +71,13 @@ def test_tampered_input_fails_before_creating_outputs(candidate: Path) -> None:
     assert path.read_bytes() == b"x" * len(original)
 
 
-@pytest.mark.parametrize("field", [
-    "replacement_freeze_approved", "historical_scientific_replay_passed",
-])
+@pytest.mark.parametrize(
+    "field",
+    [
+        "replacement_freeze_approved",
+        "historical_scientific_replay_passed",
+    ],
+)
 def test_candidate_cannot_assert_frozen_approval(candidate: Path, field: str) -> None:
     receipt = replay.read_object(candidate / "receipt.json")
     receipt[field] = True
@@ -87,7 +99,8 @@ def test_inventory_cannot_escape_selected_artifact(candidate: Path) -> None:
     outside.write_bytes(b"outside")
     receipt = replay.read_object(candidate / "receipt.json")
     receipt["files"]["../outside.json"] = {
-        "bytes": outside.stat().st_size, "sha256": replay.sha256(outside),
+        "bytes": outside.stat().st_size,
+        "sha256": replay.sha256(outside),
     }
     write(candidate / "receipt.json", receipt)
     with pytest.raises(ValueError, match="Unsafe receipt path"):
@@ -141,24 +154,29 @@ def bound_tree(tmp_path: Path) -> Path:
     def digest(relative: str) -> str:
         return replay.sha256(root / relative)
 
-    write(reports / "receipt.json", {
-        "status": "completed_source_backed_aggregate_analysis",
-        "inputs": {
-            "aggregate_demand": digest("data/derived/national-demand-cells.parquet"),
-            "candidate_facilities": digest("data/derived/facility-registry.parquet"),
-            "baseline_osrm_routes": digest("data/derived/route-matrix.parquet"),
-            "spatial_sensitivity_osrm_routes":
-                digest("data/derived/route-matrix-spatial-sensitivity.parquet"),
-            "travel_cost_parameters": digest("reports/travel-cost-parameters.json"),
+    write(
+        reports / "receipt.json",
+        {
+            "status": "completed_source_backed_aggregate_analysis",
+            "inputs": {
+                "aggregate_demand": digest("data/derived/national-demand-cells.parquet"),
+                "candidate_facilities": digest("data/derived/facility-registry.parquet"),
+                "baseline_osrm_routes": digest("data/derived/route-matrix.parquet"),
+                "spatial_sensitivity_osrm_routes": digest(
+                    "data/derived/route-matrix-spatial-sensitivity.parquet"
+                ),
+                "travel_cost_parameters": digest("reports/travel-cost-parameters.json"),
+            },
+            "outputs": outputs,
         },
-        "outputs": outputs,
-    })
+    )
     demand = digest("data/derived/national-demand-cells.parquet")
     routes = digest("data/derived/route-matrix.parquet")
     scenario = digest("reports/national-analysis/scenario_summary.json")
     bindings = {
         "distributional-equity": {
-            "demand_cells_sha256": demand, "route_matrix_sha256": routes,
+            "demand_cells_sha256": demand,
+            "route_matrix_sha256": routes,
             "ethnicity_sha256": digest("data/derived/sa2-ethnicity.parquet"),
             "vehicle_access_sha256": digest("data/derived/sa2-vehicle-access.parquet"),
         },
@@ -173,7 +191,8 @@ def bound_tree(tmp_path: Path) -> Path:
             "route_matrix_sha256": routes,
         },
         "optimisation-comparison": {
-            "demand_cells_sha256": demand, "route_matrix_sha256": routes,
+            "demand_cells_sha256": demand,
+            "route_matrix_sha256": routes,
         },
     }
     for name, source in bindings.items():
@@ -217,21 +236,28 @@ def test_validator_runs_after_all_report_generators() -> None:
     names = [name for name, _ in replay.analysis_plan()]
     assert names[-1] == "check_national_scientific_outputs.py"
     assert set(names[:-1]) == {
-        "materialize_national_analysis.py", "materialize_treatment_delivery_scenarios.py",
-        "materialize_distributional_equity.py", "materialize_capacity_cost_perspective.py",
-        "materialize_resilience_sensitivity.py", "materialize_optimisation_comparison.py",
+        "materialize_national_analysis.py",
+        "materialize_treatment_delivery_scenarios.py",
+        "materialize_distributional_equity.py",
+        "materialize_capacity_cost_perspective.py",
+        "materialize_resilience_sensitivity.py",
+        "materialize_optimisation_comparison.py",
     }
 
 
 def test_numeric_comparison_aligns_rows_and_ignores_timings() -> None:
-    old = {"rows": [
-        {"configuration_id": "a", "mean": 12.0, "runtime_seconds": 1.0},
-        {"configuration_id": "b", "mean": 24.0, "runtime_seconds": 2.0},
-    ]}
-    new = {"rows": [
-        {"configuration_id": "b", "mean": 24.0, "runtime_seconds": 9.0},
-        {"configuration_id": "a", "mean": 10.0, "runtime_seconds": 8.0},
-    ]}
+    old = {
+        "rows": [
+            {"configuration_id": "a", "mean": 12.0, "runtime_seconds": 1.0},
+            {"configuration_id": "b", "mean": 24.0, "runtime_seconds": 2.0},
+        ]
+    }
+    new = {
+        "rows": [
+            {"configuration_id": "b", "mean": 24.0, "runtime_seconds": 9.0},
+            {"configuration_id": "a", "mean": 10.0, "runtime_seconds": 8.0},
+        ]
+    }
     result = replay.numeric_differences(old, new)
     assert result["changed_numeric_values"] == 1
     assert result["retained"] == [
@@ -262,18 +288,22 @@ def test_query_credentials_are_redacted_case_insensitively() -> None:
     assert value == "https://example.test/query?layer=111198"
 
 
-@pytest.mark.parametrize("payload", [
-    b'{"echo":"private a&b"}',
-    b'{"echo":"private%20a%26b"}',
-    b'{"echo":"private+a%26b"}',
-])
+@pytest.mark.parametrize(
+    "payload",
+    [
+        b'{"echo":"private a&b"}',
+        b'{"echo":"private%20a%26b"}',
+        b'{"echo":"private+a%26b"}',
+    ],
+)
 def test_encoded_token_echo_is_rejected(payload: bytes) -> None:
     with pytest.raises(ValueError, match="echoed an access token"):
         replay.refuse_token_echo("https://example.test/?Api_Key=private%20a%26b", payload)
 
 
 def test_echoing_download_writes_no_payload(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     class Response:
         status = 200
@@ -299,8 +329,11 @@ def test_echoing_download_writes_no_payload(
 def test_retained_capture_mutation_is_detected(tmp_path: Path) -> None:
     path = tmp_path / "sources/census.json"
     write(path, {"features": [1]})
-    record = {"retained_path": "sources/census.json",
-              "bytes": path.stat().st_size, "sha256": replay.sha256(path)}
+    record = {
+        "retained_path": "sources/census.json",
+        "bytes": path.stat().st_size,
+        "sha256": replay.sha256(path),
+    }
     replay.verify_captures(tmp_path, [record])
     write(path, {"features": [2]})
     with pytest.raises(ValueError, match="Retained source capture changed"):
@@ -324,15 +357,20 @@ def test_structural_and_null_changes_are_visible() -> None:
     }
     result = replay.numeric_differences(old, new)
     assert result["structural_change_counts"] == {
-        "removed_mapping_key": 1, "added_mapping_key": 1,
-        "removed_identified_row": 1, "added_identified_row": 1,
-        "type_or_null_transition": 1, "categorical_change": 1,
+        "removed_mapping_key": 1,
+        "added_mapping_key": 1,
+        "removed_identified_row": 1,
+        "added_identified_row": 1,
+        "type_or_null_transition": 1,
+        "categorical_change": 1,
     }
     assert result["changed_numeric_values"] == 0
 
 
 def test_failed_stage_retains_new_inputs_without_old_reports(
-    candidate: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+    candidate: Path,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     root = tmp_path / "repo"
     frozen = root / "data/public/input-freeze.yaml"
@@ -352,7 +390,11 @@ def test_failed_stage_retains_new_inputs_without_old_reports(
         yield worktree
 
     def fail_after_input(
-        current: Path, output: Path, _logs: Path, _sources: Any, stages: Any,
+        current: Path,
+        output: Path,
+        _logs: Path,
+        _sources: Any,
+        stages: Any,
     ) -> None:
         replay.begin_stage(stages, "fixture_failure", output)
         (current / "data/derived/sa2-ethnicity.parquet").write_bytes(b"generated-before-failure")
@@ -360,14 +402,19 @@ def test_failed_stage_retains_new_inputs_without_old_reports(
         raise RuntimeError("Synthetic generator failure")
 
     monkeypatch.setattr(replay, "detached_worktree", isolated)
-    monkeypatch.setattr(replay.subprocess, "run", lambda *_args, **_kwargs:
-                        SimpleNamespace(stdout="a" * 40 + "\n"))
+    monkeypatch.setattr(
+        replay.subprocess, "run", lambda *_args, **_kwargs: SimpleNamespace(stdout="a" * 40 + "\n")
+    )
     monkeypatch.setattr(replay, "capture_nonrouting", fail_after_input)
     output = candidate / "scientific-replay"
     with pytest.raises(RuntimeError, match="Synthetic generator failure"):
         replay.evaluate(candidate, output, root=root)
-    assert (output / "partial-inputs/sa2-ethnicity.parquet").read_bytes() == b"generated-before-failure"
-    assert {path.name for path in (output / "partial-reports").iterdir()} == {"scenario_summary.json"}
+    assert (
+        output / "partial-inputs/sa2-ethnicity.parquet"
+    ).read_bytes() == b"generated-before-failure"
+    assert {path.name for path in (output / "partial-reports").iterdir()} == {
+        "scenario_summary.json"
+    }
     assert (root / "reports/national-analysis/scenario_summary.json").read_bytes() == original
     failed = replay.read_object(output / "receipt.json")
     assert failed["status"] == "candidate_scientific_evaluation_failed"
