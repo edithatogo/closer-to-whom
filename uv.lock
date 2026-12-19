@@ -250,6 +250,7 @@ name = "closer-to-whom"
 version = "0.2.0"
 source = { editable = "." }
 dependencies = [
+    { name = "defusedxml" },
     { name = "numpy" },
     { name = "platformdirs" },
     { name = "polars" },
@@ -275,7 +276,6 @@ all = [
     { name = "codespell" },
     { name = "coverage" },
     { name = "dash" },
-    { name = "defusedxml" },
     { name = "deptry" },
     { name = "duckdb" },
     { name = "geopandas" },
@@ -319,7 +319,6 @@ dev = [
     { name = "build" },
     { name = "codespell" },
     { name = "coverage" },
-    { name = "defusedxml" },
     { name = "deptry" },
     { name = "hypothesis" },
     { name = "interrogate" },
@@ -369,7 +368,7 @@ requires-dist = [
     { name = "codespell", marker = "extra == 'dev'", specifier = ">=2.4" },
     { name = "coverage", extras = ["toml"], marker = "extra == 'dev'", specifier = ">=7.6" },
     { name = "dash", marker = "extra == 'dashboard'", specifier = ">=2.18" },
-    { name = "defusedxml", marker = "extra == 'dev'", specifier = ">=0.7.1" },
+    { name = "defusedxml", specifier = ">=0.7.1" },
     { name = "deptry", marker = "extra == 'dev'", specifier = ">=0.21" },
     { name = "duckdb", marker = "extra == 'geo'", specifier = ">=1.2" },
     { name = "geopandas", marker = "extra == 'geo'", specifier = ">=1.0" },

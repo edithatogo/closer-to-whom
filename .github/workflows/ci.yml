@@ -47,6 +47,13 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
+      - name: Smoke test source inventory without dev dependencies
+        run: |
+          uv sync --locked --no-dev
+          uv run --locked --no-sync python scripts/inspect_stats_nz_structure.py \
+            tests/fixtures/stats-nz-structure.xml \
+            "$RUNNER_TEMP/stats-nz-structure-inventory.json"
+          test -s "$RUNNER_TEMP/stats-nz-structure-inventory.json"
       - run: uv sync --locked --all-extras
       - name: Static quality
         run: |

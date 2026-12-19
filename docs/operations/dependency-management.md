@@ -1,24 +1,46 @@
 # Dependency management policy
 
-The repository is qualifying hosted Renovate as its single dependency updater in
+Hosted Renovate is the repository's single version updater for Python, Docker,
+GitHub Actions and runtime manifests. The migration is tracked in
 [issue #187](https://github.com/edithatogo/closer-to-whom/issues/187).
 `renovate.json` inherits `github>edithatogo/renovate-config`; the machine-readable
 ownership and rollout contract is `.github/dependency-policy.yaml`.
 
-## Receiving gate
+## Receiving evidence
 
-Dependabot remains the declared authority during qualification. Its existing
-`.github/dependabot.yml` is deliberately retained until a receiving Renovate run
-shows complete Python, Docker and GitHub Actions coverage with no unresolved
-configuration or package-lookup errors. Parallel configuration is temporary and
-must not be reported as completed single-bot ownership.
+The replacement qualified on merged revision
+`de880ea59e46939c7b3e67c03165e7ac6ee97906` on 19 December 2026. The
+[native validation run](https://github.com/edithatogo/closer-to-whom/actions/runs/50473376052)
+passed strict configuration validation and all six policy/extraction tests using
+Renovate 44.166.0. It tested merge revision
+`24b53cdcb5abfc0e3e8fa52e5b11d3d2d5834eaf`, whose tree
+`8c2163e0598fa363884cc24c8085eda270f45ac8` is identical to received main.
+The retained artifact verifies `uv.lock`, 26 actual Python runtime records across
+all five managers and three package identities, and both Rust `stable` records.
 
 The [Dependency Dashboard](https://github.com/edithatogo/closer-to-whom/issues/214)
-and active Renovate pull requests establish app access. The 19 December 2026
-pre-migration dashboard also exposed two coverage problems: a SciPy lookup error,
-and bare Action SHAs without version comments. Public PyPI returned SciPy metadata
-successfully; this does not establish that the hosted updater's retry succeeded.
-Retain its fresh dashboard/run evidence before retiring the fallback.
+then refreshed at 10:02:18 UTC. Hosted intake detected all 105 immutable Action
+references across 26 workflows, the Python manifest including SciPy and
+pytest-gremlins, hashed uv requirements, both Dockerfiles and Docker Compose.
+It scheduled lockfile maintenance and grouped Action updates, reported no lookup
+or configuration errors, and cleared the manual-run request. No Python 3.15
+proposal remained. Renovate itself closed
+[proposal #229](https://github.com/edithatogo/closer-to-whom/pull/229) unmerged at
+10:02:19 UTC. The ownership contract records the exact revision, evidence URLs,
+observation time and dashboard-body hash.
+
+With that receiving gate satisfied, `.github/dependabot.yml` has been removed and
+each ecosystem's owner is `renovate`. GitHub vulnerability alerts and independent
+dependency/security scanning stay enabled. Removing the version-update file does
+not disable those controls or upgrade existing dependencies. Overlapping stale
+bot proposals are reconciled separately against the qualified policy.
+
+### Migration history
+
+The pre-migration dashboard exposed a SciPy lookup failure and bare Action SHAs
+without version comments. The migration retained Dependabot coverage until
+Renovate's actual intake, rather than an independent PyPI lookup alone, qualified
+the replacement.
 
 The first merged receiving revision,
 `3d5d65b12478eac52cb9c92283b5739bbbf48599`, restored SciPy lookup and all 105
@@ -27,16 +49,10 @@ immutable Action references across 26 workflows. The dashboard refresh at
 [Python proposal #229](https://github.com/edithatogo/closer-to-whom/pull/229)
 changed `mise.toml` from 3.14 to 3.15.3. Renovate extracts `python/cpython` for
 mise and `actions/python-versions` for setup-python, in addition to `python`
-for the other managers. The local restriction now covers all three identities,
-and the native regression checks the actual extracted repository records. A
-fresh hosted receiving run must confirm this correction before retirement.
-
-After that receiving gate, remove the Dependabot version-update file and change
-the ownership contract to `renovate`, with the exact receiving revision and
-evidence links. Retire overlapping bot proposals without upgrading their contents
-implicitly. GitHub vulnerability alerts and independent dependency/security
-scanning stay enabled; removing a version-update file does not mean disabling
-those controls.
+for the other managers. The corrected local restriction covers all three
+identities, and the native regression checks the actual extracted Python and
+Rust records. The second receiving run above confirmed that correction before
+the fallback version updater was retired.
 
 ## Inherited policy and local exceptions
 
