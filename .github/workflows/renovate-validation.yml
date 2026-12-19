@@ -44,10 +44,10 @@ jobs:
           node-version: "24.24.0"
       - name: Install the locked native validator
         working-directory: tests/renovate
-        run: npm ci --ignore-scripts --no-audit --no-fund
+        run: npm ci --include=dev --ignore-scripts --no-audit --no-fund
       - name: Audit the installed dependency graph
         working-directory: tests/renovate
-        run: npm audit --audit-level=moderate --json > "${RUNNER_TEMP}/renovate-audit.json"
+        run: npm audit --include=dev --audit-level=moderate --json > "${RUNNER_TEMP}/renovate-audit.json"
       - name: Qualify and apply the reviewed archive compatibility migration
         working-directory: tests/renovate
         env:
@@ -58,7 +58,7 @@ jobs:
       - name: Install and verify the pinned native regex engine
         working-directory: tests/renovate
         run: |
-          npm rebuild re2 --ignore-scripts=false
+          npm rebuild re2 --include=dev --ignore-scripts=false
           node verify-install.mjs
       - name: Validate repository configuration
         run: tests/renovate/node_modules/.bin/renovate-config-validator --strict --no-global renovate.json

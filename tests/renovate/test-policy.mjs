@@ -177,11 +177,17 @@ test('native npm extraction covers the validator and its integrity lock', async 
   const manifest = 'tests/renovate/package.json';
   const lockfile = 'tests/renovate/package-lock.json';
   const text = await readFile(manifest, 'utf8');
+  const declared = JSON.parse(text);
+  assert.equal(declared.private, true);
+  assert.equal(Object.hasOwn(declared, 'dependencies'), false);
+  assert.deepEqual(declared.devDependencies, { renovate: observations.renovate_version });
   const extracted = await npm.extractPackageFile(text, manifest, {});
   assert.ok(extracted);
   assert.equal(extracted.managerData.npmLock, lockfile);
   const dependency = extracted.deps.find((dep) => dep.depName === 'renovate');
   assert.ok(dependency);
+  assert.equal(dependency.depType, 'devDependencies');
+  assert.equal(extracted.deps.some((dep) => dep.depType === 'dependencies'), false);
   assert.equal(dependency.currentValue, observations.renovate_version);
   const overrides = extracted.deps.filter((dep) => dep.depType === 'overrides');
   assert.deepEqual(new Map(overrides.map((dep) => [dep.depName, dep.currentValue])), new Map([
@@ -200,6 +206,7 @@ test('native npm extraction covers the validator and its integrity lock', async 
     lockfile,
     lockfile_sha256: createHash('sha256').update(lockText).digest('hex'),
     version: dependency.currentValue,
+    dependency_scope: 'development',
     overrides: overrides.map(({ depName, currentValue }) => ({ name: depName, version: currentValue })),
   };
 });

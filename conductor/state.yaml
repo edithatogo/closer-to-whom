@@ -44,6 +44,9 @@ current_method_followthrough:
   retained_candidate_qualification: ten_current_reports_source_bound_and_independently_verified
   native_validator: Renovate_45.43.6_Node_24.24.0_integrity_locked_with_guarded_Yarn_migration
   native_dependency_receipt: conductor/receipts/SEC-023-native-validator-repair-2026-12-19.json
+  native_dependency_scope: development_only_private_validation_harness
+  native_scope_receipt: conductor/receipts/SEC-023-native-validator-development-scope-2026-12-19.json
+  native_development_security_gate: required_review_audits_complete_lock_including_development
   native_verification_scope: local_migration_6_policy_8_compatibility_7_tests_passed
   npm_audit: zero_reported_advisories_on_reviewed_582_package_graph
   native_hosted_acceptance_rule: exact_receiving_source_must_pass_ordinary_RE2_and_security_gates

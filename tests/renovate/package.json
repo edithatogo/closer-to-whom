@@ -8,7 +8,7 @@
   "allowScripts": {
     "re2": true
   },
-  "dependencies": {
+  "devDependencies": {
     "renovate": "45.43.6"
   },
   "overrides": {

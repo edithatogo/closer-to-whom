@@ -496,3 +496,23 @@ decisions:
       Future package changes must fail the source guards until reviewed; remove this adaptation
       only after a supported upstream package fixes both archive paths and passes the same gates.
       This does not modify hosted Renovate's updater, scientific dependencies or any security gate.
+  - id: DEC-046
+    date: 2026-12-19
+    status: accepted
+    decision: >-
+      Classify Renovate and its locked validation-only dependency graph as development
+      dependencies of the private tests/renovate harness. Explicitly include development
+      dependencies in native installation and audit. Add a lock-only audit of that complete
+      graph to the already required dependency-review job, without install scripts, so a
+      moderate-or-higher advisory continues to block merging. Preserve the existing runtime
+      dependency-review scope, AGPL denial, severity threshold, required checks and ruleset.
+    rationale: >-
+      Hosted source 353acace passed the ordinary native RE2 installation, all 21 native tests,
+      all scientific CI jobs and a zero-finding npm audit. Dependency review then rejected
+      Renovate and detect-tools because the test manifest incorrectly described them as runtime
+      dependencies. The exact pinned review action defaults to runtime scope before applying
+      both its licence and vulnerability checks. Built Python wheel and source-archive inspection
+      found no installed Node packages, and the application does not depend on this test harness.
+      Correct scope metadata does not alter the packages' licences or grant a licence exception.
+      The separate required full-graph audit preserves vulnerability coverage for the corrected
+      development scope. Installed versions, integrity values and scientific results stay unchanged.

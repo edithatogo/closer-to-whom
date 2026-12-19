@@ -66,9 +66,12 @@ def test_native_validator_dependencies_have_exact_versions_and_sha512_integrity(
     lock = json.loads(Path("tests/renovate/package-lock.json").read_text(encoding="utf-8"))
     assert manifest["private"] is True
     assert manifest["allowScripts"] == {"re2": True}
+    assert "dependencies" not in manifest
     assert lock["lockfileVersion"] == 3
-    assert lock["packages"][""]["dependencies"] == manifest["dependencies"]
-    version = manifest["dependencies"]["renovate"]
+    assert "dependencies" not in lock["packages"][""]
+    assert lock["packages"][""]["devDependencies"] == manifest["devDependencies"]
+    version = manifest["devDependencies"]["renovate"]
+    assert manifest["devDependencies"] == {"renovate": version}
     assert re.fullmatch(r"\d+\.\d+\.\d+", version)
     assert lock["packages"]["node_modules/renovate"]["version"] == version
     migration = json.loads(
@@ -82,6 +85,7 @@ def test_native_validator_dependencies_have_exact_versions_and_sha512_integrity(
     for name, package in lock["packages"].items():
         if not name:
             continue
+        assert package["dev"] is True, name
         assert package["resolved"].startswith("https://registry.npmjs.org/"), name
         algorithm, encoded = package["integrity"].split("-", 1)
         assert algorithm == "sha512", name

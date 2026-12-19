@@ -111,10 +111,13 @@ constructed generic Python record. Their retained observations complement the
 hosted updater's actual receiving run; they do not substitute for it.
 
 The validator has a private npm manifest and generated lockfile in
-`tests/renovate/`. The lockfile records the exact Renovate version and the resolved
-tarball URL and SHA512 integrity for every dependency. CI runs `npm ci` with
-lifecycle scripts disabled, which refuses a manifest/lockfile mismatch and verifies
-the locked package bytes. It audits that graph and applies the reviewed Yarn archive
+`tests/renovate/`. Renovate is a development dependency of this validation project;
+the manifest declares no runtime dependencies. Every locked package, including
+optional packages, is marked for development use. The lockfile records the exact
+Renovate version and the resolved tarball URL and SHA512 integrity for every
+dependency. CI runs `npm ci` with lifecycle scripts disabled and development
+dependencies explicitly included, which refuses a manifest/lockfile mismatch and
+verifies the locked package bytes. It audits that graph and applies the reviewed Yarn archive
 compatibility migration described below before loading the validator. It then
 rebuilds only RE2, the native regex engine used by
 Renovate. The RE2 package includes the expected SHA256 for its prebuilt binary inside
@@ -125,14 +128,38 @@ and native tests load the same local installation. The npm manifest is owned by
 Renovate under the existing explicit merge policy; it does not introduce another
 updater.
 
+Installation, RE2 rebuilding and the audit explicitly include development dependencies
+even when the surrounding environment selects production mode. Classifying the
+validator correctly does not change its upstream licenses or waive vulnerabilities.
+The native policy tests verify its actual development-scope extraction, and the
+Python policy test checks the development classification and integrity of the
+complete lock.
+
+The already required `Dependency review / review` job also audits the complete
+validator lock with `--include=dev --package-lock-only --ignore-scripts` and the
+existing moderate severity threshold. This audit reads the lock without installing
+or running dependency code, and a failed audit blocks the job. Its JSON result is
+retained in the job log. The separate native job retains its installed-graph audit
+and runtime qualification artifacts.
+
+The existing dependency-review action and its AGPL denial remain unchanged. Its
+[pinned configuration](https://github.com/actions/dependency-review-action/blob/bbc44d14a204704ccc493733616cd1e93a0321ec/src/schemas.ts)
+defaults to runtime dependencies, and its
+[implementation](https://github.com/actions/dependency-review-action/blob/bbc44d14a204704ccc493733616cd1e93a0321ec/src/main.ts)
+filters scope before checking licences and vulnerabilities. Correcting this
+test harness's declaration requires no licence allowance; the explicit required
+lock audit preserves vulnerability coverage for all its development dependencies.
+See the [npm audit contract](https://docs.npmjs.com/cli/v11/commands/npm-audit/) and
+the [development-scope receipt](https://github.com/edithatogo/closer-to-whom/blob/main/conductor/receipts/SEC-023-native-validator-development-scope-2026-12-19.json).
+
 Run the same checks from the repository root:
 
 ```sh
-npm --prefix tests/renovate ci --ignore-scripts --no-audit --no-fund
-npm --prefix tests/renovate audit --audit-level=moderate --json
+npm --prefix tests/renovate ci --include=dev --ignore-scripts --no-audit --no-fund
+npm --prefix tests/renovate audit --include=dev --audit-level=moderate --json
 node --test tests/renovate/test-migration.mjs
 node tests/renovate/migrate-native-dependencies.mjs
-npm --prefix tests/renovate rebuild re2 --ignore-scripts=false
+npm --prefix tests/renovate rebuild re2 --include=dev --ignore-scripts=false
 node tests/renovate/verify-install.mjs
 tests/renovate/node_modules/.bin/renovate-config-validator --strict --no-global renovate.json
 node --test tests/renovate/test-policy.mjs
@@ -140,7 +167,7 @@ node tests/renovate/test-compatibility.mjs
 ```
 
 Regenerate the lockfile through npm when changing the declared validator version:
-`npm --prefix tests/renovate install --package-lock-only --ignore-scripts --no-audit --no-fund`.
+`npm --prefix tests/renovate install --package-lock-only --include=dev --ignore-scripts --no-audit --no-fund`.
 Review the manifest and lockfile together, then run the checks above. See the
 official [npm ci contract](https://docs.npmjs.com/cli/v11/commands/npm-ci/),
 [lockfile format](https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/)
