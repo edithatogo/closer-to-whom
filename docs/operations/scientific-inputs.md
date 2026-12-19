@@ -26,7 +26,9 @@ Use the locked Python 3.14 environment. Inspect all missing or mismatched inputs
 uv run python scripts/restore_scientific_inputs.py --check
 ```
 
-The diagnostic lists each required path and its expected digest. If an approved owner-held
+The diagnostic lists each required path and its expected digest. `make check` performs this same
+byte verification before any scientific materializer writes a report and validates the cross-report
+contract again after generation. If an approved owner-held
 backup contains the originals, assemble a separate directory containing exactly the four files
 above, with those filenames directly inside it. Keep other inputs and receipts outside that
 directory. Restore with:
@@ -101,3 +103,72 @@ reproducibility dependency. Software tests, repository-control verification and 
 coverage upload cannot establish that the national scientific reports can be
 regenerated. A new source vintage would need explicit source and scientific
 reconciliation; the restore command does not silently create a replacement freeze.
+
+## Verify the source before reconstruction
+
+Both the frozen routing and frozen national-analysis workflows verify the newly downloaded
+population CSV and its Parquet derivative before using either for origins, demand, or strata:
+
+```bash
+uv run python scripts/check_frozen_source.py population \
+  --csv artifacts/source/population.csv \
+  --parquet data/derived/stats-nz-population.parquet
+```
+
+The expected identities come from `latest_sa2_capture` in the committed population receipt.
+The older top-level capture is a different historical acquisition and is not the SA2 baseline.
+A missing file, incomplete receipt, or different byte hash stops the workflow. Matching row
+counts, geography codes, or column names cannot override a mismatch. The command prints an
+identity receipt on success and does not write inputs or update source records.
+
+The routing workflow also checks the PBF SHA256 against the committed network freeze before
+building its graph. Size and MD5 remain secondary cross-checks:
+
+```bash
+uv run python scripts/check_frozen_source.py pbf --input data/raw/osrm/new-zealand-260723.osm.pbf
+```
+
+The successful 19 December population capture is a separate candidate. Its 2,313-area shape
+matches the old quality report, but its CSV and Parquet digests differ and the same recorded
+49-area fallback subtotal is 3,210 rather than 3,220. It must therefore fail these frozen-source
+checks. This comparison concerns the specified subset, not a national population change.
+
+A complete new national replay also needs the population-weighted routing sensitivity,
+facility registry, and cost-parameter receipt. The four-file `make check` prerequisite alone
+does not establish that the five CTW-050 reports were regenerated. Historical CTW-050 and
+later distributional reports record different route captures; their identities remain distinct.
+
+## Evaluate a separate source candidate
+
+The manual `scientific-input-candidate.yml` workflow requires `confirm=CANDIDATE` on exact
+`main` in a public repository. It uses a standard free Ubuntu runner with a 120-minute bound.
+It does not publish, modify the source freeze, or write into the historical input/report paths.
+
+The fixed population producer is run `50475590635`, artifact `17305027120`, source commit
+`c935f57bdc551f33d46cf77dbd0e32911e25d15d`. The complete ZIP digest and all seven member
+digests must match before extraction. The workflow uses only the existing repository token
+with Actions read permission; no Stats NZ credential or new credential is required.
+
+The separate road source is `new-zealand-261218.osm.pbf`, 407,662,662 bytes, with SHA256
+`7f44329359c4ed4154184efba5b0669b49a087f59277b97a68d0a4679f8d1aad` and provider MD5
+`80a40be5e85c34484424ace254d48260`. The helper checks these pins before graph construction.
+The original OSRM image and native materializers remain in use.
+
+Candidate outputs are confined to `artifacts/scientific-input-candidate/`. The final receipt
+requires both complete, unique, finite baseline and spatial origin-destination matrices,
+the declared engine/version, and no approximate routes. It binds all retained files and verifies
+that tracked freezes, reports, assumptions, and source records did not change. Geographic query
+provenance excludes access tokens; response bytes containing a token are refused.
+
+The uploaded artifact retains source captures, intermediate inputs, both matrices, notices
+and provenance. The large PBF and generated graph remain in runner temporary storage and are
+excluded. Actions retention is 14 days; retain required source and candidate bytes in approved
+owner-controlled storage before expiry. The pinned population artifact itself expires on
+2 January 2027. A retained copy can still be checked locally against its original receipt;
+a future workflow needs a separately recorded, permitted retrieval location.
+
+A routing candidate is not a full national scientific replay. Complete the demand and strata
+pipeline, generate all five main reports and their four extensions from one consistent
+candidate input set, validate their source identities and scientific contracts, and compare
+the permitted summary outcomes before considering adoption. No replacement freeze is approved
+by this workflow, and issue #116 remains open until its recorded acceptance is resolved.

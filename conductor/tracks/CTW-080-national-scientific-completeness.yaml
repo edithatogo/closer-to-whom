@@ -52,10 +52,12 @@ work_packages:
     acceptance:
       - Recover the four required scientific inputs from approved storage or deterministic reconstruction using their recorded sources, rights, and exact SHA256 identities.
       - Treat any new Stats NZ API capture as a separate acquisition with current attribution, terms evidence, and transformation notices; verify its bytes against the frozen source before using it for reconstruction.
+      - Verify the latest SA2 capture CSV and Parquet identities before frozen workflow reconstruction; verify the pinned PBF SHA256 before graph construction.
       - Validate the entire supplied bundle before restoring ignored derived inputs, preserve existing files, and retain an exact recovery receipt without publishing restricted payloads.
       - Preserve all frozen source hashes, model assumptions, and scientific claim boundaries; any source-vintage change requires a separate recorded reconciliation.
       - Run the complete scientific make check chain with the recovered inputs and retain its source-bound result before claiming reproducibility.
       - Keep this dependency open when required inputs remain unavailable or fail identity checks, and document a permitted recovery location or the remaining storage gap.
+      - Evaluate any changed source vintage in an isolated candidate workflow with exact source and output identities, both baseline and spatial matrices, and an explicit unapproved replacement-freeze state.
 verification_contract:
   - Every new national report has a schema, deterministic generator, tests, source and assumption fingerprints, and an immutable receipt.
   - make check passes and the hosted analysis artifact independently validates.

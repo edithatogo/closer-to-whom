@@ -30,17 +30,20 @@ verification_status:
   profile: quality_frontier_completed
   status: software_assurance_qualified_scientific_replay_held
   receipt: conductor/receipts/SEC-023-completion-2026-12-19.json
-  tests: 381
-  test_count_basis: actual_full_locked_pytest_success
-  test_count_is_pass: true
-  make_check: failed_missing_frozen_scientific_inputs
+  tests: 424
+  test_count_basis: historical_381_plus_43_new_cases_hosted_verification_pending
+  test_count_is_pass: false
+  make_check: not_completed_workspace_resource_failure
   native_application_coverage: passed
   hosted_receiving_checks: passed
   hosted_source_revision: 3d5d65b12478eac52cb9c92283b5739bbbf48599
   dependency_receiving_revision: de880ea59e46939c7b3e67c03165e7ac6ee97906
   quality_testing: completed_and_received
   dependency_migration: received_renovate_single_version_updater
-  scientific_input_recovery: exact_originals_unavailable_capture_runtime_repair_implemented
+  scientific_input_recovery: original_capture_identity_failed_candidate_evaluation_in_progress
+  frozen_source_verification: focused_regressions_passed_hosted_verification_pending
+  candidate_routing: implemented_hosted_execution_pending
+  source_recovery_receipt: conductor/receipts/CTW-080g-source-recovery-continuation-2026-12-19.json
   native_combined_coverage_percent: 89.74
   focused_repository_controls_tests_passed: 34
 historical_verification_status_before_sec_023:

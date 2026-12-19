@@ -65,6 +65,10 @@ jobs:
             artifacts/source/population.csv \
             data/derived/stats-nz-population.parquet \
             artifacts/source/population-quality.json
+          uv run python scripts/check_frozen_source.py population \
+            --csv artifacts/source/population.csv \
+            --parquet data/derived/stats-nz-population.parquet \
+            > artifacts/source/population-identity.json
           uv run python - <<'PY'
           import polars as pl
 
@@ -94,6 +98,8 @@ jobs:
             --silent --show-error "$PBF_URL" --output "$PBF_FILE"
           test "$(stat --format=%s "$PBF_FILE")" = "$PBF_BYTES"
           echo "$PBF_MD5  $PBF_FILE" | md5sum --check -
+          uv run python scripts/check_frozen_source.py pbf --input "$PBF_FILE" \
+            > artifacts/routing/pbf-identity.json
           sha256sum "$PBF_FILE" | tee artifacts/routing/pbf.sha256
 
       - name: Resolve the pinned OSRM image identity
@@ -191,6 +197,7 @@ jobs:
           name: national-routing-${{ github.sha }}
           path: |
             artifacts/routing
+            artifacts/source/population-identity.json
             reports/baseline-route-origins.json
             reports/travel-cost-parameters.json
             reports/routing-costs-flow.json
