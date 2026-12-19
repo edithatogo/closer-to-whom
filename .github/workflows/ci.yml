@@ -57,7 +57,10 @@ jobs:
       - run: uv sync --locked --all-extras
       - name: Static quality
         run: |
-          uv run ruff format --check src tests scripts
+          if ! uv run ruff format --check src tests scripts; then
+            uv run ruff format --diff src tests scripts
+            exit 1
+          fi
           uv run ruff check src tests scripts
           uv run mypy src
           uv run pyright src

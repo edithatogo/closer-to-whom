@@ -157,7 +157,7 @@ def test_candidate_geography_provenance_omits_access_tokens() -> None:
     for bad in (
         "http://datafinder.stats.govt.nz/x",
         "https://example.com/x",
-        "https://user:secret@services2.arcgis.com/x",
+        MODULE.urlunsplit(("https", "test-user:test-password@services2.arcgis.com", "/x", "", "")),
     ):
         with pytest.raises(ValueError, match="official hosts"):
             MODULE.public_query(bad)
