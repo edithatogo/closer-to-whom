@@ -129,3 +129,38 @@ commands. Its artifact binds the Git source commit, package versions, replay log
 and JUnit files, native reports, inventory hashes, and threshold outcomes. The
 local receipt preserves qualification and failed-attempt hashes; hosted receiving
 checks and the complete project gate remain separate integration obligations.
+
+## Hosted completion on received main
+
+The hosted QA receiving contract completed on 2026-12-19. The
+[hosted receipt](../receipts/QA-010-testing-hosted-2026-12-19.json) preserves the
+source identities, native outcomes, tool versions, artifact and report hashes,
+and the independent verification of both runs. The local receipt above remains
+historical evidence; its broader project-gate limitation is unchanged.
+
+| Qualification | Verified run | Outcome |
+| --- | --- | --- |
+| PR candidate | [50470999026](https://github.com/edithatogo/closer-to-whom/actions/runs/50470999026) | Two replays of 53 passing tests; controls qualified; 39/39 genuine product kills in 33.06 seconds |
+| Manual run on received main | [50472121744](https://github.com/edithatogo/closer-to-whom/actions/runs/50472121744) | Two replays of 53 passing tests; controls qualified; 39/39 genuine product kills in 30.26 seconds |
+
+The PR head was `6e797891cd19cf2d6c000d1b82cd5fd3ec066def`; its tested merge commit
+was `84a65bff3afa727370ff9777f84d65a7f9d24d6d`. Received main and the manual checkout
+were `3d5d65b12478eac52cb9c92283b5739bbbf48599`. All three revisions have tree
+`d8d275cf7b3254b01bdb7e96c9e6ecb5581a0f69`. The artifacts' source records and every
+required input and target hash match their exact committed source.
+
+Each native boundary control killed both generated mutations. Each deliberately
+weak control killed one mutation and retained its expected inclusive-boundary
+survivor. Neither product cohort had survivors, uncovered mutants, timeouts,
+errors, pardons, skipped instrumentation, or missing identifiers. The 80% minimum
+threshold remains unchanged.
+
+The manual job log records the twenty-minute mutation budget. The exact received
+workflow resolves the job limit to twenty-five minutes for its observed
+`workflow_dispatch` event. Both artifact ZIP digests match GitHub metadata and
+uploader logs; native report and inventory digests match their gate receipts.
+All job steps, including artifact upload and post-job steps, succeeded.
+
+This observed manual run satisfies the scheduled/manual receiving requirement.
+It does not claim that a weekly cron invocation has already occurred, or that
+the separate scientific-input and publication gates have completed.

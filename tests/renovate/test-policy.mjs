@@ -21,6 +21,10 @@ const { applyPackageRules } = await native('util/package-rules/index.js');
 const { checkMinimumReleaseAge } = await native('util/minimum-release-age.js');
 const actions = await native('modules/manager/github-actions/extract.js');
 const pep621 = await native('modules/manager/pep621/extract.js');
+const mise = await native('modules/manager/mise/extract.js');
+const pyenv = await native('modules/manager/pyenv/extract.js');
+const dockerfile = await native('modules/manager/dockerfile/extract.js');
+const rustToolchain = await native('modules/manager/rust-toolchain/extract.js');
 const { PypiDatasource } = await native('modules/datasource/pypi/index.js');
 const configText = await readFile('renovate.json', 'utf8');
 const config = JSON.parse(configText);
@@ -40,7 +44,11 @@ after(async () => {
   }
 });
 
-const policyFor = (dependency) => applyPackageRules({ ...effective, ...dependency }, 'consumer-test');
+const policyFor = (dependency) => applyPackageRules({
+  ...effective,
+  ...dependency,
+  packageName: dependency.packageName ?? dependency.depName,
+}, 'consumer-test');
 
 test('the inherited schedule and all update types preserve explicit merge', async () => {
   assert.equal(effective.prHourlyLimit, 2);
@@ -77,17 +85,50 @@ test('Python release cooldown and security exception retain the central behavior
   observations.cooldown = 'native_central_rule_and_security_exception_verified';
 });
 
-test('runtime candidates stay on Python 3.14 and Rust stable', async () => {
-  for (const manager of ['pep621', 'pyenv', 'mise', 'github-actions', 'dockerfile']) {
-    const result = await policyFor({ manager, packageName: 'python' });
-    const allowed = new RegExp(result.allowedVersions.slice(1, -1));
-    for (const value of ['3.14', '3.14.11', '3.14-slim']) assert.ok(allowed.test(value));
-    for (const value of ['3.13', '3.15', '3.15-slim', '3.140']) assert.ok(!allowed.test(value));
+test('native runtime extraction stays on Python 3.14 and Rust stable', async () => {
+  const sources = [
+    ['pep621', 'pyproject.toml', pep621],
+    ['pyenv', '.python-version', pyenv],
+    ['mise', 'mise.toml', mise],
+    ['dockerfile', 'Dockerfile', dockerfile],
+    ['dockerfile', 'containers/huggingface.Dockerfile', dockerfile],
+    ['rust-toolchain', 'rust-toolchain.toml', rustToolchain],
+    ...(await readdir('.github/workflows'))
+      .filter((name) => /\.ya?ml$/.test(name))
+      .map((name) => ['github-actions', join('.github/workflows', name), actions]),
+  ];
+  const python = [];
+  const rust = [];
+  for (const [manager, path, extractor] of sources) {
+    const extracted = await extractor.extractPackageFile(await readFile(path, 'utf8'), path, {});
+    for (const dependency of extracted?.deps ?? []) {
+      const name = dependency.depName ?? dependency.packageName;
+      if (!['python', 'rust'].includes(name)) continue;
+      const result = await policyFor({ ...dependency, manager });
+      const record = {
+        file: path,
+        manager,
+        name,
+        package_name: result.packageName,
+        current_value: dependency.currentValue,
+      };
+      if (name === 'python') {
+        assert.equal(result.allowedVersions, '/^3\\.14(?:\\.|-|$)/', `${path}: ${result.packageName}`);
+        const allowed = new RegExp(result.allowedVersions.slice(1, -1));
+        for (const value of ['3.14', '3.14.11', '3.14-slim']) assert.ok(allowed.test(value));
+        for (const value of ['3.13', '3.15', '3.15.3', '3.15-slim', '3.140']) assert.ok(!allowed.test(value));
+        python.push(record);
+      } else {
+        assert.equal(dependency.currentValue, 'stable', path);
+        assert.equal(result.enabled, false, path);
+        rust.push(record);
+      }
+    }
   }
-  for (const manager of ['mise', 'rust-toolchain']) {
-    assert.equal((await policyFor({ manager, packageName: 'rust', currentValue: 'stable' })).enabled, false);
-  }
-  observations.runtime = { python_series: '3.14', rust_channel: 'stable' };
+  assert.deepEqual(new Set(python.map((dep) => dep.manager)), new Set(['pep621', 'pyenv', 'mise', 'github-actions', 'dockerfile']));
+  assert.deepEqual(new Set(python.map((dep) => dep.package_name)), new Set(['python', 'python/cpython', 'actions/python-versions']));
+  assert.deepEqual(new Set(rust.map((dep) => dep.manager)), new Set(['mise', 'rust-toolchain']));
+  observations.runtime = { python_series: '3.14', rust_channel: 'stable', python, rust };
 });
 
 test('every external Action pin has native update coverage and remains grouped', async () => {

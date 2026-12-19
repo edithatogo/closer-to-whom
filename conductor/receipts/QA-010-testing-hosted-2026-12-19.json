@@ -1,0 +1,283 @@
+{
+  "claim_boundary": "Software assurance on bounded synthetic fixtures and declared source scope only. This receipt does not qualify scientific inputs, clinical or geographic validity, operational capacity, repository-wide mutation adequacy, or the broader release gate. The intentionally weak control is expected to retain one survivor.",
+  "github_issue": "https://github.com/edithatogo/closer-to-whom/issues/186",
+  "historical_local_receipt": "conductor/receipts/QA-010-testing-local-2026-12-19.json",
+  "independent_verification": [
+    "Downloaded ZIP digests match GitHub artifact metadata and uploader logs.",
+    "All inventory and native-report digests match gate receipts.",
+    "Declared identifiers are unique and match complete native result sets; summaries reconcile.",
+    "Every product kill identifies an executing test; timeouts, errors, pardons, uncovered mutants and skipped instrumentation are zero.",
+    "Every required input binding and target hash matches the exact committed source.",
+    "Both uploaded native product-report copies are byte-identical.",
+    "Native JUnit timestamps are retained verbatim."
+  ],
+  "input_sha256": {
+    "pyproject.toml": "252b0753d949cfac417ee97f0a9dfc579d790f02e80008517120b1421b1865a1",
+    "scripts/check_mutation.py": "a278e86333e6bc9a58ee7951d7c90ef01f1fa94b91c7c9870a5698490813feea",
+    "tests/mutation/test_controls.py": "fbcb7ac031e5bc950183fa61ca36d3bfb2ad7934e67ac964879774807ef680e2",
+    "tests/property/test_optimisation_metamorphic.py": "49c5155157e0e1eba6d79b8b849b539e0626c27dd35286af152fe57ef62aae64",
+    "tests/unit/test_optimisation.py": "8f56b0a7eecfcff7112529e1ae0f3461d622735585e50fb340a6ffbabf012c43",
+    "uv.lock": "e58121e547ff683f977f26108eaa6b6ad7d5b64d6432210b4d4e7cdc38586a9d"
+  },
+  "limits": {
+    "artifact_retention_days": 14,
+    "job_timeout_evidence": "Exact received workflow expression evaluated for the observed event; Jobs API does not separately expose the resolved timeout.",
+    "maximum_generated_mutants": 100,
+    "per_mutant_seconds": 30,
+    "virtual_memory_bytes": 4294967296,
+    "workers": 1
+  },
+  "receiving_contract": {
+    "manual_main_lane": "passed",
+    "remaining_qa_receiving_evidence": [],
+    "weekly_cron_execution_claimed": false
+  },
+  "receiving_pull_request": "https://github.com/edithatogo/closer-to-whom/pull/206",
+  "reviewed_on": "2026-12-19",
+  "runs": [
+    {
+      "all_declared_inputs_match_exact_commit": true,
+      "artifact": {
+        "bytes": 18874,
+        "expires_at": "2027-01-02T09:32:55Z",
+        "id": 17302794098,
+        "name": "quality-frontier-84a65bff3afa727370ff9777f84d65a7f9d24d6d",
+        "sha256": "4d6133b589b3e24d3eb6d90eeb4c2d04aa70093cd435b9a4d85cc238ae2b8077",
+        "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50470999026/artifacts/17302794098"
+      },
+      "attempt": 1,
+      "branch": "codex/metamorphic-optimisation-tests",
+      "cohorts": {
+        "control-killed": {
+          "counts": {
+            "error": 0,
+            "pardoned": 0,
+            "survived": 0,
+            "timeout": 0,
+            "zapped": 2
+          },
+          "denominator": 2,
+          "genuine_kills": 2,
+          "inventory_sha256": "ee6bd5f062391fdf6ed8735bdf502a88c52f1ab1afd18b289d9f8e31a2aa6852",
+          "kill_percent": 100.0,
+          "native_report_sha256": "7fb0f1c590180bd1800c0ffe6c3845f9382ae469d6c64b16c72a483bc0a34966"
+        },
+        "control-survivor": {
+          "counts": {
+            "error": 0,
+            "pardoned": 0,
+            "survived": 1,
+            "timeout": 0,
+            "zapped": 1
+          },
+          "denominator": 2,
+          "genuine_kills": 1,
+          "inventory_sha256": "ee6bd5f062391fdf6ed8735bdf502a88c52f1ab1afd18b289d9f8e31a2aa6852",
+          "kill_percent": 50.0,
+          "native_report_sha256": "fe796a6f63617246d03733dccdedd067d31a8da243a70fb22a069807fe884c75"
+        },
+        "optimisation": {
+          "counts": {
+            "error": 0,
+            "pardoned": 0,
+            "survived": 0,
+            "timeout": 0,
+            "zapped": 39
+          },
+          "denominator": 39,
+          "genuine_kills": 39,
+          "inventory_sha256": "7ebcc4845312807479ca2b572c45ef9ed6d70c3c8d575d8b77757bf8cdf5c88d",
+          "kill_percent": 100.0,
+          "native_report_sha256": "e849f3b385cdd584df3ec0f5f6e598655ba7c6af1bce4db2f8a7277b855d2193"
+        }
+      },
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "6e797891cd19cf2d6c000d1b82cd5fd3ec066def",
+      "job_completed_at": "2026-12-19T09:33:02Z",
+      "job_id": 155731879968,
+      "job_started_at": "2026-12-19T09:31:59Z",
+      "job_timeout_minutes_from_received_expression": 10,
+      "job_url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50470999026/job/155731879968",
+      "mutation_budget_minutes_observed_in_log": 5,
+      "native_product_baseline_test_cases": 17,
+      "native_product_command_seconds": 33.06,
+      "replays": [
+        {
+          "seconds": 1.584,
+          "sha256": "532244d29855c11e077214b5e69c9fe29da883898bbfb6b8bc061ee79b66827e",
+          "timestamps": [
+            "2026-12-19T09:32:11.779679+00:00"
+          ],
+          "totals": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 53
+          }
+        },
+        {
+          "seconds": 0.711,
+          "sha256": "34368cf84de10fb1d3d1a57486a3a96507107057d27675f3442d3c1da15c90b0",
+          "timestamps": [
+            "2026-12-19T09:32:14.036857+00:00"
+          ],
+          "totals": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 53
+          }
+        }
+      ],
+      "run_id": 50470999026,
+      "run_url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50470999026",
+      "source_tree": "d8d275cf7b3254b01bdb7e96c9e6ecb5581a0f69",
+      "status": "completed",
+      "target_sources_match_exact_commit": true,
+      "tested_commit": "84a65bff3afa727370ff9777f84d65a7f9d24d6d"
+    },
+    {
+      "all_declared_inputs_match_exact_commit": true,
+      "artifact": {
+        "bytes": 18944,
+        "expires_at": "2027-01-02T09:44:43Z",
+        "id": 17303382869,
+        "name": "quality-frontier-3d5d65b12478eac52cb9c92283b5739bbbf48599",
+        "sha256": "42a618d98de7ec2888b504e682f91d842bba407a0d6f3410aa1b53ccf8809d6c",
+        "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50472121744/artifacts/17303382869"
+      },
+      "attempt": 1,
+      "branch": "main",
+      "cohorts": {
+        "control-killed": {
+          "counts": {
+            "error": 0,
+            "pardoned": 0,
+            "survived": 0,
+            "timeout": 0,
+            "zapped": 2
+          },
+          "denominator": 2,
+          "genuine_kills": 2,
+          "inventory_sha256": "ee6bd5f062391fdf6ed8735bdf502a88c52f1ab1afd18b289d9f8e31a2aa6852",
+          "kill_percent": 100.0,
+          "native_report_sha256": "445c63c7b824b20d148370fe32ccd5d818040760ede01ca30afe0d77f447d8cb"
+        },
+        "control-survivor": {
+          "counts": {
+            "error": 0,
+            "pardoned": 0,
+            "survived": 1,
+            "timeout": 0,
+            "zapped": 1
+          },
+          "denominator": 2,
+          "genuine_kills": 1,
+          "inventory_sha256": "ee6bd5f062391fdf6ed8735bdf502a88c52f1ab1afd18b289d9f8e31a2aa6852",
+          "kill_percent": 50.0,
+          "native_report_sha256": "83413e17be7014e5cfb0dcd0d8db32f8a25fdef5e3224eae7f43d84b6cbc201c"
+        },
+        "optimisation": {
+          "counts": {
+            "error": 0,
+            "pardoned": 0,
+            "survived": 0,
+            "timeout": 0,
+            "zapped": 39
+          },
+          "denominator": 39,
+          "genuine_kills": 39,
+          "inventory_sha256": "7ebcc4845312807479ca2b572c45ef9ed6d70c3c8d575d8b77757bf8cdf5c88d",
+          "kill_percent": 100.0,
+          "native_report_sha256": "caa2a37d936ca7ec27e2ae4d466d430be4e82b560312dc448dba490b0dcfbe40"
+        }
+      },
+      "conclusion": "success",
+      "event": "workflow_dispatch",
+      "head_sha": "3d5d65b12478eac52cb9c92283b5739bbbf48599",
+      "job_completed_at": "2026-12-19T09:44:49Z",
+      "job_id": 155735358935,
+      "job_started_at": "2026-12-19T09:43:42Z",
+      "job_timeout_minutes_from_received_expression": 25,
+      "job_url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50472121744/job/155735358935",
+      "mutation_budget_minutes_observed_in_log": 20,
+      "native_product_baseline_test_cases": 17,
+      "native_product_command_seconds": 30.26,
+      "replays": [
+        {
+          "seconds": 1.404,
+          "sha256": "388f490eb4f7db97e51912255c8d051a89a742962e2a5411bd51ddff24819695",
+          "timestamps": [
+            "2026-12-19T09:44:02.920212+00:00"
+          ],
+          "totals": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 53
+          }
+        },
+        {
+          "seconds": 0.555,
+          "sha256": "ae152810d7467e62947c261e69daa822980ec191de4069d93ee725ad7e297aac",
+          "timestamps": [
+            "2026-12-19T09:44:05.000619+00:00"
+          ],
+          "totals": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 53
+          }
+        }
+      ],
+      "run_id": 50472121744,
+      "run_url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50472121744",
+      "source_tree": "d8d275cf7b3254b01bdb7e96c9e6ecb5581a0f69",
+      "status": "completed",
+      "target_sources_match_exact_commit": true,
+      "tested_commit": "3d5d65b12478eac52cb9c92283b5739bbbf48599"
+    }
+  ],
+  "schema_version": "1.0.0",
+  "scope": {
+    "control_target": "tests/mutation/mutation_canary.py",
+    "equivalent_or_pardoned_mutants_removed_from_denominator": 0,
+    "excluded_operators": [
+      "boolean",
+      "boundary",
+      "return"
+    ],
+    "generated_mutants": 39,
+    "minimum_genuine_kill_percent": 80,
+    "operators": {
+      "arithmetic": 4,
+      "comparison": 35
+    },
+    "other_modules_included": false,
+    "target": "src/closer_to_whom/optimisation.py"
+  },
+  "source_identity": {
+    "common_tree": "d8d275cf7b3254b01bdb7e96c9e6ecb5581a0f69",
+    "pr_head": "6e797891cd19cf2d6c000d1b82cd5fd3ec066def",
+    "pr_head_merge_and_received_main_trees_equal": true,
+    "received_main": "3d5d65b12478eac52cb9c92283b5739bbbf48599",
+    "tested_pr_merge": "84a65bff3afa727370ff9777f84d65a7f9d24d6d"
+  },
+  "status": "completed",
+  "target_sha256": {
+    "src/closer_to_whom/optimisation.py": "132e0f0022ee43654195f74e813021985fbe0117cded54ca729db1a6484b4077",
+    "tests/mutation/mutation_canary.py": "4a5bdee2ee724f076177492924dec0c572bf84d7585f6c064283590d70a9d129"
+  },
+  "toolchain": {
+    "coverage": "7.15.1",
+    "hypothesis": "6.156.6",
+    "pytest": "9.1.1",
+    "pytest-gremlins": "1.16.0",
+    "python": "3.14.11",
+    "uv": "uv 0.14.0 (x86_64-unknown-linux-gnu)"
+  },
+  "track_id": "QA-010-quality-frontier-testing",
+  "verified_at_utc": "2026-12-19T09:47:37Z"
+}
