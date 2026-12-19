@@ -76,6 +76,11 @@
       "id": "COV-010-source-bound-codecov-publication",
       "status": "in_progress",
       "kind": "software"
+    },
+    {
+      "id": "SEC-022-scorecard-remediation",
+      "status": "in_progress",
+      "kind": "security"
     }
   ],
   "edges": [
@@ -163,6 +168,11 @@
       "from": "SEC-020-harness-and-supply-chain-hardening",
       "to": "COV-010-source-bound-codecov-publication",
       "type": "requires"
+    },
+    {
+      "from": "SEC-020-harness-and-supply-chain-hardening",
+      "to": "SEC-022-scorecard-remediation",
+      "type": "extends"
     }
   ]
 }

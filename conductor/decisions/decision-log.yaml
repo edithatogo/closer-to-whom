@@ -323,3 +323,17 @@ decisions:
       The owner confirmed the signing key and authorized a new public record only if no prior release
       existed. Zenodo and GitHub searches found no existing release; the signed tag, GitHub Release,
       Zenodo DOI, and independent recovery receipt now provide the required Option A evidence.
+  - id: DEC-036
+    date: 2026-12-19
+    status: accepted
+    decision: >-
+      Repair Scorecard publication through the existing grouped action update PR 260, enforce parsed
+      immutable workflow references before dependency auditing, retain raw JSON and SARIF evidence,
+      and fail permanent publication rejections using the Scorecard action's native control.
+      Keep calculation, GitHub SARIF ingestion, and public API acceptance distinct in receiving evidence.
+    rationale: >-
+      The 2026-12-18 run calculated 6.8 and uploaded SARIF, but four HTTP 400 publication attempts
+      rejected the previous CodeQL revision. A green job therefore did not establish publication.
+      The successor uses official verified CodeQL and Scorecard revisions. Named steps and reusable
+      jobs also escaped the old line-regex reference check. These bounded repairs preserve the
+      zero-reviewer sole-maintainer policy, existing protections, Codecov work, and scientific boundaries.

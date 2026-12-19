@@ -26,6 +26,8 @@ jobs:
         with:
           enable-cache: true
       - run: uv sync --locked --all-extras
+      - name: Enforce immutable workflow references
+        run: uv run python scripts/check_workflow_hardening.py
       - run: uv run pip-audit
       - run: uv run bandit -c .bandit -q -r src scripts
       - run: uv run python scripts/secret_scan.py
