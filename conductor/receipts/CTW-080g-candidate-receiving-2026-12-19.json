@@ -93,35 +93,99 @@
     "retained_files": 560,
     "scope": "The native cross-report validator covers nine numerical reports; the tenth generated file is the separately bounded treatment/delivery scenario register.",
     "source_bindings": {
-      "core_inputs": {
-        "aggregate_demand": "b2a371f465dc66afa7f78aaebe68229230292e891106499fc32d7d9b1d51fe2c",
-        "baseline_osrm_routes": "bec11ec6c472b42e611606f941ca0ae8245399a9abc04cccfb283250b1f22ceb",
-        "candidate_facilities": "372339503d80aaf9d2caf982ee911d41c199f218286b23d1163a14516cb78c54",
-        "spatial_sensitivity_osrm_routes": "47a42fbff4cf2bfae0515f364b9bf07a8da3e90b16e56fad5f2243437aeec487",
-        "travel_cost_parameters": "eaf6b3c9bc0a5bd369c509727bc327ebefa6567e0a2622958bc5e83cc915560d"
-      },
-      "extension_inputs": {
-        "capacity-cost-perspective": {
-          "national_demand_cells_sha256": "22171f50d9cf631074dbdc9250964dc1d296539e9ea379508c967caeb49b8b8c",
-          "scenario_summary_sha256": "8851849bd5e22a7b2732fbb737c490b285717e97b0113ae6646f3524fbd433b3",
-          "travel_cost_parameters_sha256": "eaf6b3c9bc0a5bd369c509727bc327ebefa6567e0a2622958bc5e83cc915560d"
+      "core_inputs": [
+        {
+          "input_id": "aggregate_demand",
+          "sha256": "b2a371f465dc66afa7f78aaebe68229230292e891106499fc32d7d9b1d51fe2c"
         },
-        "distributional-equity": {
-          "demand_cells_sha256": "b2a371f465dc66afa7f78aaebe68229230292e891106499fc32d7d9b1d51fe2c",
-          "ethnicity_sha256": "a96eb1f9ea2f254356b4abf3060f6fa0076a5aa26f241a599ed808d42a9d8a4c",
-          "route_matrix_sha256": "bec11ec6c472b42e611606f941ca0ae8245399a9abc04cccfb283250b1f22ceb",
-          "vehicle_access_sha256": "f49583ca072df8ecd580e171b0c954d903dbad0fa1e80f9469d312115ee6a769"
+        {
+          "input_id": "baseline_osrm_routes",
+          "sha256": "bec11ec6c472b42e611606f941ca0ae8245399a9abc04cccfb283250b1f22ceb"
         },
-        "optimisation-comparison": {
-          "demand_cells_sha256": "b2a371f465dc66afa7f78aaebe68229230292e891106499fc32d7d9b1d51fe2c",
-          "route_matrix_sha256": "bec11ec6c472b42e611606f941ca0ae8245399a9abc04cccfb283250b1f22ceb"
+        {
+          "input_id": "candidate_facilities",
+          "sha256": "372339503d80aaf9d2caf982ee911d41c199f218286b23d1163a14516cb78c54"
         },
-        "resilience-sensitivity": {
-          "national_demand_cells_sha256": "b2a371f465dc66afa7f78aaebe68229230292e891106499fc32d7d9b1d51fe2c",
-          "route_matrix_sha256": "bec11ec6c472b42e611606f941ca0ae8245399a9abc04cccfb283250b1f22ceb",
-          "scenario_summary_sha256": "8851849bd5e22a7b2732fbb737c490b285717e97b0113ae6646f3524fbd433b3"
+        {
+          "input_id": "spatial_sensitivity_osrm_routes",
+          "sha256": "47a42fbff4cf2bfae0515f364b9bf07a8da3e90b16e56fad5f2243437aeec487"
+        },
+        {
+          "input_id": "travel_cost_parameters",
+          "sha256": "eaf6b3c9bc0a5bd369c509727bc327ebefa6567e0a2622958bc5e83cc915560d"
         }
-      },
+      ],
+      "extension_inputs": [
+        {
+          "inputs": [
+            {
+              "report_field": "national_demand_cells_sha256",
+              "sha256": "22171f50d9cf631074dbdc9250964dc1d296539e9ea379508c967caeb49b8b8c"
+            },
+            {
+              "report_field": "scenario_summary_sha256",
+              "sha256": "8851849bd5e22a7b2732fbb737c490b285717e97b0113ae6646f3524fbd433b3"
+            },
+            {
+              "report_field": "travel_cost_parameters_sha256",
+              "sha256": "eaf6b3c9bc0a5bd369c509727bc327ebefa6567e0a2622958bc5e83cc915560d"
+            }
+          ],
+          "report": "capacity-cost-perspective"
+        },
+        {
+          "inputs": [
+            {
+              "report_field": "demand_cells_sha256",
+              "sha256": "b2a371f465dc66afa7f78aaebe68229230292e891106499fc32d7d9b1d51fe2c"
+            },
+            {
+              "report_field": "ethnicity_sha256",
+              "sha256": "a96eb1f9ea2f254356b4abf3060f6fa0076a5aa26f241a599ed808d42a9d8a4c"
+            },
+            {
+              "report_field": "route_matrix_sha256",
+              "sha256": "bec11ec6c472b42e611606f941ca0ae8245399a9abc04cccfb283250b1f22ceb"
+            },
+            {
+              "report_field": "vehicle_access_sha256",
+              "sha256": "f49583ca072df8ecd580e171b0c954d903dbad0fa1e80f9469d312115ee6a769"
+            }
+          ],
+          "report": "distributional-equity"
+        },
+        {
+          "inputs": [
+            {
+              "report_field": "demand_cells_sha256",
+              "sha256": "b2a371f465dc66afa7f78aaebe68229230292e891106499fc32d7d9b1d51fe2c"
+            },
+            {
+              "report_field": "route_matrix_sha256",
+              "sha256": "bec11ec6c472b42e611606f941ca0ae8245399a9abc04cccfb283250b1f22ceb"
+            }
+          ],
+          "report": "optimisation-comparison"
+        },
+        {
+          "inputs": [
+            {
+              "report_field": "national_demand_cells_sha256",
+              "sha256": "b2a371f465dc66afa7f78aaebe68229230292e891106499fc32d7d9b1d51fe2c"
+            },
+            {
+              "report_field": "route_matrix_sha256",
+              "sha256": "bec11ec6c472b42e611606f941ca0ae8245399a9abc04cccfb283250b1f22ceb"
+            },
+            {
+              "report_field": "scenario_summary_sha256",
+              "sha256": "8851849bd5e22a7b2732fbb737c490b285717e97b0113ae6646f3524fbd433b3"
+            }
+          ],
+          "report": "resilience-sensitivity"
+        }
+      ],
+      "representation": "Native source-field names and verified content digests are separate metadata fields; the bound native scientific receipt remains unchanged.",
       "status": "passed"
     },
     "source_capture_count": 255
