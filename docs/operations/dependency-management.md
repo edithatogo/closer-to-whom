@@ -114,7 +114,9 @@ The validator has a private npm manifest and generated lockfile in
 `tests/renovate/`. The lockfile records the exact Renovate version and the resolved
 tarball URL and SHA512 integrity for every dependency. CI runs `npm ci` with
 lifecycle scripts disabled, which refuses a manifest/lockfile mismatch and verifies
-the locked package bytes. It then rebuilds only RE2, the native regex engine used by
+the locked package bytes. It audits that graph and applies the reviewed Yarn archive
+compatibility migration described below before loading the validator. It then
+rebuilds only RE2, the native regex engine used by
 Renovate. The RE2 package includes the expected SHA256 for its prebuilt binary inside
 the integrity-locked npm tarball; a separate check verifies those bytes before the
 validator loads them. An absent hash or a different binary fails this check, and the
@@ -127,10 +129,14 @@ Run the same checks from the repository root:
 
 ```sh
 npm --prefix tests/renovate ci --ignore-scripts --no-audit --no-fund
+npm --prefix tests/renovate audit --audit-level=moderate --json
+node --test tests/renovate/test-migration.mjs
+node tests/renovate/migrate-native-dependencies.mjs
 npm --prefix tests/renovate rebuild re2 --ignore-scripts=false
 node tests/renovate/verify-install.mjs
 tests/renovate/node_modules/.bin/renovate-config-validator --strict --no-global renovate.json
 node --test tests/renovate/test-policy.mjs
+node tests/renovate/test-compatibility.mjs
 ```
 
 Regenerate the lockfile through npm when changing the declared validator version:
@@ -144,12 +150,12 @@ also installs without scripts before rebuilding RE2. Its installer's
 [artifact integrity documentation](https://github.com/uhop/install-artifact-from-github/blob/1.8.1/README.md#verifying-downloads-since-170)
 explains how the npm package binds the native binary.
 
-### Remaining native-tool dependency advisories
+### Native-tool advisory history
 
 The 19 December 2026 audit of Renovate 44.166.0 reported 15 affected dependency
 entries, including four high-severity entries. Updating the validator to 45.43.6
-and applying compatible transitive repairs reduced that to three entries. The
-native `npm audit --json` command still exits nonzero:
+and applying compatible transitive repairs initially reduced that to three entries.
+That earlier `npm audit --json` result failed and remains recorded as failed:
 
 | Dependency path | Installed version | Constraint retaining it |
 | --- | --- | --- |
@@ -158,15 +164,73 @@ native `npm audit --json` command still exits nonzero:
 | `cacache` → `glob` → `minimatch` | 10.2.6 | The retained glob series requires `minimatch ^10.2.2` |
 
 These were also the constraints in the latest upstream Renovate release at that
-observation. The nested tar entry is high severity; glob and minimatch are
-moderate. The validator uses Yarn utilities for native npm extraction and ships
-the affected archive helpers; its package-cache implementation also includes
-cacache. This workflow performs configuration validation and extraction with
-read-only repository permission, without running an updater or Yarn package
-installation. Those limits do not establish that every affected path is
-unreachable, and they do not turn the audit into a pass. No override, advisory
-exclusion or risk waiver is applied. Compatible upstream updates remain required,
-with the existing dependency and security checks retained.
+observation. The nested tar entry was high severity; glob and minimatch were
+moderate. The validator ships Yarn archive helpers and a cacache implementation.
+Its read-only configuration/extraction scope did not establish that every affected
+path was unreachable. Dependency Review correctly blocked that graph; no advisory
+exclusion, gate exemption or risk waiver was introduced.
+
+### Reviewed validator compatibility repair
+
+The repaired validator lock uses two exact, parent-scoped npm overrides:
+`@yarnpkg/core@4.9.3` receives `tar 8.1.10`, and `renovate@45.43.6` receives
+`cacache 21.0.2`. The resulting locked graph has zero reported vulnerabilities in
+the actual npm audit. The workflow retains the audit JSON and fails on moderate
+or higher findings; a successful audit remains specific to the checked graph and
+observation time. Dependency Review and the other security checks remain enabled.
+
+Tar 8 changes the parser and entry-body APIs, so an unadapted override is not a
+compatible repair. `migrate-native-dependencies.mjs` makes two reviewed changes
+to the installed Yarn package. It updates `tgzUtils.js` to iterate `tar.entries`
+and read file bodies through `Readable.fromWeb`. The archive filtering, path
+mapping, permissions and timestamps are unchanged. It also replaces the published
+compressed worker bundle, which contained a separate copy of the old parser, with
+a loader for Yarn's unchanged `Worker.js`. This resolves the worker's installed
+path at runtime and retains the existing WorkerPool dispatch. Direct extraction,
+the default worker and the asynchronous pool consequently use the migrated adapter.
+
+The adapter follows the narrow API substitutions in the open, unmerged contributor
+[Yarn proposal #7369](https://github.com/yarnpkg/berry/pull/7369), reviewed at
+`b6d6a547186dc3800fd9ca9c39112202c632a148`, associated with
+[issue #7364](https://github.com/yarnpkg/berry/issues/7364). The installed worker
+loader change is local. This is explicitly a locally patched Yarn package, not an
+unmodified or newly released upstream version. The
+[tar 8 migration contract](https://github.com/isaacs/node-tar/blob/v8.1.10/README.md#migrating-from-version-7)
+describes the parser/body change. The adapter retains default parsing policy;
+qualification covers ordinary supported archives without claiming identical
+behavior for every damaged or unsupported input.
+
+`yarn-tar8-migration.json` records the exact versions, upstream source revision,
+both original and patched file hashes, and the unchanged `Worker.js` and
+`TaskPool.js` hashes. The installer resolves dependency versions through their
+actual parent packages. It validates every version and source file before changing
+either module, rejects unexpected paths or nonregular files, and accepts a repeated
+installation only when the resulting bytes match the reviewed hashes. Six tests
+check exact installation, idempotence and rejection of altered source, output and
+worker contracts. These tests run immediately after a fresh `npm ci`.
+
+The seven compatibility tests exercise six combinations of ordinary raw/gzip
+archives and direct/default-worker/asynchronous extraction, plus Renovate's actual
+file-cache implementation. Archive bytes and expected snapshots are retained in
+`fixtures/ordinary-archive.json`; they cover files, directories, ordinary symlinks,
+Unicode and long paths, duplicate-file order, prefix stripping, modes and safe
+timestamps. The cache test verifies a retained cache produced with cacache 20,
+new writes, missing and expired entries, streamed metadata, garbage collection,
+removal and verification. Cacache 21 retains those interfaces and requires a newer
+[Node engine](https://github.com/npm/cacache/blob/v21.0.2/package.json); the pinned
+Node 24.24.0 runner satisfies it. Eight native Renovate tests additionally verify
+configuration policy, extraction and updater coverage, including both overrides.
+The compatibility module uses `node:test` through a direct Node invocation because
+Yarn forwards process flags to its workers; the test runner's process isolation
+flags are not valid worker arguments. All seven checks retain failing exit status.
+
+The workflow keeps lifecycle scripts disabled apart from the existing explicit
+RE2 rebuild. It retains the audit, installation manifest, native observations and
+compatibility observations together. Updates still need the explicit merge policy.
+Remove the Yarn override and both local modifications together when a released
+upstream archive adapter and published worker use a fixed supported tar API and
+the same compatibility, native and audit checks pass. Remove the cache override
+when Renovate directly requires a fixed compatible cache dependency chain.
 
 Manual upgrades remain available for urgent fixes or unavailable update metadata,
 with applicable lockfile changes and the same verification evidence.

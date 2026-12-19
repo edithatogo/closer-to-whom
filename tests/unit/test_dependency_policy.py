@@ -71,6 +71,14 @@ def test_native_validator_dependencies_have_exact_versions_and_sha512_integrity(
     version = manifest["dependencies"]["renovate"]
     assert re.fullmatch(r"\d+\.\d+\.\d+", version)
     assert lock["packages"]["node_modules/renovate"]["version"] == version
+    migration = json.loads(
+        Path("tests/renovate/yarn-tar8-migration.json").read_text(encoding="utf-8")
+    )
+    assert migration["renovate_version"] == version
+    assert manifest["overrides"] == {
+        f"@yarnpkg/core@{migration['yarn_core_version']}": {"tar": migration["tar_version"]},
+        f"renovate@{version}": {"cacache": migration["cacache_version"]},
+    }
     for name, package in lock["packages"].items():
         if not name:
             continue

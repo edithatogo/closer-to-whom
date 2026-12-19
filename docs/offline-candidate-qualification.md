@@ -106,3 +106,29 @@ only the newly generated partial reports. The source checkout and original input
 bundles remain separate. Unit tests use tiny, explicitly synthetic bundles and
 stub native report execution to test transport and acceptance boundaries; they do
 not replace an actual ten-report run on the retained candidate.
+
+## Received execution
+
+The command completed on clean analysis revision
+`70cea8b611714f142b24fe214857d71ddb7e3908` on 19 December 2026. The record
+`conductor/receipts/CTW-080-current-method-candidate-2026-12-19.json` binds the
+original routing producer, the previous completed candidate, the new analysis
+revision and every input and output digest. All seven stages produced the ten
+reports, with all three current method contracts and source bindings passing.
+The qualification receipt has SHA256
+`62d5c21f987610a4cf722783bf8c364ca1530a60c56afcc4089b7cab7c0bd970`.
+
+Independent calculations checked the five configurations' incomplete cost
+perspectives, every projected clinical product record and scenario reference,
+and the finite frontier's objectives and removal cases directly from keyed
+inputs. Shared existing numeric values across all ten reports matched the
+previous corrected candidate on the same retained inputs. New fields and
+categorical changes were assessed separately. This comparison does not claim
+byte-identical reports or recovery of the original frozen Parquets.
+
+The completed output retains 54 indexed files and both parent receipts; all
+359 routing and 560 prior scientific members were verified before reuse. Both
+prior bundles and the invoking checkout remained unchanged. The original
+historical replay gate remains held. This receiving record describes the stated
+analysis revision; later source changes require their own receiving checks or
+an explicit, verified account of unchanged scientific implementation files.

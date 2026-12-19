@@ -118,10 +118,22 @@ changing the comparison denominator silently.
 
 ## Evidence and remaining limits
 
-The registry pins the existing candidate-receiving receipt as related evidence.
-That receipt identifies its own hosted execution, source inputs and retained
-archive hashes. It is not a hosted execution of this newly added fixture suite.
-Register the new hosted receipt after it is received, preserving the distinction.
+The registry pins both the earlier candidate receipt and the received fixture-suite
+artifact through `CTW-080f-hosted-oracles-2026-12-19.json`. The latter records
+[CI run 50493941203, attempt 1](https://github.com/edithatogo/closer-to-whom/actions/runs/50493941203)
+on implementation `70cea8b611714f142b24fe214857d71ddb7e3908` and PR merge
+`a12cf2c7dba79cc56d8f2190f02a77fb21f68c0a`; both commits have the same Git tree.
+The downloaded artifact's ZIP and sole member match their recorded hashes.
+All fourteen groups, four fixture hashes, source hashes, seeded reference and
+locked runtime were independently checked. Full CI, the Python matrix and
+coverage publication completed successfully. The separate dependency-review
+failure at that source remains recorded; this artifact does not declare every
+PR check successful or qualify an untested later revision.
+
+The separate `CTW-080-current-method-candidate-2026-12-19.json` records actual
+ten-report execution on retained national candidate inputs at that same analysis
+revision. It includes independent cost, product and frontier receiving evidence.
+The national candidate and synthetic fixture checks retain distinct scopes.
 
 Small-instance correctness does not prove that every large national optimisation
 is exact, that the empirical model is valid, or that a new source vintage should be

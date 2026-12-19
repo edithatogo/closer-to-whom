@@ -25,8 +25,11 @@ operating_model:
 next_tracks:
   - CTW-100-publication-release-completion
 current_method_followthrough:
-  status: local_implementation_verified_receiving_pending
+  status: current_method_contracts_qualified_on_recorded_analysis_revision
+  analysis_revision: 70cea8b611714f142b24fe214857d71ddb7e3908
   local_receipt: conductor/receipts/CTW-080-method-local-verification-2026-12-19.json
+  candidate_receipt: conductor/receipts/CTW-080-current-method-candidate-2026-12-19.json
+  hosted_oracle_receipt: conductor/receipts/CTW-080f-hosted-oracles-2026-12-19.json
   historical_scientific_replay_passed: false
   replacement_freeze_approved: false
   original_four_inputs_recovered: false
@@ -35,10 +38,15 @@ current_method_followthrough:
   candidate_frontier: source_bound_four_dimensions_partial_vehicle_resources_only
   independent_oracle_groups: 14
   fixture_registry: tests/fixtures/scientific-oracles/registry.json
-  hosted_oracle_artifact: pending_new_source_revision
-  retained_candidate_qualification: pending_clean_committed_analysis_revision
-  native_validator: Renovate_45.43.6_Node_24.24.0_integrity_locked
-  npm_audit: three_upstream_affected_entries_one_high_two_moderate_unresolved
+  hosted_oracle_artifact: downloaded_and_verified_on_recorded_analysis_revision
+  hosted_oracle_run: 50493941203
+  hosted_oracle_artifact_id: 17312048836
+  retained_candidate_qualification: ten_current_reports_source_bound_and_independently_verified
+  native_validator: Renovate_45.43.6_Node_24.24.0_integrity_locked_with_guarded_Yarn_migration
+  native_dependency_receipt: conductor/receipts/SEC-023-native-validator-repair-2026-12-19.json
+  native_verification_scope: local_migration_6_policy_8_compatibility_7_tests_passed
+  npm_audit: zero_reported_advisories_on_reviewed_582_package_graph
+  native_hosted_acceptance_rule: exact_receiving_source_must_pass_ordinary_RE2_and_security_gates
   dependency_owner: https://github.com/edithatogo/closer-to-whom/issues/214
 external_dependencies:
   - protected credentials for future optional integrations and republication

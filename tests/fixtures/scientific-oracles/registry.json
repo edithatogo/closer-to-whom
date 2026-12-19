@@ -28,6 +28,12 @@
       "path": "conductor/receipts/CTW-080g-candidate-receiving-2026-12-19.json",
       "scope": "Registers existing hosted and retained candidate evidence separately from these synthetic checks. This is not a hosted run of the new oracle suite.",
       "sha256": "3dca894d79a526227c4e995bec8c04c925dc285973c7e12f6d841c62e2335181"
+    },
+    {
+      "kind": "hosted_independent_oracle_receiving",
+      "path": "conductor/receipts/CTW-080f-hosted-oracles-2026-12-19.json",
+      "scope": "Registers the downloaded fourteen-group hosted oracle artifact and successful CI at source 70cea8b611714f142b24fe214857d71ddb7e3908 and PR merge a12cf2c7dba79cc56d8f2190f02a77fb21f68c0a. The separate dependency-review failure is retained; this does not qualify a later registry revision, national candidate or original frozen replay.",
+      "sha256": "54e7663eca853f7e07d5eac7f459e01ab90f45598843260e50e3dc09cb747644"
     }
   ],
   "schema_version": "1.0.0",

@@ -183,15 +183,24 @@ test('native npm extraction covers the validator and its integrity lock', async 
   const dependency = extracted.deps.find((dep) => dep.depName === 'renovate');
   assert.ok(dependency);
   assert.equal(dependency.currentValue, observations.renovate_version);
-  const rule = await policyFor({ ...dependency, manager: 'npm', updateType: 'patch' });
-  assert.equal(rule.automerge, false);
-  assert.equal(rule.platformAutomerge, false);
+  const overrides = extracted.deps.filter((dep) => dep.depType === 'overrides');
+  assert.deepEqual(new Map(overrides.map((dep) => [dep.depName, dep.currentValue])), new Map([
+    ['tar', '8.1.10'],
+    ['cacache', '21.0.2'],
+  ]));
+  for (const record of [dependency, ...overrides]) {
+    assert.equal(record.skipReason, undefined);
+    const rule = await policyFor({ ...record, manager: 'npm', updateType: 'patch' });
+    assert.equal(rule.automerge, false);
+    assert.equal(rule.platformAutomerge, false);
+  }
   const lockText = await readFile(lockfile, 'utf8');
   observations.npm = {
     manifest,
     lockfile,
     lockfile_sha256: createHash('sha256').update(lockText).digest('hex'),
     version: dependency.currentValue,
+    overrides: overrides.map(({ depName, currentValue }) => ({ name: depName, version: currentValue })),
   };
 });
 

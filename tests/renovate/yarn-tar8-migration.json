@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "scope": "Local validator compatibility migration; @yarnpkg/core is locally patched, not an unmodified upstream release",
+  "renovate_version": "45.43.6",
+  "yarn_core_version": "4.9.3",
+  "tar_version": "8.1.10",
+  "cacache_version": "21.0.2",
+  "upstream_reference": {
+    "issue": "https://github.com/yarnpkg/berry/issues/7364",
+    "pull_request": "https://github.com/yarnpkg/berry/pull/7369",
+    "revision": "b6d6a547186dc3800fd9ca9c39112202c632a148",
+    "status_at_review": "open_unmerged_contributor_proposal",
+    "source": "https://github.com/yarnpkg/berry/blob/b6d6a547186dc3800fd9ca9c39112202c632a148/packages/yarnpkg-core/sources/tgzUtils.ts"
+  },
+  "tar_migration_reference": "https://github.com/isaacs/node-tar/blob/v8.1.10/README.md#migrating-from-version-7",
+  "local_worker_change": "Replace the published Brotli worker bundle with the unchanged official Worker.js entry point, resolving its absolute path at runtime. Both worker and async conversion use the migrated archive adapter.",
+  "preserved_behavior": "Yarn archive filtering, path mapping, permission normalization and timestamps remain unchanged. The adapter follows tar8 default parsing policy; qualification uses benign supported archives.",
+  "removal_condition": "Remove the Yarn override and two-file migration together only when a released upstream Yarn archive adapter and published worker both use a supported fixed tar API and all compatibility/native tests plus npm audit pass. Remove the cacache override when Renovate itself requires a fixed compatible cache dependency chain.",
+  "files": [
+    {
+      "path": "lib/tgzUtils.js",
+      "upstream_sha256": "39721ac62f84d768486d5442bd96aac0e2b60d709a14b049a7d5f880a1243deb",
+      "patched_sha256": "3fe1dd03f1cff922e35832c24fabd5c8f4ffac1980b0d3552d8d27745e0005b0"
+    },
+    {
+      "path": "lib/worker-zip/index.js",
+      "upstream_sha256": "3495e1cbc70687b44c9c40dd77f92c0f9c8786d476dedb1a9029b3cf473f6f67",
+      "patched_sha256": "0cf21deb9b33803a559142ef9ced861ced3d990b4d2901c1f5cfaf1be4597c81"
+    }
+  ],
+  "unchanged_contract_files": {
+    "lib/worker-zip/Worker.js": "d0fd1861b3670525fe667a7e901d1ffe3a02f62d9ceddbe0e1471a363386ce43",
+    "lib/TaskPool.js": "a2586bda3bd78633c3038b06ed7b3b87eec60e016e690ef458e4e2f2594c047b"
+  }
+}

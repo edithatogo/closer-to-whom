@@ -1,0 +1,278 @@
+{
+  "all_pull_request_gates_passed": false,
+  "artifact": {
+    "bytes": 3501,
+    "created_at": "2026-12-19T13:45:58Z",
+    "downloaded_zip_matches_github_digest_and_size": true,
+    "expires_at": "2027-03-19T13:36:51Z",
+    "id": 17312048836,
+    "member_count": 1,
+    "members": [
+      {
+        "bytes": 10840,
+        "path": "scientific-oracle-receipt.json",
+        "sha256": "ac92e8ff3c3e5d59c4624d3864ae48e29273a019ffdbaa4cb29d58a373029842"
+      }
+    ],
+    "name": "scientific-oracles-a12cf2c7dba79cc56d8f2190f02a77fb21f68c0a-1",
+    "sha256": "5e61177989e4413becc2e9ffb9be62f46e853a8a18b95d836a92d88f2da99b48",
+    "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50493941203/artifacts/17312048836"
+  },
+  "claim_boundary": "Hosted synthetic numerical correctness and artifact/source identity at the stated implementation and PR merge revisions only. This receipt does not qualify a later revision, the separate retained national candidate, empirical inputs, historical scientific replay, service capability, clinical safety, operational feasibility, a replacement freeze or a policy recommendation. The separate Dependency review failure is retained.",
+  "complete_historical_make_check_passed": false,
+  "github_issue": "https://github.com/edithatogo/closer-to-whom/issues/122",
+  "historical_scientific_replay_passed": false,
+  "hosted_run": {
+    "attempt": 1,
+    "conclusion": "success",
+    "event": "pull_request",
+    "hosted_execution": {
+      "GITHUB_REPOSITORY": "edithatogo/closer-to-whom",
+      "GITHUB_RUN_ATTEMPT": "1",
+      "GITHUB_RUN_ID": "50493941203",
+      "GITHUB_SHA": "a12cf2c7dba79cc56d8f2190f02a77fb21f68c0a"
+    },
+    "jobs": [
+      {
+        "conclusion": "success",
+        "job_id": 155802476784,
+        "name": "full"
+      },
+      {
+        "conclusion": "success",
+        "job_id": 155802477061,
+        "name": "test-matrix (3.14)"
+      },
+      {
+        "conclusion": "success",
+        "job_id": 155805155405,
+        "name": "Publish validated Python coverage"
+      }
+    ],
+    "run_id": 50493941203,
+    "run_url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50493941203",
+    "status": "completed"
+  },
+  "independent_receiving_evidence": [
+    {
+      "evidence_id": "downloaded_artifact_receiving",
+      "scope": "ZIP and member bytes, all fourteen groups, fixture and source digests, runtime, hosted run identity and equal Git trees.",
+      "sha256": "4dacb75afa90ecff47edc80d02991cfe4e9fc3e18f7b1f2e90e74636bf6d764f"
+    },
+    {
+      "evidence_id": "ci_completion_after_artifact_receiving",
+      "scope": "Confirms successful full, test-matrix and coverage-publication jobs after the initial receiving snapshot.",
+      "sha256": "896b0ff926748c6e7606199239dad0529b6e954675c7d9b28b1fad6da8d779c1"
+    }
+  ],
+  "merge_or_release_qualification_claimed": false,
+  "new_scientific_publication_performed": false,
+  "observed_date": "2026-12-19",
+  "oracle_results": {
+    "classification": "synthetic",
+    "exact_seeded_rank_counts_match_registered_reference": true,
+    "exact_seeded_stream_sha256": "5b5271600fbe9588aee2fe4f8bd7adb581df59b1d55e55d6454c5b5b35218916",
+    "failed_groups": 0,
+    "fixture_registry_at_execution": {
+      "path": "tests/fixtures/scientific-oracles/registry.json",
+      "sha256": "cc51aac8b67214bfffc9d20b28788419b6a44cb5f2454ba554500f6d64c1fd51"
+    },
+    "fixture_set_id": "CTW-080f-independent-oracles-v1",
+    "fixtures": [
+      {
+        "path": "aggregate.json",
+        "sha256": "f503e0a7f01eeadca674b6d4af7417a143220e9ea614cf38ac948bf1c0824ac7"
+      },
+      {
+        "path": "costs.json",
+        "sha256": "df32be3a8378f4dbc6c5b7f1b20f08ae6a67f1dc1fefd2c67f347fde7312e5f4"
+      },
+      {
+        "path": "decisions.json",
+        "sha256": "6fa5af6d45cbe692a26a4df5778be02ab1e5a0e1ae1d5726722a402e8024fb55"
+      },
+      {
+        "path": "seeded-reference.json",
+        "sha256": "c6b623b6629a1ea64d844484eab04907e29333e47322da09769f1247ecc133cd"
+      }
+    ],
+    "groups": [
+      {
+        "check": "check_demand_conservation",
+        "status": "passed"
+      },
+      {
+        "check": "check_national_demand",
+        "status": "passed"
+      },
+      {
+        "check": "check_assignments",
+        "status": "passed"
+      },
+      {
+        "check": "check_referential_integrity",
+        "status": "passed"
+      },
+      {
+        "check": "check_weighted_summaries",
+        "status": "passed"
+      },
+      {
+        "check": "check_baseline_conservation",
+        "status": "passed"
+      },
+      {
+        "check": "check_course_costs",
+        "status": "passed"
+      },
+      {
+        "check": "check_cost_accounting",
+        "status": "passed"
+      },
+      {
+        "check": "check_optimisation",
+        "status": "passed"
+      },
+      {
+        "check": "check_national_summary",
+        "status": "passed"
+      },
+      {
+        "check": "check_robust_optimisation",
+        "status": "passed"
+      },
+      {
+        "check": "check_mcda",
+        "status": "passed"
+      },
+      {
+        "check": "check_seeded_mcda_voi",
+        "status": "passed"
+      },
+      {
+        "check": "check_voi",
+        "status": "passed"
+      }
+    ],
+    "passed_groups": 14,
+    "registered_groups": 14,
+    "runtime_matches_locked_scientific_versions": true,
+    "tolerances": {
+      "float_absolute": 1e-10,
+      "float_relative": 1e-12,
+      "stream_hashes_and_integer_counts": "exact"
+    }
+  },
+  "parent_tracking_issue": "https://github.com/edithatogo/closer-to-whom/issues/116",
+  "pull_request": "https://github.com/edithatogo/closer-to-whom/pull/267",
+  "receipt_id": "CTW-080f-hosted-oracles-2026-12-19",
+  "replacement_freeze_approved": false,
+  "repository": "edithatogo/closer-to-whom",
+  "runtime": {
+    "numpy": "2.5.1",
+    "polars": "1.42.1",
+    "pyarrow": "25.0.0",
+    "python": "3.14.11",
+    "scipy": "1.18.0"
+  },
+  "schema_version": "1.0.0",
+  "separate_dependency_review": {
+    "advisories_observed": {
+      "high": 21,
+      "moderate": 1
+    },
+    "affected_manifest": "tests/renovate/package-lock.json",
+    "conclusion": "failure",
+    "configured_fail_on_severity": "moderate",
+    "failure_reason": "Dependency review detected vulnerable packages.",
+    "follow_up_issue": "https://github.com/edithatogo/closer-to-whom/issues/214",
+    "gate_bypassed": false,
+    "job_id": 155802476863,
+    "log_sha256": "01d1fe372824b77421c6a5d907e74f8db59ba48bac33a1902d7056533f8505cd",
+    "package": "tar",
+    "rerun_performed_by_receiving": false,
+    "run_id": 50493941201,
+    "run_url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50493941201",
+    "status": "completed",
+    "version": "7.5.24"
+  },
+  "source_files": [
+    {
+      "path": "scripts/check_scientific_oracles.py",
+      "sha256": "b0c012eaff8e023edfe7f9d69ddbd90f9c01ee166439a542e8d2ea5848c91455"
+    },
+    {
+      "path": "scripts/materialize_national_analysis.py",
+      "sha256": "ff313b5c210720e8c16510674c4b19618a06facd3e83b5b9bc7edd364f5ef77c"
+    },
+    {
+      "path": "scripts/materialize_national_demand_cells.py",
+      "sha256": "badbb96cdb339221d36e254032abbaf99c097bf97938eacc6664e9a135931d70"
+    },
+    {
+      "path": "src/closer_to_whom/assignment.py",
+      "sha256": "fb7d58788c639bcfd09f75dbeaf46f6e4b9f9c74eb40d98bc139fe5ec2f1c609"
+    },
+    {
+      "path": "src/closer_to_whom/cost_ledgers.py",
+      "sha256": "7cd7253ae5de137d6eac9445c4546e0b6ad6231a48c206501ccf0555c9cad680"
+    },
+    {
+      "path": "src/closer_to_whom/costs.py",
+      "sha256": "2a1866318282478f37da8a5c48348e7ac4401581a8560183dde4d351a5577761"
+    },
+    {
+      "path": "src/closer_to_whom/demand.py",
+      "sha256": "40869a6ed99d679b82875c7af7be7847721b0fa49b337b59441e71662550553c"
+    },
+    {
+      "path": "src/closer_to_whom/mcda.py",
+      "sha256": "55e84aae39b8f66849d4972ab4708178eb86853005968c9c65a228cb6b949af4"
+    },
+    {
+      "path": "src/closer_to_whom/metrics.py",
+      "sha256": "cd928dcd007ffcdbcf930457bdb7bfb24304439e0e7a34a1982d4fdedf9a0e45"
+    },
+    {
+      "path": "src/closer_to_whom/models.py",
+      "sha256": "432bec72b17489264a01a1f87eceb10f233d98a307c7fee93083869c6b89ce02"
+    },
+    {
+      "path": "src/closer_to_whom/optimisation.py",
+      "sha256": "132e0f0022ee43654195f74e813021985fbe0117cded54ca729db1a6484b4077"
+    },
+    {
+      "path": "src/closer_to_whom/optimisation_highs.py",
+      "sha256": "d519426a84dfbb38c88fb9ad2fb2c7dbafd7dffe16775f0d5a72049a7fcd0c16"
+    },
+    {
+      "path": "src/closer_to_whom/robust_optimisation.py",
+      "sha256": "5bcb00fdee2a52d0c97f6241f80203ed47df59c39006f7e8a0d2f8599d2c1d3a"
+    },
+    {
+      "path": "src/closer_to_whom/voi.py",
+      "sha256": "c0d1901df0626eb5001f964f03ba9342611e73cae10fd13655aaf5ec40f17f1e"
+    },
+    {
+      "path": "uv.lock",
+      "sha256": "c3a408ec10fd592fb432bd6288301ae29726753fc715cd4a96cd68a01f4c3901"
+    }
+  ],
+  "source_identity": {
+    "base_revision": "f405739c655025801f997d6e7d836eefb58d754b",
+    "common_tree": "d4c153b49a265350311e9a4f6beaae3ce9cb13a0",
+    "later_revision_qualification_claimed": false,
+    "merge_parents": [
+      "f405739c655025801f997d6e7d836eefb58d754b",
+      "70cea8b611714f142b24fe214857d71ddb7e3908"
+    ],
+    "pr_head_and_tested_merge_trees_equal": true,
+    "pr_head_revision": "70cea8b611714f142b24fe214857d71ddb7e3908",
+    "tested_merge_revision": "a12cf2c7dba79cc56d8f2190f02a77fb21f68c0a",
+    "working_tree_dirty": false
+  },
+  "status": "hosted_independent_oracles_received_and_verified",
+  "track_id": "CTW-080-national-scientific-completeness",
+  "verified_at_utc": "2026-12-19T13:48:46Z",
+  "work_package_id": "CTW-080f"
+}

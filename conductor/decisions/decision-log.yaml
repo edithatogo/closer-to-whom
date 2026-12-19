@@ -474,3 +474,25 @@ decisions:
       Renovate/Yarn/cache version constraints still hold tar, glob and minimatch below the
       fixed major versions. Record that failed audit and its owning dependency tracker without
       unsafe overrides, a false clean-audit claim, or a security-control exemption.
+  - id: DEC-045
+    date: 2026-12-19
+    status: accepted
+    decision: >-
+      Repair the validation-only npm graph through exact parent-scoped tar and cacache upgrades,
+      with a deterministic, source-hash-guarded migration of Yarn's archive reader to tar 8.
+      Use the upstream open migration as a source reference and route its packaged worker through
+      the existing official worker entrypoint so the old embedded parser is not executed.
+      Preserve entry filtering, path handling, modes and the existing worker dispatch contract.
+      Require actual direct, default-worker and async archive checks, actual Renovate cache
+      checks, native policy tests, an audit with no reported advisories and ordinary hosted
+      dependency review before receiving the repair. Track maintenance and removal with issue 214.
+    rationale: >-
+      Dependency review rejected the initial integrity-locked graph at source 70cea8b6.
+      A version-only tar override is incompatible with Yarn's event-based parser and would leave
+      its bundled worker on the old implementation. Upstream Yarn PR 7369, inspected at
+      b6d6a547186dc3800fd9ca9c39112202c632a148, contains the API migration but is open and unreleased.
+      The shipped worker entrypoint permits a narrow local adaptation without a new bundler.
+      The supported Node 24 validation runtime meets both fixed dependencies' engine requirements.
+      Future package changes must fail the source guards until reviewed; remove this adaptation
+      only after a supported upstream package fixes both archive paths and passes the same gates.
+      This does not modify hosted Renovate's updater, scientific dependencies or any security gate.
