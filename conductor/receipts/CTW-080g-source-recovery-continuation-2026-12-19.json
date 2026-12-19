@@ -4,7 +4,7 @@
   "observed_date": "2026-12-19",
   "repository": "edithatogo/closer-to-whom",
   "baseline_commit": "c935f57bdc551f33d46cf77dbd0e32911e25d15d",
-  "status": "source_guard_prepared_candidate_scientific_evaluation_pending",
+  "status": "complete_candidate_pipeline_prepared_hosted_validation_pending",
   "original_frozen_inputs_recovered": false,
   "historical_scientific_replay_passed": false,
   "replacement_freeze_approved": false,
@@ -13,7 +13,8 @@
     "verify original population and PBF identities before frozen workflow consumption",
     "verify all four scientific inputs before make contracts writes reports",
     "revalidate generated scientific outputs after generation",
-    "evaluate a separately identified December source candidate on a free public runner"
+    "evaluate a separately identified December source candidate on a free public runner",
+    "regenerate and compare all ten candidate scientific reports from a consistent input set in a detached worktree"
   ],
   "validation": {
     "frozen_source_unit_tests": {
@@ -40,7 +41,24 @@
       "Two full pytest collections were terminated by resource pressure before a result.",
       "The full make check attempt ended at Pyright with exit 247 and did not establish test or scientific success.",
       "Final reconstruction and subsequent changes require hosted validation."
-    ]
+    ],
+    "hosted_initial_test_matrix": {
+      "head_sha": "030fe00a351c11acd6aebaeb5a8b8526f605c7a8",
+      "run_id": 50480858719,
+      "job_id": 155762404298,
+      "passed": 405,
+      "skipped": 1,
+      "subtests_passed": 35,
+      "full_suite": false
+    },
+    "hosted_initial_failures": [
+      "Formatting differences in the reconstructed routing helper and tests; exact observed formatter diff applied.",
+      "Synthetic credential-URL test fixture triggered the secret scanner; fixture construction corrected without scanner exemptions.",
+      "Temporary inline formatter diagnostics changed a protected CI step asserted by a regression test; original gate restored and diagnostics moved to a separate failure-only step."
+    ],
+    "new_analysis_helper_expected_test_cases": 27,
+    "complete_change_hosted_validation": "pending",
+    "independent_review": "routing and full candidate analysis reviewed against native materializers and source-binding contracts; no blocking semantic defect identified"
   },
   "source_candidates": {
     "population": {

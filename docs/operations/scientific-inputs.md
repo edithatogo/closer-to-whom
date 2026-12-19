@@ -167,8 +167,21 @@ owner-controlled storage before expiry. The pinned population artifact itself ex
 2 January 2027. A retained copy can still be checked locally against its original receipt;
 a future workflow needs a separately recorded, permitted retrieval location.
 
-A routing candidate is not a full national scientific replay. Complete the demand and strata
-pipeline, generate all five main reports and their four extensions from one consistent
-candidate input set, validate their source identities and scientific contracts, and compare
-the permitted summary outcomes before considering adoption. No replacement freeze is approved
-by this workflow, and issue #116 remains open until its recorded acceptance is resolved.
+After stopping OSRM to release graph memory, the workflow regenerates the complete demand
+and strata pipeline in a temporary detached worktree. It produces all five main reports,
+the treatment-delivery scenario register and the four scientific extensions from the same
+candidate input set. The native scientific validator runs after generation, followed by
+independent verification of core and extension source hashes. Numeric comparisons also record
+added or removed rows, categorical choices and null/type changes; missing historical data
+is never inferred.
+
+The scientific artifact retains source captures, derived inputs, all generated reports and
+candidate sidecars. Exact rurality geometry is retained for source replay. The raw NZDep
+workbook remains in the temporary worktree and is excluded from the artifact. Each completed
+input stage is recorded; failure preserves partial inputs and newly generated reports without
+mislabeling untouched historical reports as regenerated results. Native report wording is
+preserved alongside explicit candidate provenance and qualification notices.
+
+This candidate evaluation does not run or pass the original frozen-input `make check` path.
+No replacement freeze is approved by the workflow, and issue #116 remains open until its
+recorded acceptance is resolved.

@@ -30,8 +30,8 @@ verification_status:
   profile: quality_frontier_completed
   status: software_assurance_qualified_scientific_replay_held
   receipt: conductor/receipts/SEC-023-completion-2026-12-19.json
-  tests: 424
-  test_count_basis: historical_381_plus_43_new_cases_hosted_verification_pending
+  tests: 451
+  test_count_basis: historical_381_plus_70_new_cases_hosted_verification_pending
   test_count_is_pass: false
   make_check: not_completed_workspace_resource_failure
   native_application_coverage: passed
@@ -43,6 +43,7 @@ verification_status:
   scientific_input_recovery: original_capture_identity_failed_candidate_evaluation_in_progress
   frozen_source_verification: focused_regressions_passed_hosted_verification_pending
   candidate_routing: implemented_hosted_execution_pending
+  candidate_analysis: implemented_hosted_execution_pending
   source_recovery_receipt: conductor/receipts/CTW-080g-source-recovery-continuation-2026-12-19.json
   native_combined_coverage_percent: 89.74
   focused_repository_controls_tests_passed: 34

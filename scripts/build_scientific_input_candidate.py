@@ -96,9 +96,7 @@ def protected_files(repository_root: Path = ROOT) -> dict[str, str]:
         capture_output=True,
     )
     return {
-        name: sha256(repository_root / name)
-        for name in result.stdout.decode().split("\0")
-        if name
+        name: sha256(repository_root / name) for name in result.stdout.decode().split("\0") if name
     }
 
 
@@ -282,9 +280,7 @@ def prepare(archive: Path, metadata_path: Path, output: Path) -> None:
     if protected_files() != protected:
         raise ValueError("Candidate preparation changed a protected original input or report")
     (output / "NOTICE.md").write_text(
-        "# Separate scientific input candidate\n\n"
-        + BOUNDARY
-        + "\n\n"
+        "# Separate scientific input candidate\n\n" + BOUNDARY + "\n\n"
         "Population: Stats NZ Tatauranga Aotearoa; see population/NOTICE.txt.\n"
         "Geography: official Stats NZ 2023 aggregate layers, CC BY 4.0; "
         "source queries and transformations are recorded in the capture and generator receipts. "
@@ -389,7 +385,9 @@ def validate_matrix(
     for column in ("one_way_km", "one_way_minutes"):
         values = routes[column]
         if values.null_count() or not values.is_finite().all() or (values < 0).any():
-            raise ValueError("Candidate route distances and durations must be finite and nonnegative")
+            raise ValueError(
+                "Candidate route distances and durations must be finite and nonnegative"
+            )
 
 
 def receipt(output: Path) -> dict[str, Any]:
@@ -424,10 +422,7 @@ def receipt(output: Path) -> dict[str, Any]:
         "run_id": os.environ.get("GITHUB_RUN_ID"),
         "runtime": {
             "python": platform.python_version(),
-            **{
-                name: version(name)
-                for name in ("polars", "pyarrow", "numpy", "scipy", "shapely")
-            },
+            **{name: version(name) for name in ("polars", "pyarrow", "numpy", "scipy", "shapely")},
         },
         "network": network_receipt,
         "origin_counts": {"baseline": baseline.height, "spatial": spatial.height},

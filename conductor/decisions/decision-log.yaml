@@ -407,10 +407,13 @@ decisions:
     date: 2026-12-19
     status: accepted
     decision: >-
-      Continue the requested recovery work with a separately identified candidate routing
+      Continue the requested recovery work with a separately identified candidate scientific
       experiment on a standard free public GitHub runner. Bind the retained December population
       artifact, dated December road-network extract, original pinned OSRM engine, captured
-      geography responses and both actual route matrices. Preserve the original freeze and reports.
+      geography responses and both actual route matrices. Generate the complete demand and strata
+      inputs and all ten national reports in a detached worktree, validate their shared input
+      identities, and compare numeric, categorical and structural changes. Preserve the original
+      freeze and reports; retain completed input stages even if a later candidate step fails.
     rationale: >-
       The owner asked to continue after the original recovery failure was reported. Source
       acquisition and isolated scientific evaluation are necessary to prepare a concrete

@@ -57,7 +57,7 @@ work_packages:
       - Preserve all frozen source hashes, model assumptions, and scientific claim boundaries; any source-vintage change requires a separate recorded reconciliation.
       - Run the complete scientific make check chain with the recovered inputs and retain its source-bound result before claiming reproducibility.
       - Keep this dependency open when required inputs remain unavailable or fail identity checks, and document a permitted recovery location or the remaining storage gap.
-      - Evaluate any changed source vintage in an isolated candidate workflow with exact source and output identities, both baseline and spatial matrices, and an explicit unapproved replacement-freeze state.
+      - Evaluate any changed source vintage in an isolated candidate workflow with exact source and output identities, both baseline and spatial matrices, all ten reports from one candidate input set, post-generation source and scientific checks, numeric and categorical comparisons, and an explicit unapproved replacement-freeze state.
 verification_contract:
   - Every new national report has a schema, deterministic generator, tests, source and assumption fingerprints, and an immutable receipt.
   - make check passes and the hosted analysis artifact independently validates.

@@ -57,13 +57,13 @@ jobs:
       - run: uv sync --locked --all-extras
       - name: Static quality
         run: |
-          if ! uv run ruff format --check src tests scripts; then
-            uv run ruff format --diff src tests scripts
-            exit 1
-          fi
+          uv run ruff format --check src tests scripts
           uv run ruff check src tests scripts
           uv run mypy src
           uv run pyright src
+      - name: Show formatting differences after a failed check
+        if: failure()
+        run: uv run ruff format --diff src tests scripts
       - name: Test with coverage
         run: uv run pytest -q --cov=closer_to_whom --cov-report=xml --cov-report=term-missing --cov-fail-under=89
       - name: Contracts and boundaries

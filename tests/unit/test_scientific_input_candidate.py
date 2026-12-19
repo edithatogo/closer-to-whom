@@ -124,8 +124,7 @@ def test_candidate_intake_rejects_modified_member_content(
 def test_candidate_output_is_separate_from_frozen_directories(tmp_path: Path) -> None:
     root = tmp_path / "checkout"
     assert (
-        MODULE.candidate_output(root / "artifacts/candidate", root)
-        == root / "artifacts/candidate"
+        MODULE.candidate_output(root / "artifacts/candidate", root) == root / "artifacts/candidate"
     )
     for path in (
         root / "data/derived",
@@ -167,9 +166,8 @@ def test_candidate_geography_refuses_token_echo_before_persistence(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     token = "synthetic-token with/slash"
-    url = (
-        "https://datafinder.stats.govt.nz/services/query/v1/vector.json?"
-        + MODULE.urlencode({"key": token, "layer": "111211"})
+    url = "https://datafinder.stats.govt.nz/services/query/v1/vector.json?" + MODULE.urlencode(
+        {"key": token, "layer": "111211"}
     )
     capture = MODULE.GeographyCapture(tmp_path / "capture")
     for echoed in (token, MODULE.quote(token, safe=""), MODULE.quote_plus(token)):
@@ -269,9 +267,5 @@ def test_candidate_compose_preserves_original_and_loopback_isolation(
     assert compose["services"]["osrm-routed"]["volumes"][0]["read_only"] is True
     for name in ("osrm-extract", "osrm-partition", "osrm-customize"):
         assert compose["services"][name]["network_mode"] == "none"
-    assert all(
-        service["image"] == MODULE.OSRM_IMAGE for service in compose["services"].values()
-    )
-    assert (
-        json.loads((output / "network-source.json").read_text())["sha256"] == MODULE.sha256(pbf)
-    )
+    assert all(service["image"] == MODULE.OSRM_IMAGE for service in compose["services"].values())
+    assert json.loads((output / "network-source.json").read_text())["sha256"] == MODULE.sha256(pbf)
