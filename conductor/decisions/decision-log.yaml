@@ -337,3 +337,20 @@ decisions:
       The successor uses official verified CodeQL and Scorecard revisions. Named steps and reusable
       jobs also escaped the old line-regex reference check. These bounded repairs preserve the
       zero-reviewer sole-maintainer policy, existing protections, Codecov work, and scientific boundaries.
+  - id: DEC-037
+    date: 2026-12-19
+    status: accepted
+    decision: >-
+      Complete the warranted quality-frontier suites through PR 206, using deterministic synthetic
+      replay and a bounded native mutation cohort with a predeclared 80 percent genuine-kill floor.
+      Validate the sole-maintainer repository policy with source-bound, read-only observations.
+      Use short-lived OIDC only in the existing isolated Codecov publisher. Inherit the central
+      Renovate preset with explicit local merge/runtime controls and retain Dependabot until
+      receiving updater coverage is verified.
+    rationale: >-
+      The existing permutation invariant did not close mutation and stateful-retrieval gaps.
+      Public GitHub responses also hide settings that must not be assumed enabled, and most
+      immutable Action pins lacked the tracking comments Renovate requires. These repairs preserve
+      ordinary protected checks, zero mandatory human approvals, native coverage, and source rights.
+      Missing frozen scientific inputs remain explicit: restore only exact approved bytes through
+      the validated manifest, without replacing the freeze or treating fixture tests as science.

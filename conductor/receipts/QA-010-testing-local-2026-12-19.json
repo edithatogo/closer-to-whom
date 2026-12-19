@@ -1,0 +1,251 @@
+{
+  "aborted_disk_full_attempt": {
+    "exit_code": 120,
+    "qualified": false,
+    "reason": "Workspace filled before final qualification logs could be written; successful requalification followed."
+  },
+  "basis_commit": "5f7b084732382f3e887f6295044b7aab46a5877c",
+  "claim_boundary": "Software qualification on synthetic fixtures only. No scientific, clinical, geographic, or operational validity claim.",
+  "default_environment_compatibility": {
+    "focused_tests_passed": 53,
+    "pytest": "9.1.1",
+    "pytest_gremlins_installed": false,
+    "python": "3.14.11",
+    "seconds": 0.58
+  },
+  "evidence_sha256": {
+    "artifacts/quality/control-inventory.json": "4e0819eb293c3647bc8c4b08f0b1a0264a2bb9e3375d2f383657ab99038e4bbe",
+    "artifacts/quality/control-killed-gate.json": "420282dc2fbaa73686b03fe38f02b86a49952d45a7156ef1d7af3e68638fb781",
+    "artifacts/quality/control-killed.json": "74845e09c02df7bf0e94dc3b6605e03d39558e774f599a09610fe3494fe377f4",
+    "artifacts/quality/control-survivor-gate.json": "d0c65dfb05f0e242146fa410cda91865f974766d9a8ad41aad359db833f20eef",
+    "artifacts/quality/control-survivor.json": "66cd9b82fc48b338fd5d856f60e8f9dfe2386b35c9569a726622f79ed29d6623",
+    "artifacts/quality/local/collection-final-without-mutation.log": "33c6a71f668a3cdbed5f61009b8bf4ae88db7bf0cd2159da98cbd177e066f726",
+    "artifacts/quality/local/focused-final-without-mutation.log": "5be4a6fec150e7014f2a2552e3672abb2468167179537924f07517463f7fec54",
+    "artifacts/quality/local/mutation-first.log": "d8b7105b5c8e8d3271a387c4e74605ea180b10eb519c191db822331354476982",
+    "artifacts/quality/local/mutation-sequential.json": "f6a6b9b139f08fd58141ebdff90bdf06457a91a561566df8fc284c44ca84e836",
+    "artifacts/quality/local/mutation-sequential.log": "1b05ba3947e081eb8df84c9a9095007dfe4e9f4bb6f74f83641bdda5022495e8",
+    "artifacts/quality/local/repository-controls-review.log": "ce7790ccd1e446f3f8ff6999c425c62d50f78cc9e509c57c819ca17ff242dd71",
+    "artifacts/quality/local/workflow-final-qualification.log": "cf22458746ebccb0300c2a7b29ba5f7b011558b11a582d0f8a0aa393cbd2d168",
+    "artifacts/quality/local/workflow-pr-qualification.log": "c0d2f24ba84a49b0b0d26d808979df4279eb4d4b1272d636fd1b2cbf59268a28",
+    "artifacts/quality/local/workflow-qualification.log": "744c78de5bad7ee94cb293f3084b591dd9feaf2b2846484e15b355f303c796c6",
+    "artifacts/quality/optimisation-gate.json": "06df3e0ac90c53fa185bbae8c02440569f867afeafe32b2bcbc630103f00ab8c",
+    "artifacts/quality/optimisation-inventory.json": "b4636ace75783112a2482c488952a2d6ae7673153294b6e4603ea10adce4737f",
+    "artifacts/quality/optimisation-native.json": "722452f4515df31da67e69a9812352b31b7c0a7b893e3b7a8a905fd566107739",
+    "artifacts/quality/replay-1.log": "d761463139405de1d3863004803087f3afd9b77230417db0eef7230a54c91bd5",
+    "artifacts/quality/replay-1.xml": "3236f89f2751731d5641d554f822dd1440572e6a4488d741e4f0cc52befde2c0",
+    "artifacts/quality/replay-2.log": "c32e7a0c188202ee653987f0aa1826ff6b091ffda8fef8c2cfe5b5fe59521c92",
+    "artifacts/quality/replay-2.xml": "379c7840d106ef6a7b13cb8a48e89edabc73eb662eba3e3003f12d0bfacb0c14"
+  },
+  "failed_parallel_attempt": {
+    "disposition": "Use supported sequential subprocess mode; no permission bypass.",
+    "reason": "Executor denied AF_UNIX socket used by the Python forkserver before a native report was produced."
+  },
+  "focused_replay": {
+    "hypothesis_seed": 186,
+    "network_requests": 0,
+    "passed_each_run": 53,
+    "real_retry_sleeps": 0,
+    "runs": 2,
+    "seconds": [
+      0.93,
+      0.59
+    ]
+  },
+  "isolated_collection": {
+    "mutation_dependency_installed": false,
+    "seconds": 1.28,
+    "test_count_is_pass": false,
+    "tests": 329
+  },
+  "issue": "https://github.com/edithatogo/closer-to-whom/issues/186",
+  "mutation_pre_regression": {
+    "error": 0,
+    "pardoned": 0,
+    "percentage": 64.1025641025641,
+    "survived": 14,
+    "timeout": 0,
+    "total": 39,
+    "zapped": 25
+  },
+  "mutation_qualification": {
+    "counts": {
+      "error": 0,
+      "pardoned": 0,
+      "survived": 0,
+      "timeout": 0,
+      "zapped": 39
+    },
+    "denominator": 39,
+    "equivalent_or_pardoned_excluded_from_denominator": 0,
+    "excluded_from_cohort": [
+      "boolean",
+      "boundary",
+      "return",
+      "all other source modules"
+    ],
+    "expected": "cohort",
+    "failures": [],
+    "generated": 39,
+    "genuine_kills": 39,
+    "inventory_sha256": "b4636ace75783112a2482c488952a2d6ae7673153294b6e4603ea10adce4737f",
+    "kill_percent": 100.0,
+    "minimum_kill_percent": 80,
+    "native_report_sha256": "722452f4515df31da67e69a9812352b31b7c0a7b893e3b7a8a905fd566107739",
+    "qualified": true,
+    "survivors": [],
+    "uncovered": 0
+  },
+  "native_controls": {
+    "killed": {
+      "counts": {
+        "error": 0,
+        "pardoned": 0,
+        "survived": 0,
+        "timeout": 0,
+        "zapped": 2
+      },
+      "denominator": 2,
+      "equivalent_or_pardoned_excluded_from_denominator": 0,
+      "excluded_from_cohort": [
+        "boolean",
+        "boundary",
+        "return",
+        "all other source modules"
+      ],
+      "expected": "killed-control",
+      "failures": [],
+      "generated": 2,
+      "genuine_kills": 2,
+      "inventory_sha256": "4e0819eb293c3647bc8c4b08f0b1a0264a2bb9e3375d2f383657ab99038e4bbe",
+      "kill_percent": 100.0,
+      "minimum_kill_percent": null,
+      "native_report_sha256": "74845e09c02df7bf0e94dc3b6605e03d39558e774f599a09610fe3494fe377f4",
+      "qualified": true,
+      "survivors": [],
+      "uncovered": 0
+    },
+    "survivor": {
+      "counts": {
+        "error": 0,
+        "pardoned": 0,
+        "survived": 1,
+        "timeout": 0,
+        "zapped": 1
+      },
+      "denominator": 2,
+      "equivalent_or_pardoned_excluded_from_denominator": 0,
+      "excluded_from_cohort": [
+        "boolean",
+        "boundary",
+        "return",
+        "all other source modules"
+      ],
+      "expected": "survivor-control",
+      "failures": [],
+      "generated": 2,
+      "genuine_kills": 1,
+      "inventory_sha256": "4e0819eb293c3647bc8c4b08f0b1a0264a2bb9e3375d2f383657ab99038e4bbe",
+      "kill_percent": 50.0,
+      "minimum_kill_percent": null,
+      "native_report_sha256": "66cd9b82fc48b338fd5d856f60e8f9dfe2386b35c9569a726622f79ed29d6623",
+      "qualified": true,
+      "survivors": [
+        {
+          "description": "<= to <",
+          "execution_time_ms": 434.3136190000223,
+          "file_path": "/workspace/scratch/2818d2f05a18/ctw-testing/tests/mutation/mutation_canary.py",
+          "gremlin_id": "mutation_canary_a997_g001",
+          "line_number": 5,
+          "operator": "comparison",
+          "selected_tests": [
+            "tests/mutation/test_controls.py::test_intentionally_weak_control"
+          ],
+          "status": "survived"
+        }
+      ],
+      "uncovered": 0
+    }
+  },
+  "native_mutation_seconds": 27.24,
+  "native_replay_timestamps": {
+    "artifacts/quality/replay-1.xml": [
+      "2026-12-19T20:21:40.929421+11:00"
+    ],
+    "artifacts/quality/replay-2.xml": [
+      "2026-12-19T20:21:42.537954+11:00"
+    ]
+  },
+  "native_timestamp_note": "JUnit records the native runner offset +11:00; the client timezone is Australia/Brisbane. No native timestamp was rewritten.",
+  "new_dependency": {
+    "existing_versions_changed": false,
+    "group": "mutation",
+    "license": "MIT",
+    "name": "pytest-gremlins",
+    "version": "1.16.0",
+    "wheel_sha256": "17b159e21dcff61fa4031fde189a0b172e2217c570c5056fbffda03e10e0225d"
+  },
+  "python": "3.14.11",
+  "qualification_date": "2026-12-19",
+  "receiving_pull_request": "https://github.com/edithatogo/closer-to-whom/pull/206",
+  "resource_limits": {
+    "generated_mutants": 100,
+    "per_mutant_seconds": 30,
+    "pr_mutation_seconds": 300,
+    "scheduled_mutation_seconds": 1200,
+    "virtual_memory_bytes": 4294967296,
+    "workers": 1
+  },
+  "review_date_basis": "Live clock tool observation and requested review date; the inherited client-context date had been 2026-12-18. Native timestamps are preserved verbatim.",
+  "review_fixes": [
+    "Require the exact inventoried input path set with valid SHA-256 digests and matching file bytes.",
+    "Reject duplicate declared mutant IDs before counting the denominator.",
+    "Eight additional negative cases cover missing, empty, partial, extra, invalid, non-string and mismatched input bindings plus duplicate inventory IDs."
+  ],
+  "reviewed_at_utc": "2026-12-19T09:22:38Z",
+  "reviewed_on": "2026-12-19",
+  "root_controls_review": {
+    "checker_sha256": "88270edc98e5cf52aa9fe9f9a7e237ae31362c69f390344c535d2b4333268980",
+    "defects_identified": [],
+    "seconds": 0.05,
+    "tests_passed": 34
+  },
+  "schema_version": "1.0.0",
+  "source_sha256": {
+    ".github/workflows/quality-frontier.yml": "950453b72642ea7150c321595be74fcc5a0f2e73008a9c8e581336a4875cb5f7",
+    ".gitignore": "3a2354ac0a6e109ff65d5c9a4364143e73b1d2b897562cb0be0570208142c7c2",
+    "conductor/reports/QA-010-testing-qualification.md": "0f2d159fbd36f131aef2c18f3481075c12d6509020bf152b4f453ba3d5946cb5",
+    "conductor/tracks/QA-010-quality-frontier-testing.yaml": "79096c4b499a6c91e3a4221d61256f6468dbd158870f54afb13dfe3f5872092f",
+    "pyproject.toml": "252b0753d949cfac417ee97f0a9dfc579d790f02e80008517120b1421b1865a1",
+    "scripts/check_mutation.py": "a278e86333e6bc9a58ee7951d7c90ef01f1fa94b91c7c9870a5698490813feea",
+    "scripts/materialize_sa2_rurality.py": "ddc515d6eb3d9e075357fe1ee1f4bb6da1578ea2f7aaa4ef450a5efdf7bee88d",
+    "src/closer_to_whom/optimisation.py": "132e0f0022ee43654195f74e813021985fbe0117cded54ca729db1a6484b4077",
+    "tests/mutation/mutation_canary.py": "4a5bdee2ee724f076177492924dec0c572bf84d7585f6c064283590d70a9d129",
+    "tests/mutation/test_controls.py": "fbcb7ac031e5bc950183fa61ca36d3bfb2ad7934e67ac964879774807ef680e2",
+    "tests/property/test_optimisation_metamorphic.py": "49c5155157e0e1eba6d79b8b849b539e0626c27dd35286af152fe57ef62aae64",
+    "tests/unit/test_mutation_report.py": "e1d5a639805bbd79c4749390290482ee16e2fa5e1516dc1b2e7e188f63750239",
+    "tests/unit/test_optimisation.py": "8f56b0a7eecfcff7112529e1ae0f3461d622735585e50fb340a6ffbabf012c43",
+    "tests/unit/test_retrieval_simulation.py": "40add4c481e9a2fbfc23270ef44097245d22785cb1812f5c93411c0d39ab8161",
+    "uv.lock": "e58121e547ff683f977f26108eaa6b6ad7d5b64d6432210b4d4e7cdc38586a9d"
+  },
+  "source_state": "Uncommitted isolated worktree; per-file SHA-256 identities bind local qualification.",
+  "timezone": "Australia/Brisbane",
+  "tools": {
+    "coverage": "7.15.1",
+    "hypothesis": "6.156.6",
+    "pytest": "9.1.1",
+    "pytest-gremlins": "1.16.0",
+    "ruff": "0.15.21",
+    "zizmor": "1.26.1"
+  },
+  "track_id": "QA-010-quality-frontier-testing",
+  "validation": {
+    "codespell": "passed",
+    "hosted_receiving_checks": "pending protected PR206 integration",
+    "make_check": "integration owner must run before commit",
+    "ruff": "passed",
+    "ruff_format": "passed",
+    "workflow_hardening": "passed",
+    "workflow_structure": "passed",
+    "zizmor_offline": "passed"
+  }
+}

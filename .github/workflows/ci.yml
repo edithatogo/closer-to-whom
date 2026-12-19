@@ -18,14 +18,14 @@ jobs:
       matrix:
         python: ["3.14"]
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python }}
           cache: pip
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
       - name: Install project
@@ -36,15 +36,15 @@ jobs:
     timeout-minutes: 35
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.14"
           cache: pip
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
       - run: uv sync --locked --all-extras
@@ -67,7 +67,7 @@ jobs:
       - name: JAX differential
         run: uv run python scripts/jax_differential.py
       - name: Upload coverage
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: coverage
           path: coverage.xml
@@ -114,6 +114,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
+      id-token: write
     steps:
       - name: Create separate artifact and empty network directories
         id: coverage_paths
@@ -123,7 +124,7 @@ jobs:
           printf 'CODECOV_ARTIFACT_DIR=%s\n' "$RUNNER_TEMP/closer-codecov-artifact" >> "$GITHUB_ENV"
           printf 'CODECOV_NETWORK_DIR=%s\n' "$RUNNER_TEMP/closer-codecov-network" >> "$GITHUB_ENV"
       - name: Install the isolated data-verifier runtime
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.14.11"
       - name: Download the exact current-run publication artifact
@@ -309,11 +310,11 @@ jobs:
               require(math.isfinite(rate) and math.isclose(rate, totals[hit] / totals[count], rel_tol=1e-12))
           print(json.dumps({"source_sha": receipt["source_sha"], "totals": totals}))
           PY
-      - name: Publish the verified report using existing public tokenless access
+      - name: Publish the verified report using short-lived OIDC
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           version: v11.3.2
-          use_oidc: false
+          use_oidc: true
           files: ${{ env.CODECOV_ARTIFACT_DIR }}/coverage.xml
           working-directory: ${{ env.CODECOV_NETWORK_DIR }}
           root_dir: ${{ env.CODECOV_NETWORK_DIR }}

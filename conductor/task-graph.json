@@ -81,6 +81,16 @@
       "id": "SEC-022-scorecard-remediation",
       "status": "completed",
       "kind": "security"
+    },
+    {
+      "id": "QA-010-quality-frontier-testing",
+      "status": "in_progress",
+      "kind": "software"
+    },
+    {
+      "id": "SEC-023-solo-maintainer-quality-context",
+      "status": "in_progress",
+      "kind": "security"
     }
   ],
   "edges": [
@@ -173,6 +183,16 @@
       "from": "SEC-020-harness-and-supply-chain-hardening",
       "to": "SEC-022-scorecard-remediation",
       "type": "extends"
+    },
+    {
+      "from": "SEC-020-harness-and-supply-chain-hardening",
+      "to": "QA-010-quality-frontier-testing",
+      "type": "enables"
+    },
+    {
+      "from": "SEC-022-scorecard-remediation",
+      "to": "SEC-023-solo-maintainer-quality-context",
+      "type": "enables"
     }
   ]
 }

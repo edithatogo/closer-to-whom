@@ -34,6 +34,8 @@ nav:
       - Release runbook: operations/release.md
       - Dashboard: operations/dashboard.md
       - GitHub project and assurance: operations/github-project.md
+      - Repository controls: operations/repository-controls.md
+      - Scientific input restoration: operations/scientific-inputs.md
       - Data refresh: operations/data-refresh.md
       - National routing: operations/national-routing.md
       - National analysis receipts: operations/national-analysis-receipts.md

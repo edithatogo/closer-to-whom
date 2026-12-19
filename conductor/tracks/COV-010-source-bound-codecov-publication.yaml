@@ -16,7 +16,8 @@ acceptance:
   - Retain one numeric report and its source, configuration, lock, database and run receipt as an artifact.
   - Submit only the verified numeric report to Codecov.
   - Verify the exact same-run artifact and both file digests in a job without a source checkout.
-  - Keep the tokenless publisher read-only, with an empty enumeration directory and no file discovery.
+  - Keep repository access read-only and allow short-lived OIDC only in the isolated publisher.
+  - Preserve the empty enumeration directory and disabled file discovery without any static upload token.
   - Preserve normal source, branch and pull-request attribution, same-repository safety and fail-on-error.
   - Keep every native, model, governance, privacy, licence and release gate unchanged.
   - Require actual hosted native, artifact, provider processing and issued-result evidence before qualification.

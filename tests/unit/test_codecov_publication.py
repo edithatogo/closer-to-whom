@@ -75,9 +75,13 @@ def test_native_producer_and_application_gate_remain_unchanged():
     }
 
 
-def test_publisher_keeps_tokenless_read_only_permissions():
+def test_only_isolated_publisher_can_request_an_oidc_token():
     job = _publisher()
-    assert job["permissions"] == {"contents": "read"}
+    assert job["permissions"] == {"contents": "read", "id-token": "write"}
+    assert _workflow()["permissions"] == {"contents": "read"}
+    for name, other_job in _workflow()["jobs"].items():
+        if name != "publish-codecov":
+            assert other_job.get("permissions", {}).get("id-token", "none") == "none"
     assert "environment" not in job
     assert job["needs"] == "full"
     assert "github.event.pull_request.head.repo.full_name == github.repository" in job["if"]
@@ -87,7 +91,7 @@ def test_publisher_keeps_tokenless_read_only_permissions():
     upload = next(step for step in job["steps"] if "codecov-action@" in step.get("uses", ""))
     assert upload["uses"] == "codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5"
     options = upload["with"]
-    assert options["use_oidc"] is False and "token" not in options
+    assert options["use_oidc"] is True and "token" not in options
     assert "CODECOV_TOKEN" not in yaml.safe_dump(job)
     assert "secrets." not in yaml.safe_dump(job)
     assert options["version"] == "v11.3.2" and options["plugins"] == "noop"

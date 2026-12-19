@@ -214,3 +214,8 @@ exclude = ["src/closer_to_whom/dashboard/app.py"]
 
 [tool.hypothesis]
 deadline = 1000
+
+[dependency-groups]
+mutation = [
+    "pytest-gremlins==1.16.0",
+]
