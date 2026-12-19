@@ -9,7 +9,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 from types import SimpleNamespace
-from typing import Any
+from typing import Any, ClassVar
 
 import pytest
 
@@ -308,12 +308,12 @@ def test_echoing_download_writes_no_payload(
     class Response:
         status = 200
         url = "https://example.test/?key=private-query-value"
-        headers: dict[str, str] = {}
+        headers: ClassVar[dict[str, str]] = {}
 
         def __enter__(self) -> Any:
             return self
 
-        def __exit__(self, *_args: Any) -> None:
+        def __exit__(self, *_args: object) -> None:
             return None
 
         def read(self, _limit: int) -> bytes:

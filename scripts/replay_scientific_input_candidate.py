@@ -71,7 +71,7 @@ def read_object(path: Path) -> dict[str, Any]:
     """Read a JSON object."""
     value = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(value, dict):
-        raise ValueError(f"Expected JSON object: {path.name}")
+        raise TypeError(f"Expected JSON object: {path.name}")
     return value
 
 
@@ -127,7 +127,7 @@ def validate_routing_receipt(candidate_dir: Path) -> dict[str, Any]:
         raise ValueError("Routing receipt lacks a required scientific input")
     for relative, record in files.items():
         if not isinstance(relative, str) or not isinstance(record, dict):
-            raise ValueError("Invalid routing inventory entry")
+            raise TypeError("Invalid routing inventory entry")
         path = safe_file(candidate_dir, relative)
         size = record.get("bytes")
         digest = record.get("sha256")
@@ -146,6 +146,16 @@ def verify_protected(root: Path, protected: dict[str, str]) -> None:
     for relative, expected in protected.items():
         if sha256(safe_file(root, relative)) != expected:
             raise ValueError(f"Protected source changed: {relative}")
+
+
+def copy_candidate_inputs(candidate_dir: Path, worktree: Path, files: dict[str, Any]) -> None:
+    """Copy each scientific input and independently verify its receipt-bound hash."""
+    for source, destination in REQUIRED_FILES.items():
+        target = worktree / destination
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(candidate_dir / source, target)
+        if sha256(target) != files[source]["sha256"]:
+            raise ValueError(f"Copied candidate input differs: {source}")
 
 
 @contextmanager
@@ -445,6 +455,14 @@ def analysis_plan() -> tuple[tuple[str, tuple[str, ...]], ...]:
     )
 
 
+def read_cross_report_validation(path: Path) -> dict[str, Any]:
+    """Require an explicit successful result from the native cross-report validator."""
+    validation = read_object(path)
+    if validation.get("status") != "passed":
+        raise ValueError("Candidate cross-report validation did not pass")
+    return validation
+
+
 def verify_source_bindings(worktree: Path) -> dict[str, Any]:
     """Independently reject reports generated from stale or mixed input files."""
     reports = worktree / "reports/national-analysis"
@@ -709,12 +727,7 @@ def evaluate(candidate_dir: Path, output: Path, *, root: Path = ROOT) -> dict[st
             try:
                 for name in (*REPORT_NAMES, "receipt"):
                     (worktree / f"reports/national-analysis/{name}.json").unlink(missing_ok=True)
-                for source, destination in REQUIRED_FILES.items():
-                    target = worktree / destination
-                    target.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copyfile(candidate_dir / source, target)
-                    if sha256(target) != receipt["files"][source]["sha256"]:
-                        raise ValueError(f"Copied candidate input differs: {source}")
+                copy_candidate_inputs(candidate_dir, worktree, receipt["files"])
                 historical = {
                     name: read_object(root / f"reports/national-analysis/{name}.json")
                     for name in REPORT_NAMES
@@ -727,11 +740,9 @@ def evaluate(candidate_dir: Path, output: Path, *, root: Path = ROOT) -> dict[st
                         worktree, script, list(arguments), logs / f"{Path(script).stem}.log"
                     )
                     finish_stage(stages, output)
-                result["cross_report_validation"] = json.loads(
-                    (logs / "check_national_scientific_outputs.log").read_text(encoding="utf-8")
+                result["cross_report_validation"] = read_cross_report_validation(
+                    logs / "check_national_scientific_outputs.log"
                 )
-                if result["cross_report_validation"].get("status") != "passed":
-                    raise ValueError("Candidate cross-report validation did not pass")
                 result["source_binding_validation"] = verify_source_bindings(worktree)
                 result["numeric_report_comparison"] = {
                     name: numeric_differences(
