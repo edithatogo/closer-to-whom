@@ -59,7 +59,7 @@
     },
     {
       "id": "CTW-080-national-scientific-completeness",
-      "status": "in_progress",
+      "status": "active",
       "kind": "analysis"
     },
     {
@@ -69,7 +69,7 @@
     },
     {
       "id": "CTW-100-publication-release-completion",
-      "status": "active",
+      "status": "in_progress",
       "kind": "publication"
     },
     {

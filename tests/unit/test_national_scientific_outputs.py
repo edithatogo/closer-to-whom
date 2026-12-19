@@ -14,6 +14,11 @@ def _module():
 def test_national_reports_form_a_claim_bounded_scientific_set() -> None:
     receipt = _module().validate()
     assert receipt["status"] == "passed"
+    assert (
+        receipt["validation_scope"] == "historical_report_compatibility_with_explicit_method_gaps"
+    )
+    assert receipt["historical_recognition_qualifies_current_methods"] is False
+    assert all(status.startswith("historical_") for status in receipt["method_contracts"].values())
     assert receipt["configuration_count"] == 5
     assert "spatial_structural" in receipt["uncertainty_types"]
     assert len(receipt["report_sha256"]) == 9

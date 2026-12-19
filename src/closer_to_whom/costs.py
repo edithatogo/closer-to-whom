@@ -9,7 +9,7 @@ from closer_to_whom.models import CostRates
 
 @dataclass(frozen=True, slots=True)
 class CourseBurden:
-    """Course-level travel and cost outcomes under one assignment."""
+    """Legacy course-level burdens for the supplied cost subset, not complete national costs."""
 
     course_travel_km: float
     course_travel_minutes: float
@@ -47,7 +47,14 @@ def calculate_course_burden(
     home_provider_round_trip_km: float = 0.0,
     home_provider_minutes: float = 0.0,
 ) -> CourseBurden:
-    """Estimate transparent course-level costs from explicit components."""
+    """Estimate an explicitly parameterised course-level cost subset.
+
+    This compatibility interface floors the recipient's direct outlay at zero, so
+    patient/whanau burden plus payer outflow is not a financial identity when assistance
+    exceeds represented expenses. The separate cost-ledger interface preserves signed
+    transfers and incomplete totals. Neither interface infers national eligibility,
+    uptake, fares, or missing resource costs from a reimbursement rate.
+    """
     values = (
         one_way_km,
         one_way_minutes,

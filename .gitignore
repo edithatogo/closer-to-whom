@@ -17,6 +17,9 @@ venv/
 dist/
 build/
 
+# Native configuration validation
+node_modules/
+
 # Local configuration and secrets
 .env
 .env.*

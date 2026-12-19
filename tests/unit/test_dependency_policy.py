@@ -1,3 +1,4 @@
+import base64
 import json
 import re
 from pathlib import Path
@@ -58,3 +59,34 @@ def test_central_inheritance_and_explicit_review_policy_are_declared() -> None:
     review = next(rule for rule in config["packageRules"] if rule.get("matchPackageNames") == ["*"])
     assert review["automerge"] is False
     assert review["platformAutomerge"] is False
+
+
+def test_native_validator_dependencies_have_exact_versions_and_sha512_integrity() -> None:
+    manifest = json.loads(Path("tests/renovate/package.json").read_text(encoding="utf-8"))
+    lock = json.loads(Path("tests/renovate/package-lock.json").read_text(encoding="utf-8"))
+    assert manifest["private"] is True
+    assert manifest["allowScripts"] == {"re2": True}
+    assert "dependencies" not in manifest
+    assert lock["lockfileVersion"] == 3
+    assert "dependencies" not in lock["packages"][""]
+    assert lock["packages"][""]["devDependencies"] == manifest["devDependencies"]
+    version = manifest["devDependencies"]["renovate"]
+    assert manifest["devDependencies"] == {"renovate": version}
+    assert re.fullmatch(r"\d+\.\d+\.\d+", version)
+    assert lock["packages"]["node_modules/renovate"]["version"] == version
+    migration = json.loads(
+        Path("tests/renovate/yarn-tar8-migration.json").read_text(encoding="utf-8")
+    )
+    assert migration["renovate_version"] == version
+    assert manifest["overrides"] == {
+        f"@yarnpkg/core@{migration['yarn_core_version']}": {"tar": migration["tar_version"]},
+        f"renovate@{version}": {"cacache": migration["cacache_version"]},
+    }
+    for name, package in lock["packages"].items():
+        if not name:
+            continue
+        assert package["dev"] is True, name
+        assert package["resolved"].startswith("https://registry.npmjs.org/"), name
+        algorithm, encoded = package["integrity"].split("-", 1)
+        assert algorithm == "sha512", name
+        assert len(base64.b64decode(encoded, validate=True)) == 64, name
