@@ -1,0 +1,132 @@
+{
+  "claim_boundary": "Corrects metadata for the existing test harness. Upstream licence terms remain unchanged. No licence waiver, advisory exclusion, scientific freeze adoption, new publication or branch-protection change is introduced.",
+  "classification": {
+    "all_locked_packages_development_only": true,
+    "current_lock_sha256": "aba217861e9ff36c0cd19473ead1b56590c9106c8153521248a792e45872f502",
+    "locked_package_paths": 582,
+    "optional_package_paths": 25,
+    "previous_lock_sha256": "e5bc4c1b5e8f623df067c3ed1e44c7c67a2eb19da6701c450ecbabcb1f3aa733",
+    "private_validation_manifest": true,
+    "renovate_dev_dependency": "45.43.6",
+    "runtime_dependencies_declared": 0,
+    "versions_resolutions_integrities_licences_and_dependency_edges_unchanged": true
+  },
+  "decision": "DEC-046",
+  "evidence_sha256": {
+    "actual_development_inclusive_audit": "2420665ebac634cfcadc407cfb485522fce05d7c7de87cca1dd37c6fe2708f77",
+    "command_receipt": "3604ae728eeb6811ef185fdd7310147d2daa17efbac51d12e4316fefed9a0bc3",
+    "independent_source_review": "b68fb2e1c76d75daefa04d378186e5b64491616ac9990cd13795f0fd9dfe407b",
+    "local_scope_verification_receipt": "3650346dc6ee1df9ac75b99b822f8a1d6236ee18fb318bab219becf68da74bb4",
+    "lock_equivalence": "a4438fce50a20c80e61b75b31159ce168253eea6638bf7e8e97028d65833cb66",
+    "primary_source_findings": "35fa6dde6a2d2530e4d2276a00b9c8c15676bb9a8eface7252b3933cb20d1b6a",
+    "six_file_scope_patch": "56d14e531a98392467596b42761b1d6bbed51e35210265d68428aa63d72aaae8",
+    "source_353_built_artifact_inventory": "51d66f6352be053c0eb8766c77bf3317e17b39bb4923d4fd069a5a2cc1bb569d"
+  },
+  "historical_hosted_observation": {
+    "dependency_review": "failed_existing_AGPL_rule_on_incorrect_runtime_declarations",
+    "dependency_review_run": 50497809752,
+    "native_validation": "success",
+    "native_validation_run": 50497809698,
+    "previous_receipts_preserved": true,
+    "revision": "353acace96a616d82bd0fa7631077f4d15e2db9c"
+  },
+  "local_native_binary_transport": {
+    "expected_sha256": "f0a8150feb4e27fd70383d862f454fcf3ac1d64506773f4cecfce396e0391c85",
+    "failed_attempt_retained": true,
+    "guard_unchanged": true,
+    "hosted_previous_source": "Ordinary Ubuntu rebuild and guard passed at353acace; this new classification requires its own receiving run.",
+    "ordinary_local_guard_exit_code": 1,
+    "verified_official_artifact_guard_exit_code": 0
+  },
+  "local_native_verification": {
+    "actual_native_extracted_dependency_scope": "development",
+    "audit_metadata": {
+      "dependencies": {
+        "dev": 582,
+        "optional": 25,
+        "peer": 0,
+        "peerOptional": 0,
+        "prod": 1,
+        "total": 582
+      },
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "total": 0
+      }
+    },
+    "authored_file_codespell": "passed",
+    "compatibility_tests_passed": 7,
+    "diff_check": "passed",
+    "format": "passed",
+    "immutable_action_refs": 110,
+    "machine_readability": "passed",
+    "migration_tests_passed": 6,
+    "native_policy_tests_passed": 8,
+    "node": "24.24.0",
+    "npm": "11.21.3",
+    "production_environment_proof": {
+      "NODE_ENV": "production",
+      "clean_offline_npm_ci_include_dev_exit_code": 0,
+      "npm_audit_include_dev_exit_code": 0,
+      "re2_rebuild_include_dev_exit_code": 0
+    },
+    "python": "3.14.11",
+    "python_subtests_passed": 35,
+    "python_tests_passed": 19,
+    "repository_hygiene": "passed",
+    "ruff": "passed",
+    "secret_scan": "passed",
+    "strict_validator": "passed",
+    "total_native_tests_passed": 21,
+    "workflow_structure_and_action_pins": "passed"
+  },
+  "local_native_verification_context": "Executed on the six-file classification patch identified in evidence_sha256. That local native inventory contains 110 Action references. The separately integrated required review audit adds one immutable Action reference and awaits its own committed hosted qualification.",
+  "observed_at_utc": "2026-12-19T14:34:43.700438+00:00",
+  "receiving_requirements": [
+    "The committed source must pass the ordinary Ubuntu RE2 rebuild and unchanged hash guard.",
+    "The native workflow must pass all 21 tests and retain its actual development-scope extraction and audit evidence.",
+    "The existing required review job must pass the new complete-lock audit and unchanged dependency-review action.",
+    "All other required PR checks and scientific-source equivalence must pass before ordinary merging."
+  ],
+  "required_security_gate": {
+    "audit_executes_dependency_code": false,
+    "existing_dependency_review_action_and_inputs_unchanged": true,
+    "hosted_execution_of_this_new_step": "pending",
+    "job": "Dependency review / review",
+    "licence_allowance_added": false,
+    "node_setup": {
+      "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+      "with": {
+        "node-version": "24.24.0"
+      }
+    },
+    "permissions_and_branch_protection_unchanged": true,
+    "runtime_scope_setting_unchanged": true,
+    "step": {
+      "name": "Audit the complete validator lock including development dependencies",
+      "run": "npm audit --include=dev --package-lock-only --ignore-scripts --audit-level=moderate --json",
+      "working-directory": "tests/renovate"
+    }
+  },
+  "schema_version": "1.0.0",
+  "source_binding": {
+    "files_sha256": {
+      ".github/workflows/dependency-review.yml": "e6f9aa86364712218a5816449efff50d3272d4854b313435ea3d1cab8277ac8e",
+      ".github/workflows/renovate-validation.yml": "94f0454e050e51198c813685cd0dcecae0f13b99cce616abe3a489a5451e85c7",
+      "conductor/decisions/decision-log.yaml": "316828afac50f1c0e8e0941ecce64d550a9d3539c7d7a2b0697641ff5dff7b32",
+      "conductor/state.yaml": "16c2d07a27695e3efa02dd2113b05a001d6161cf1ff9423713dd585121300b44",
+      "docs/operations/dependency-management.md": "b02646f586b97698de60daaff945946c62b2a9bbde0c480be45cda9704edaabf",
+      "tests/renovate/package-lock.json": "aba217861e9ff36c0cd19473ead1b56590c9106c8153521248a792e45872f502",
+      "tests/renovate/package.json": "eb026acc6d2bbc990e0c171789185309d766a956417dd2407006f8d49d113aa9",
+      "tests/renovate/test-policy.mjs": "15c211fe0b98835319907f78dcda85d082011e4cf62b75d1b6388fb0f7103de9",
+      "tests/unit/test_dependency_policy.py": "c3988613d33ae3e5328fa5734dfbf47dbdabc2dbb1d288e10cb3ac64de9bc75f"
+    },
+    "kind": "reviewed_uncommitted_source_files",
+    "parent_revision": "353acace96a616d82bd0fa7631077f4d15e2db9c"
+  },
+  "status": "development_scope_locally_verified_required_hosted_receiving_pending"
+}

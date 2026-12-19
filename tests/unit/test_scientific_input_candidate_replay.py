@@ -145,6 +145,19 @@ def bound_tree(tmp_path: Path) -> Path:
         path = root / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(f"binding fixture: {relative}".encode())
+    write(
+        root / "reports/travel-cost-parameters.json",
+        {
+            "parameters": [
+                {
+                    "id": "K01",
+                    "value": 0.5,
+                    "unit": "NZD_per_km",
+                    "source_ids": ["candidate.ird-kilometre-rates"],
+                }
+            ]
+        },
+    )
     reports = root / "reports/national-analysis"
     outputs = []
     for name in replay.CORE_REPORTS:
@@ -205,6 +218,112 @@ def test_actual_source_hash_coherence_passes(bound_tree: Path) -> None:
     result = replay.verify_source_bindings(bound_tree)
     assert result["status"] == "passed"
     assert len(result["extension_inputs"]) == 4
+
+
+@pytest.fixture
+def modern_bound_tree(bound_tree: Path) -> Path:
+    reports = bound_tree / "reports/national-analysis"
+    paths = {
+        "reimbursement_source_receipt_sha256": "data/public/receipts/input-freeze/candidate.healthnz-nta-2024.json",
+        "scenario_catalogue_sha256": "scenarios/scenario-catalogue.yaml",
+        "clinical_product_evidence_sha256": "data/public/clinical-pathway-evidence.yaml",
+        "assumptions_sha256": "assumptions/assumptions.yaml",
+    }
+    for relative in paths.values():
+        write(bound_tree / relative, {"synthetic_binding_fixture": relative})
+    cost_path = reports / "capacity-cost-perspective.json"
+    cost = replay.read_object(cost_path)
+    cost["schema_version"] = "1.1.0"
+    cost["source_inputs"]["reimbursement_source_receipt_sha256"] = replay.sha256(
+        bound_tree / paths["reimbursement_source_receipt_sha256"]
+    )
+    write(cost_path, cost)
+    write(
+        reports / "treatment-delivery-scenarios.json",
+        {
+            "schema_version": "1.1.0",
+            "source_inputs": {
+                key: replay.sha256(bound_tree / relative)
+                for key, relative in paths.items()
+                if key != "reimbursement_source_receipt_sha256"
+            },
+        },
+    )
+    optimisation_path = reports / "optimisation-comparison.json"
+    optimisation = replay.read_object(optimisation_path)
+    optimisation["schema_version"] = "1.1.0"
+    optimisation["source_inputs"].update(
+        {
+            "scenario_summary_sha256": replay.sha256(reports / "scenario_summary.json"),
+            "travel_cost_parameters_sha256": replay.sha256(
+                bound_tree / "reports/travel-cost-parameters.json"
+            ),
+        }
+    )
+    optimisation["source_bound_frontier"] = {
+        "vehicle_rate_nzd_per_km": 0.5,
+        "source_inputs": {
+            "aggregate_demand": replay.sha256(
+                bound_tree / "data/derived/national-demand-cells.parquet"
+            ),
+            "baseline_osrm_routes": replay.sha256(bound_tree / "data/derived/route-matrix.parquet"),
+            "travel_cost_parameters": replay.sha256(
+                bound_tree / "reports/travel-cost-parameters.json"
+            ),
+            "scenario_summary": replay.sha256(reports / "scenario_summary.json"),
+            "core_receipt": replay.sha256(reports / "receipt.json"),
+        },
+    }
+    write(optimisation_path, optimisation)
+    return bound_tree
+
+
+def test_new_method_reports_bind_rates_product_evidence_and_core_receipt(modern_bound_tree) -> None:
+    result = replay.verify_source_bindings(modern_bound_tree)
+    assert result["status"] == "passed"
+    assert len(result["extension_inputs"]) == 5
+    assert len(result["source_bound_frontier_inputs"]) == 5
+
+
+@pytest.mark.parametrize(
+    ("report_name", "field"),
+    [
+        ("capacity-cost-perspective", "reimbursement_source_receipt_sha256"),
+        ("optimisation-comparison", "travel_cost_parameters_sha256"),
+        ("treatment-delivery-scenarios", "clinical_product_evidence_sha256"),
+        ("treatment-delivery-scenarios", "scenario_catalogue_sha256"),
+        ("treatment-delivery-scenarios", "assumptions_sha256"),
+    ],
+)
+def test_current_reports_reject_stale_new_source_bindings(
+    modern_bound_tree, report_name, field
+) -> None:
+    path = modern_bound_tree / f"reports/national-analysis/{report_name}.json"
+    report = replay.read_object(path)
+    report["source_inputs"][field] = "0" * 64
+    write(path, report)
+    with pytest.raises(ValueError, match="source binding mismatch"):
+        replay.verify_source_bindings(modern_bound_tree)
+
+
+def test_nested_frontier_cannot_point_to_an_unrelated_core_receipt(modern_bound_tree) -> None:
+    path = modern_bound_tree / "reports/national-analysis/optimisation-comparison.json"
+    report = replay.read_object(path)
+    report["source_bound_frontier"]["source_inputs"]["core_receipt"] = "0" * 64
+    write(path, report)
+    with pytest.raises(ValueError, match="source_bound_frontier"):
+        replay.verify_source_bindings(modern_bound_tree)
+
+
+def test_frontier_displayed_rate_cannot_change_while_input_hashes_stay_valid(
+    modern_bound_tree,
+) -> None:
+    path = modern_bound_tree / "reports/national-analysis/optimisation-comparison.json"
+    report = replay.read_object(path)
+    report["source_bound_frontier"]["vehicle_rate_nzd_per_km"] = 999
+    write(path, report)
+    with pytest.raises(ValueError, match="vehicle-rate projection"):
+        replay.verify_source_bindings(modern_bound_tree)
 
 
 @pytest.mark.parametrize("name", replay.EXTENSIONS)

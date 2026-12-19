@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0.0",
+  "scope": "Ordinary synthetic package archive; contains no research data or dependency executable code.",
+  "producer": {
+    "archive": "Python standard-library tarfile PAX archive and gzip",
+    "baseline_yarn_core": "4.9.3",
+    "baseline_tar": "7.5.24",
+    "baseline_paths": [
+      "direct",
+      "default-worker",
+      "async"
+    ],
+    "baseline_receipt_sha256": "edec0b5fb38f215e5d1f14df1346154429212592e3fabbd8863a63e9cec500a2",
+    "fixture_only_python": "3.12.16",
+    "archive_format": "tarfile.PAX_FORMAT",
+    "entry_mtime_seconds": 1234567890,
+    "gzip_mtime_seconds": 0,
+    "gzip_compression_level": 9,
+    "generator_sha256": "32d90495314cc2da63ca7e2b23a845481674cd3be540a6666acd68639ce05a7b"
+  },
+  "gzip_sha256": "c4d3fb5b1222519a9b9e1644b63bed814e7e9db24cb5eecd986623a49f45765e",
+  "tar_sha256": "d0d9a20dd82dbce1719b89abc9dd4b66a451fdabd93df4fd3378d6b4f4e09995",
+  "gzip_bytes_hex": "1f8b0800000000000203ed9a4f729b3018c559e714ba0036fa035a75da6597d9e400322836132c3142f6e06bf5203d53c0f12290b49e7422391dde6f23461b168ff77d9f1e6a55f9a4b67a9d04241b90797e5e07e6ebf999522a729151ced8b02fb9cc1292271138745eb9e195c932e976d6f9d4a8bd0eab7f21c49ff56772aebf94222119f40f4ebd35d6e98a78dba68d3eea866c6c75ba4bc032682ff57faf4cfda83bbff2bd8fee7f4ea7fea7540e5bf07f04acab6aa3dc895c3e04f258f7fee0342ac0b2fcaff7ad3fddaaffcfe73f9a092ee1ff98fa6f6a13ec0cf0e1f99f665460fe8faebfb7b609a6ff5bdd5ff5ffb9fe341b16f83f0297764f74afcb83579b46934a7985f6bf30ff57b6ec4235807fa8ff9ca1fe4761b55ead7fdcabfea7569576e1f4cffe56ff059b7c0b83fe8c0ee7bf1efa07878be1e4e777df2675c0a8faa8d3dfbfc630009d6039f5ff45f7ef9f9d015dcf7f8b59fd679ce798ff62f060ead25663ecd3e8f12f00a6bf05fbdfe956abcf8f80affa9fbee3ff02fe8f73fe739d2747edbada1af81efebf89ffe55bff23ff8d42a74b6b2a1480a5fbbfa9cd53a8779cf31f293f90ffb0828a84b0903fa5e1ff2f93ff3086fce75650514c03a0c69a6d6aacdbabe67c2d2c8db3b11e0fa0c89b6e57ff03aa7c3dffe1d3facfb382e1fe5f144689c8ab4b407e0703020000000000000000000000000000000000000000f0bff00c20725fa000500000",
+  "expected_entries": [
+    {
+      "path": "/projection/bin",
+      "mode": 493,
+      "mtime_ms": 456789000000,
+      "directory": true
+    },
+    {
+      "path": "/projection/bin/tool",
+      "mode": 493,
+      "mtime_ms": 456789000000,
+      "content": "Zml4dHVyZSBleGVjdXRhYmxlIGRhdGEK"
+    },
+    {
+      "path": "/projection/docs",
+      "mode": 493,
+      "mtime_ms": 456789000000,
+      "directory": true
+    },
+    {
+      "path": "/projection/docs/naive-β.txt",
+      "mode": 420,
+      "mtime_ms": 456789000000,
+      "content": "VW5pY29kZSBmaWxlbmFtZSBkYXRhCg=="
+    },
+    {
+      "path": "/projection/docs/repeat.txt",
+      "mode": 420,
+      "mtime_ms": 456789000000,
+      "content": "c2Vjb25kIHZlcnNpb24K"
+    },
+    {
+      "path": "/projection/empty",
+      "mode": 420,
+      "mtime_ms": 456789000000,
+      "content": ""
+    },
+    {
+      "path": "/projection/link",
+      "mode": 511,
+      "mtime_ms": 456789000000,
+      "link": "manifest.txt"
+    },
+    {
+      "path": "/projection/long-normal-name-long-normal-name-long-normal-name-long-normal-name-long-normal-name-long-normal-name-long-normal-name-",
+      "mode": 493,
+      "mtime_ms": 456789000000,
+      "directory": true
+    },
+    {
+      "path": "/projection/long-normal-name-long-normal-name-long-normal-name-long-normal-name-long-normal-name-long-normal-name-long-normal-name-/file.txt",
+      "mode": 420,
+      "mtime_ms": 456789000000,
+      "content": "bG9uZyBvcmRpbmFyeSBwYXRoCg=="
+    },
+    {
+      "path": "/projection/manifest.txt",
+      "mode": 420,
+      "mtime_ms": 456789000000,
+      "content": "b3JkaW5hcnkgcGFja2FnZSBmaXh0dXJlCg=="
+    }
+  ]
+}

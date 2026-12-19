@@ -32,8 +32,17 @@ def build_demand_cells(
     *,
     annual_expected_courses: float,
 ) -> tuple[pl.DataFrame, dict[str, Any]]:
-    if annual_expected_courses <= 0:
-        raise ValueError("annual_expected_courses must be positive")
+    if not math.isfinite(annual_expected_courses) or annual_expected_courses <= 0:
+        raise ValueError("annual_expected_courses must be finite and positive")
+    for label, source in (
+        ("Demographic", demographic),
+        ("Routing", routing_points),
+        ("Rurality", rurality),
+        ("Deprivation", deprivation),
+    ):
+        codes = source["geography_code"]
+        if codes.null_count() or codes.n_unique() != source.height:
+            raise ValueError(f"{label} geography codes must be non-null and unique")
     frame = (
         demographic.join(
             routing_points.select(
@@ -45,6 +54,7 @@ def build_demand_cells(
             ),
             on="geography_code",
             how="left",
+            validate="1:1",
         )
         .join(
             rurality.select(
@@ -54,6 +64,7 @@ def build_demand_cells(
             ),
             on="geography_code",
             how="left",
+            validate="1:1",
         )
         .join(
             deprivation.select(
@@ -63,6 +74,7 @@ def build_demand_cells(
             ),
             on="geography_code",
             how="left",
+            validate="1:1",
         )
     )
     required = ("routing_point_id", "latitude", "longitude")

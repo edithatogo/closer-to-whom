@@ -8,6 +8,10 @@ import json
 from pathlib import Path
 from typing import Any
 
+from closer_to_whom.cost_ledgers import validate_capacity_cost_accounting
+from closer_to_whom.policy_frontier import validate_source_bound_frontier_report
+from closer_to_whom.product_constraints import validate_product_constraint_register
+
 ROOT = Path(__file__).resolve().parents[1]
 REPORT_DIR = ROOT / "reports/national-analysis"
 REPORTS = (
@@ -37,6 +41,11 @@ def _load(name: str) -> dict[str, Any]:
 def validate() -> dict[str, Any]:
     reports = {name: _load(name) for name in REPORTS}
     scenario_register = _load(SCENARIO_REGISTER)
+    product_contract = validate_product_constraint_register(
+        scenario_register,
+        ROOT / "data/public/clinical-pathway-evidence.yaml",
+        allow_historical=True,
+    )
     scenarios = scenario_register.get("scenarios", [])
     if not scenarios or any(
         row.get("capability_state") != "unknown"
@@ -77,24 +86,7 @@ def validate() -> dict[str, Any]:
     capacity = reports["capacity-cost-perspective"]
     if capacity.get("capacity_status") != "not_estimable_observed_capacity_and_staffing_unknown":
         raise ValueError("Capacity report must keep observed capacity and staffing unknown")
-    ledgers = capacity.get("cost_ledgers", {})
-    required_ledgers = {
-        "patient_direct",
-        "whanau_time",
-        "provider",
-        "facility",
-        "patient_vehicle_resource",
-        "patient_other_transport",
-    }
-    if set(ledgers) != required_ledgers:
-        raise ValueError("Capacity report must expose all distinct cost ledgers")
-    if ledgers["patient_vehicle_resource"].get("status") != "source_backed_scenario":
-        raise ValueError("Vehicle resource ledger must retain its source-backed scenario status")
-    if any(
-        ledgers[name].get("status") != "not_estimated"
-        for name in required_ledgers - {"patient_vehicle_resource"}
-    ):
-        raise ValueError("Unestimated cost ledgers must remain explicitly not_estimated")
+    capacity_contract = validate_capacity_cost_accounting(capacity, allow_historical=True)
     envelopes = capacity.get("treatment_pathway_envelopes")
     if not isinstance(envelopes, list) or not envelopes:
         raise ValueError("Capacity report must contain treatment pathway envelopes")
@@ -144,6 +136,7 @@ def validate() -> dict[str, Any]:
         raise ValueError("Multi-objective frontier lacks candidate and non-dominated rows")
     if "not a policy" not in str(frontier.get("claim_boundary", "")).lower():
         raise ValueError("Multi-objective frontier lacks its claim boundary")
+    frontier_contract = validate_source_bound_frontier_report(optimisation, allow_historical=True)
     summary_ids = {row["configuration_id"] for row in reports["scenario_summary"]["configurations"]}
     frontier_ids = {row["configuration_id"] for row in reports["optimisation_frontier"]["points"]}
     if summary_ids != frontier_ids:
@@ -157,6 +150,20 @@ def validate() -> dict[str, Any]:
     return {
         "schema_version": "1.0.0",
         "status": "passed",
+        "method_contracts": {
+            "capacity_cost_accounting": capacity_contract,
+            "source_bound_frontier": frontier_contract,
+            "treatment_product_constraints": product_contract,
+        },
+        "historical_recognition_qualifies_current_methods": False,
+        "validation_scope": (
+            "historical_report_compatibility_with_explicit_method_gaps"
+            if any(
+                status.startswith("historical_")
+                for status in (capacity_contract, frontier_contract, product_contract)
+            )
+            else "current_method_contracts"
+        ),
         "report_names": list(REPORTS),
         "configuration_count": len(summary_ids),
         "uncertainty_types": sorted(uncertainty_types),

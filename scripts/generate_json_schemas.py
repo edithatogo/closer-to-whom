@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from closer_to_whom.cost_ledgers import CostComponent, CostSummary
 from closer_to_whom.models import (
     CostRates,
     DemandCell,
@@ -31,6 +32,8 @@ MODELS = (
     CostRates,
     UncertaintyParameter,
     ResearchDesign,
+    CostComponent,
+    CostSummary,
 )
 
 

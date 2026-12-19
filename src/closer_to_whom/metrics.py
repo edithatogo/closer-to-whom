@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+
 import polars as pl
 
 
@@ -17,15 +19,28 @@ def weighted_quantile(
     *,
     weight: str = "expected_courses",
 ) -> float:
-    """Calculate an exact weighted quantile for non-negative aggregate weights."""
+    """Return an inverse empirical CDF quantile on finite, positive-weight support.
+
+    Zero-weight rows do not affect either endpoint. Missing outcomes are allowed only
+    on zero-weight rows; missing, negative and non-finite weights are invalid.
+    """
     if not 0.0 <= quantile <= 1.0:
         raise ValueError("Quantile must be between zero and one")
-    ordered = frame.select(value, weight).sort(value)
-    total = float(ordered.select(pl.col(weight).sum()).item())
-    if total <= 0:
+    weights = frame[weight]
+    if weights.null_count() or not weights.is_finite().all() or (weights < 0).any():
+        raise ValueError("Aggregate weights must be finite and non-negative")
+    positive = frame.filter(pl.col(weight) > 0).select(value, weight)
+    if positive.is_empty():
         raise ValueError("Total weight must be positive")
-    threshold = total * quantile
+    values = positive[value]
+    if values.null_count() or not values.is_finite().all():
+        raise ValueError("Positive-weight outcomes must be finite and non-null")
+    ordered = positive.sort(value)
     cumulative = ordered.with_columns(pl.col(weight).cum_sum().alias("_cum"))
+    total = float(cumulative["_cum"].tail(1).item())
+    if not math.isfinite(total):
+        raise ValueError("Total aggregate weight must be finite")
+    threshold = total * quantile
     selected = cumulative.filter(pl.col("_cum") >= threshold)
     return float(selected.select(value).head(1).item())
 
@@ -73,7 +88,11 @@ def compare_to_baseline(
     outcome: str = "course_travel_minutes",
     threshold: float = 0.0,
 ) -> pl.DataFrame:
-    """Compare each assignment with a pathway-matched baseline at demand-cell level."""
+    """Compare baseline-represented cohorts with complete demand-cell matching.
+
+    Entire cohorts absent from the baseline remain outside this comparison. Within a
+    represented cohort, a missing baseline cell is an error rather than a dropped row.
+    """
     cohort_key = "decision_cohort" if "decision_cohort" in results.columns else "pathway_id"
     keys = [cohort_key, "demand_cell_id"]
     baseline = results.filter(pl.col("scenario_id") == baseline_scenario_id).select(
@@ -82,6 +101,12 @@ def compare_to_baseline(
     )
     if baseline.is_empty():
         raise ValueError(f"Baseline scenario not present: {baseline_scenario_id}")
+    if any(results[key].null_count() for key in keys):
+        raise ValueError("Baseline comparison keys must be non-null")
+    comparable = results.join(baseline.select(cohort_key).unique(), on=cohort_key, how="semi")
+    unmatched = comparable.select(keys).unique().join(baseline.select(keys), on=keys, how="anti")
+    if unmatched.height:
+        raise ValueError("Every compared demand cell and cohort requires a matched baseline")
     return (
         results.join(baseline, on=keys, how="inner", validate="m:1")
         .with_columns((pl.col(outcome) - pl.col("baseline_value")).alias("difference"))

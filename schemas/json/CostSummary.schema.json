@@ -1,0 +1,112 @@
+{
+  "$defs": {
+    "CostComponent": {
+      "additionalProperties": false,
+      "description": "One economic quantity; a missing amount is unknown and never an implicit zero.",
+      "properties": {
+        "accounting_type": {
+          "enum": [
+            "resource_cost",
+            "financial_expense",
+            "transfer"
+          ],
+          "title": "Accounting Type",
+          "type": "string"
+        },
+        "amount_nzd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Amount Nzd"
+        },
+        "component_id": {
+          "minLength": 1,
+          "title": "Component Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "component_id",
+        "accounting_type",
+        "amount_nzd"
+      ],
+      "title": "CostComponent",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A validated subtotal and completeness state for one declared perspective.",
+  "properties": {
+    "components": {
+      "items": {
+        "$ref": "#/$defs/CostComponent"
+      },
+      "title": "Components",
+      "type": "array"
+    },
+    "excluded_component_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Excluded Component Ids",
+      "type": "array"
+    },
+    "known_subtotal_nzd": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Known Subtotal Nzd"
+    },
+    "missing_component_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Component Ids",
+      "type": "array"
+    },
+    "resource_only": {
+      "title": "Resource Only",
+      "type": "boolean"
+    },
+    "status": {
+      "enum": [
+        "complete",
+        "incomplete"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "total_nzd": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Total Nzd"
+    }
+  },
+  "required": [
+    "components",
+    "resource_only",
+    "status",
+    "known_subtotal_nzd",
+    "total_nzd",
+    "missing_component_ids",
+    "excluded_component_ids"
+  ],
+  "title": "CostSummary",
+  "type": "object"
+}

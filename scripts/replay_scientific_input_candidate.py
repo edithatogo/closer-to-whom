@@ -576,6 +576,59 @@ def read_cross_report_validation(path: Path) -> dict[str, Any]:
     return validation
 
 
+def _modern_source_paths(reports: Path) -> dict[str, dict[str, str]]:
+    """Add evidence bindings required by the newer incomplete-cost and frontier contracts."""
+    paths: dict[str, dict[str, str]] = {}
+    capacity = read_object(reports / "capacity-cost-perspective.json")
+    if capacity.get("schema_version") == "1.1.0":
+        paths["capacity-cost-perspective"] = {
+            "reimbursement_source_receipt_sha256": (
+                "data/public/receipts/input-freeze/candidate.healthnz-nta-2024.json"
+            )
+        }
+    optimisation = read_object(reports / "optimisation-comparison.json")
+    if optimisation.get("schema_version") == "1.1.0":
+        paths["optimisation-comparison"] = {
+            "scenario_summary_sha256": "reports/national-analysis/scenario_summary.json",
+            "travel_cost_parameters_sha256": "reports/travel-cost-parameters.json",
+        }
+    treatment_path = reports / "treatment-delivery-scenarios.json"
+    if treatment_path.is_file() and read_object(treatment_path).get("schema_version") == "1.1.0":
+        paths["treatment-delivery-scenarios"] = {
+            "scenario_catalogue_sha256": "scenarios/scenario-catalogue.yaml",
+            "clinical_product_evidence_sha256": "data/public/clinical-pathway-evidence.yaml",
+            "assumptions_sha256": "assumptions/assumptions.yaml",
+        }
+    return paths
+
+
+def _verify_frontier_source_bindings(worktree: Path, reports: Path) -> dict[str, str]:
+    """Bind the nested frontier to the actual candidate bytes, including the core receipt."""
+    report = read_object(reports / "optimisation-comparison.json")
+    if report.get("schema_version") != "1.1.0":
+        return {}
+    paths = {
+        "aggregate_demand": "data/derived/national-demand-cells.parquet",
+        "baseline_osrm_routes": "data/derived/route-matrix.parquet",
+        "travel_cost_parameters": "reports/travel-cost-parameters.json",
+        "scenario_summary": "reports/national-analysis/scenario_summary.json",
+        "core_receipt": "reports/national-analysis/receipt.json",
+    }
+    expected = {key: sha256(worktree / path) for key, path in paths.items()}
+    if report.get("source_bound_frontier", {}).get("source_inputs") != expected:
+        raise ValueError("Candidate source binding mismatch: source_bound_frontier")
+    costs = read_object(worktree / paths["travel_cost_parameters"])
+    rate = [row for row in costs.get("parameters", []) if row.get("id") == "K01"]
+    if (
+        len(rate) != 1
+        or report["source_bound_frontier"].get("vehicle_rate_nzd_per_km") != rate[0].get("value")
+        or rate[0].get("unit") != "NZD_per_km"
+        or rate[0].get("source_ids") != ["candidate.ird-kilometre-rates"]
+    ):
+        raise ValueError("Candidate frontier vehicle-rate projection differs from its bound input")
+    return expected
+
+
 def verify_source_bindings(worktree: Path) -> dict[str, Any]:
     """Independently reject reports generated from stale or mixed input files."""
     reports = worktree / "reports/national-analysis"
@@ -628,6 +681,8 @@ def verify_source_bindings(worktree: Path) -> dict[str, Any]:
             "route_matrix_sha256": routes,
         },
     }
+    for name, additions in _modern_source_paths(reports).items():
+        bindings.setdefault(name, {}).update(additions)
     observed = {}
     for name, mapping in bindings.items():
         source_inputs = read_object(reports / f"{name}.json").get("source_inputs", {})
@@ -637,7 +692,12 @@ def verify_source_bindings(worktree: Path) -> dict[str, Any]:
             if source_inputs.get(key) != digest:
                 raise ValueError(f"Candidate source binding mismatch: {name}.{key}")
             observed[name][key] = digest
-    return {"status": "passed", "core_inputs": expected, "extension_inputs": observed}
+    return {
+        "status": "passed",
+        "core_inputs": expected,
+        "extension_inputs": observed,
+        "source_bound_frontier_inputs": _verify_frontier_source_bindings(worktree, reports),
+    }
 
 
 def numeric_differences(old: Any, new: Any, *, limit: int = 200) -> dict[str, Any]:

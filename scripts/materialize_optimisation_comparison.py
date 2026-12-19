@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import time
 from pathlib import Path
 from typing import Any
@@ -13,12 +14,14 @@ from typing import Any
 import numpy as np
 import polars as pl
 
+from closer_to_whom.national_routes import keyed_routes
 from closer_to_whom.optimisation import (
     ParetoPoint,
     maximal_coverage,
     pareto_frontier,
     solve_location_allocation,
 )
+from closer_to_whom.policy_frontier import build_policy_frontier, validate_policy_frontier
 from closer_to_whom.robust_optimisation import robust_p_median_oracle
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,27 +29,8 @@ SITE_COUNTS = (1, 3, 5)
 
 
 def _inputs(demand_path: Path, routes_path: Path) -> tuple[np.ndarray, np.ndarray, list[str]]:
-    demand = pl.read_parquet(demand_path).sort("demand_cell_id")
-    facilities = sorted(pl.read_parquet(routes_path).get_column("facility_id").unique().to_list())
-    routes = pl.read_parquet(routes_path).join(
-        demand.select("demand_cell_id"), on="demand_cell_id", how="inner"
-    )
-    # Keep indices numeric: string replacements sort index 10 before index 2.
-    routes = routes.with_columns(
-        pl.col("demand_cell_id")
-        .replace_strict(
-            {value: index for index, value in enumerate(demand["demand_cell_id"].to_list())},
-            return_dtype=pl.UInt32,
-        )
-        .alias("demand_index"),
-        pl.col("facility_id")
-        .replace_strict(
-            {value: index for index, value in enumerate(facilities)}, return_dtype=pl.UInt32
-        )
-        .alias("facility_index"),
-    ).sort("demand_index", "facility_index")
-    costs = routes["one_way_minutes"].to_numpy().reshape(demand.height, len(facilities))
-    return costs, demand["expected_courses"].to_numpy(), facilities
+    inputs = keyed_routes(pl.read_parquet(demand_path), pl.read_parquet(routes_path))
+    return inputs.values["one_way_minutes"], inputs.weights, list(inputs.facility_ids)
 
 
 def _weighted_quantile(values: np.ndarray, weights: np.ndarray, quantile: float) -> float:
@@ -98,7 +82,94 @@ def _frontier(rows: list[dict[str, Any]], costs: np.ndarray, weights: np.ndarray
     }
 
 
-def build_report(demand_path: Path, routes_path: Path) -> dict[str, Any]:
+def _source_bound_frontier(
+    demand_path: Path,
+    routes_path: Path,
+    scenario_path: Path,
+    costs_path: Path,
+    exact_rows: list[dict[str, Any]],
+    robust_rows: list[dict[str, Any]],
+) -> dict[str, Any]:
+    scenario = json.loads(scenario_path.read_text(encoding="utf-8"))
+    core_receipt = json.loads(scenario_path.with_name("receipt.json").read_text(encoding="utf-8"))
+    if core_receipt.get("status") != "completed_source_backed_aggregate_analysis":
+        raise ValueError("Greedy candidate report requires a completed core analysis receipt")
+    expected = {
+        "aggregate_demand": hashlib.sha256(demand_path.read_bytes()).hexdigest(),
+        "baseline_osrm_routes": hashlib.sha256(routes_path.read_bytes()).hexdigest(),
+        "travel_cost_parameters": hashlib.sha256(costs_path.read_bytes()).hexdigest(),
+    }
+    if any(core_receipt.get("inputs", {}).get(key) != value for key, value in expected.items()):
+        raise ValueError("Greedy candidate report uses a different demand, route or cost input")
+    recorded = [
+        row for row in core_receipt.get("outputs", []) if row.get("output") == "scenario_summary"
+    ]
+    if (
+        len(recorded) != 1
+        or recorded[0].get("sha256") != hashlib.sha256(scenario_path.read_bytes()).hexdigest()
+    ):
+        raise ValueError("Greedy candidate report does not match its core receipt")
+    costs = json.loads(costs_path.read_text(encoding="utf-8"))
+    vehicle = [row for row in costs.get("parameters", []) if row.get("id") == "K01"]
+    if (
+        len(vehicle) != 1
+        or vehicle[0].get("unit") != "NZD_per_km"
+        or vehicle[0].get("source_ids") != ["candidate.ird-kilometre-rates"]
+        or isinstance(vehicle[0].get("value"), bool)
+        or not isinstance(vehicle[0].get("value"), (int, float))
+        or not math.isfinite(vehicle[0]["value"])
+        or vehicle[0]["value"] <= 0
+    ):
+        raise ValueError("Frontier requires the recorded K01 vehicle resource scenario")
+    candidates = [
+        {
+            "label": f"{row['objective']}-p{row['site_count']}",
+            "selected_facility_ids": row["selected_facility_ids"],
+        }
+        for row in exact_rows
+    ]
+    candidates.extend(
+        {
+            "label": f"robust-p{row['site_count']}-rank{index}",
+            "selected_facility_ids": row["selected_facility_ids"],
+        }
+        for index, row in enumerate(robust_rows)
+    )
+    candidates.extend(
+        {
+            "label": f"greedy-{row['configuration_id']}",
+            "selected_facility_ids": row["candidate_facility_ids"],
+        }
+        for row in scenario["configurations"]
+    )
+    frontier = build_policy_frontier(
+        pl.read_parquet(demand_path),
+        pl.read_parquet(routes_path),
+        candidates,
+        vehicle_rate=float(vehicle[0]["value"]),
+    )
+    frontier["source_inputs"] = {
+        **expected,
+        "scenario_summary": hashlib.sha256(scenario_path.read_bytes()).hexdigest(),
+        "core_receipt": hashlib.sha256(
+            scenario_path.with_name("receipt.json").read_bytes()
+        ).hexdigest(),
+    }
+    frontier["parameter_ids"] = ["K01"]
+    frontier["source_ids"] = ["candidate.nzdep2023", "candidate.ird-kilometre-rates"]
+    validate_policy_frontier(frontier)
+    return frontier
+
+
+def build_report(
+    demand_path: Path,
+    routes_path: Path,
+    *,
+    scenario_path: Path | None = None,
+    costs_path: Path | None = None,
+) -> dict[str, Any]:
+    if (scenario_path is None) != (costs_path is None):
+        raise ValueError("Source-bound frontier requires both scenario and cost inputs")
     costs, weights, facilities = _inputs(demand_path, routes_path)
     rows: list[dict[str, Any]] = []
     for count in SITE_COUNTS:
@@ -158,7 +229,7 @@ def build_report(demand_path: Path, routes_path: Path) -> dict[str, Any]:
                     "maximum_regret_weighted_minutes": selection.maximum_regret,
                 }
             )
-    return {
+    report = {
         "schema_version": "1.0.0",
         "status": "materialized_exact_tractable_optimisation_comparison",
         "analysis_population": "aggregate_expected_course_cells",
@@ -194,6 +265,25 @@ def build_report(demand_path: Path, routes_path: Path) -> dict[str, Any]:
         "operational_recommendation": False,
         "generated_at": "derived_from_frozen_national_inputs",
     }
+    if scenario_path is not None and costs_path is not None:
+        report["schema_version"] = "1.1.0"
+        report["source_bound_frontier"] = _source_bound_frontier(
+            demand_path,
+            routes_path,
+            scenario_path,
+            costs_path,
+            rows,
+            robust_rows,
+        )
+        report["source_inputs"].update(
+            {
+                "scenario_summary_sha256": hashlib.sha256(scenario_path.read_bytes()).hexdigest(),
+                "travel_cost_parameters_sha256": hashlib.sha256(
+                    costs_path.read_bytes()
+                ).hexdigest(),
+            }
+        )
+    return report
 
 
 def main() -> None:
@@ -203,6 +293,10 @@ def main() -> None:
     )
     parser.add_argument("--routes", type=Path, default=ROOT / "data/derived/route-matrix.parquet")
     parser.add_argument(
+        "--scenario", type=Path, default=ROOT / "reports/national-analysis/scenario_summary.json"
+    )
+    parser.add_argument("--costs", type=Path, default=ROOT / "reports/travel-cost-parameters.json")
+    parser.add_argument(
         "--output",
         type=Path,
         default=ROOT / "reports/national-analysis/optimisation-comparison.json",
@@ -210,7 +304,14 @@ def main() -> None:
     args = parser.parse_args()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(
-        json.dumps(build_report(args.demand, args.routes), indent=2, sort_keys=True) + "\n",
+        json.dumps(
+            build_report(
+                args.demand, args.routes, scenario_path=args.scenario, costs_path=args.costs
+            ),
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n",
         encoding="utf-8",
     )
     print(args.output)
