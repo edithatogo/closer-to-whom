@@ -1,0 +1,84 @@
+{
+  "claim_boundary": "Software coverage publication only. Full scientific make check remains held on missing frozen inputs under CTW-080g/#116; no release, scientific replay, or new estate scope is qualified.",
+  "estate_accounting": {
+    "already_qualified_revision": "15d4f30869be545f03ebd76ca686ac42f3872d0e",
+    "estate_issue_remains_open": true,
+    "new_qualified_scopes": 0,
+    "related_estate_issue": "https://github.com/edithatogo/repository-standards/issues/3"
+  },
+  "historical_candidate_receipt": "conductor/receipts/COV-010-source-bound-codecov-publication.json",
+  "receiving_coverage": {
+    "artifact_bytes": 8752,
+    "artifact_id": 17303492205,
+    "artifact_sha256": "25b129c5ac473a1e630728aa50c9e14d3de4747226dbe442d6ffee27edc6474d",
+    "authentication": "oidc",
+    "downloaded_artifact_and_report_verified": true,
+    "evidence_limitation": "Native database and native JSON have producer-recorded digests; their raw files were not retained for independent replay.",
+    "github_commit_status": {
+      "context": "codecov/patch",
+      "created_at": "2026-12-19T09:48:46Z",
+      "id": 62059109262,
+      "state": "success",
+      "target_url": "https://app.codecov.io/gh/edithatogo/closer-to-whom/commit/3d5d65b12478eac52cb9c92283b5739bbbf48599"
+    },
+    "metric_note": "Native combined line/branch coverage and provider fully-covered-line coverage are distinct metrics.",
+    "native_combined_percent": 89.74,
+    "native_floor_percent": 89,
+    "native_job_id": 155735108467,
+    "native_totals": {
+      "covered_branches": 361,
+      "covered_lines": 1818,
+      "excluded_lines": 13,
+      "files": 43,
+      "missing_branches": 113,
+      "missing_lines": 136,
+      "num_branches": 474,
+      "num_statements": 1954
+    },
+    "oidc_step_conclusion": "success",
+    "provider": {
+      "bytes": 26163,
+      "ci_passed": true,
+      "commitid": "3d5d65b12478eac52cb9c92283b5739bbbf48599",
+      "http_status": 200,
+      "observed_at": "2026-12-19T09:51:27.968219+00:00",
+      "sha256": "a21bef4efd4ecc3c84d40184565043d426590d0abcf75d51414eb3311f05d77f",
+      "state": "complete",
+      "totals": {
+        "branches": 237,
+        "complexity": 0.0,
+        "complexity_ratio": 0,
+        "complexity_total": 0.0,
+        "coverage": 87.87,
+        "diff": 0,
+        "files": 41,
+        "hits": 1717,
+        "lines": 1954,
+        "methods": 0,
+        "misses": 136,
+        "partials": 101,
+        "sessions": 1
+      },
+      "url": "https://api.codecov.io/api/v2/github/edithatogo/repos/closer-to-whom/commits/3d5d65b12478eac52cb9c92283b5739bbbf48599/"
+    },
+    "publication_receipt_sha256": "f5f4279db75307746b7e8b01e5f0bec4caeb8d33b53e3d69ca7c7abbb9ee70c6",
+    "publisher_conclusion": "success",
+    "publisher_job_id": 155735941958,
+    "report": {
+      "bytes": 73786,
+      "file": "coverage.xml",
+      "sha256": "cb5e6da00b5a868c20ef2ae0ca25c8dc476ce4a146477f509541d4ef2716f015"
+    },
+    "run_url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50472044013",
+    "source_sha": "3d5d65b12478eac52cb9c92283b5739bbbf48599"
+  },
+  "reviewed_on": "2026-12-19",
+  "schema_version": "1.0.0",
+  "source_bound_module_inventory": {
+    "dashboard_omitted": true,
+    "module_count": 43,
+    "zero_executable_line_modules": 2
+  },
+  "status": "completed",
+  "track_id": "COV-010-source-bound-codecov-publication"
+}

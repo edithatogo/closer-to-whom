@@ -74,7 +74,7 @@
     },
     {
       "id": "COV-010-source-bound-codecov-publication",
-      "status": "in_progress",
+      "status": "completed",
       "kind": "software"
     },
     {
@@ -89,7 +89,7 @@
     },
     {
       "id": "SEC-023-solo-maintainer-quality-context",
-      "status": "in_progress",
+      "status": "completed",
       "kind": "security"
     }
   ],

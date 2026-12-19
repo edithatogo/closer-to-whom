@@ -27,9 +27,9 @@ external_dependencies:
   - source-backed probability distributions are required before empirical national PSA or monetary VOI
   - author disclosures and authenticated journal submission remain human-controlled publication actions
 verification_status:
-  profile: quality_frontier_receiving_followup
-  status: hosted_testing_received_dependency_correction_pending
-  receipt: conductor/receipts/SEC-023-receiving-progress-2026-12-19.json
+  profile: quality_frontier_completed
+  status: software_assurance_qualified_scientific_replay_held
+  receipt: conductor/receipts/SEC-023-completion-2026-12-19.json
   tests: 381
   test_count_basis: actual_full_locked_pytest_success
   test_count_is_pass: true
@@ -37,9 +37,10 @@ verification_status:
   native_application_coverage: passed
   hosted_receiving_checks: passed
   hosted_source_revision: 3d5d65b12478eac52cb9c92283b5739bbbf48599
+  dependency_receiving_revision: de880ea59e46939c7b3e67c03165e7ac6ee97906
   quality_testing: completed_and_received
-  dependency_migration: runtime_identity_correction_pending
-  scientific_input_recovery: no_exact_payload_recovered_from_accessible_retained_sources
+  dependency_migration: received_renovate_single_version_updater
+  scientific_input_recovery: exact_originals_unavailable_capture_runtime_repair_implemented
   native_combined_coverage_percent: 89.74
   focused_repository_controls_tests_passed: 34
 historical_verification_status_before_sec_023:

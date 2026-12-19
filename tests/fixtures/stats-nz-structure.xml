@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Structure xmlns="urn:test">
+  <Codelist id="CL_AREA_POPES_SUB_004">
+    <Name>Area</Name>
+    <Code id="A1"><Name>Example</Name></Code>
+    <Code id="TOTAL">
+      <Annotations><AnnotationTitle>A1</AnnotationTitle></Annotations>
+      <Name>Total</Name>
+    </Code>
+  </Codelist>
+</Structure>

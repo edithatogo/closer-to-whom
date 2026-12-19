@@ -1,0 +1,342 @@
+{
+  "claim_boundary": "Repository software assurance only. Scientific replay remains held under CTW-080g/#116; no source vintage, frozen hash, scientific result, release or estate coverage count is changed.",
+  "coverage": {
+    "artifact_bytes": 8752,
+    "artifact_id": 17303492205,
+    "artifact_sha256": "25b129c5ac473a1e630728aa50c9e14d3de4747226dbe442d6ffee27edc6474d",
+    "authentication": "oidc",
+    "downloaded_artifact_and_report_verified": true,
+    "evidence_limitation": "Native database and native JSON have producer-recorded digests; their raw files were not retained for independent replay.",
+    "github_commit_status": {
+      "context": "codecov/patch",
+      "created_at": "2026-12-19T09:48:46Z",
+      "id": 62059109262,
+      "state": "success",
+      "target_url": "https://app.codecov.io/gh/edithatogo/closer-to-whom/commit/3d5d65b12478eac52cb9c92283b5739bbbf48599"
+    },
+    "metric_note": "Native combined line/branch coverage and provider fully-covered-line coverage are distinct metrics.",
+    "native_combined_percent": 89.74,
+    "native_floor_percent": 89,
+    "native_job_id": 155735108467,
+    "native_totals": {
+      "covered_branches": 361,
+      "covered_lines": 1818,
+      "excluded_lines": 13,
+      "files": 43,
+      "missing_branches": 113,
+      "missing_lines": 136,
+      "num_branches": 474,
+      "num_statements": 1954
+    },
+    "oidc_step_conclusion": "success",
+    "provider": {
+      "bytes": 26163,
+      "ci_passed": true,
+      "commitid": "3d5d65b12478eac52cb9c92283b5739bbbf48599",
+      "http_status": 200,
+      "observed_at": "2026-12-19T09:51:27.968219+00:00",
+      "sha256": "a21bef4efd4ecc3c84d40184565043d426590d0abcf75d51414eb3311f05d77f",
+      "state": "complete",
+      "totals": {
+        "branches": 237,
+        "complexity": 0.0,
+        "complexity_ratio": 0,
+        "complexity_total": 0.0,
+        "coverage": 87.87,
+        "diff": 0,
+        "files": 41,
+        "hits": 1717,
+        "lines": 1954,
+        "methods": 0,
+        "misses": 136,
+        "partials": 101,
+        "sessions": 1
+      },
+      "url": "https://api.codecov.io/api/v2/github/edithatogo/repos/closer-to-whom/commits/3d5d65b12478eac52cb9c92283b5739bbbf48599/"
+    },
+    "publication_receipt_sha256": "f5f4279db75307746b7e8b01e5f0bec4caeb8d33b53e3d69ca7c7abbb9ee70c6",
+    "publisher_conclusion": "success",
+    "publisher_job_id": 155735941958,
+    "report": {
+      "bytes": 73786,
+      "file": "coverage.xml",
+      "sha256": "cb5e6da00b5a868c20ef2ae0ca25c8dc476ce4a146477f509541d4ef2716f015"
+    },
+    "run_url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50472044013",
+    "source_sha": "3d5d65b12478eac52cb9c92283b5739bbbf48599"
+  },
+  "final_integration_local_verification": {
+    "make_check": {
+      "base_commit": "de880ea59e46939c7b3e67c03165e7ac6ee97906",
+      "claim_boundary": "Only actually reached commands are evidenced; missing frozen scientific inputs do not pass.",
+      "command": [
+        "make",
+        "check"
+      ],
+      "duration_seconds": 33.524,
+      "exit_code": 2,
+      "log_sha256": "0428f1abcc93dd430806805f6bf29642ee20a6e3f2cb8bf90ba592412c50f83d",
+      "source_state": "phase3_working_tree",
+      "started_at": "2026-12-19T10:12:38.358253+00:00"
+    },
+    "no_dev_runtime_smoke": "passed_in_fresh_locked_environment_as_recorded_above",
+    "receiving_on_main": "required_after_ordinary_protected_checks_before_issue_closure",
+    "scientific_materialization": "not_reached_beyond_missing_national_demand_input",
+    "software_subtests_passed": 35,
+    "software_tests_passed": 381,
+    "targeted_gates": {
+      "commands": [
+        {
+          "command": [
+            "uv",
+            "run",
+            "--locked",
+            "--no-sync",
+            "python",
+            "scripts/check_workflows.py"
+          ],
+          "exit_code": 0,
+          "seconds": 0.132
+        },
+        {
+          "command": [
+            "uv",
+            "run",
+            "--locked",
+            "--no-sync",
+            "python",
+            "scripts/check_workflow_hardening.py"
+          ],
+          "exit_code": 0,
+          "seconds": 0.123
+        },
+        {
+          "command": [
+            "uv",
+            "run",
+            "--locked",
+            "--no-sync",
+            "mkdocs",
+            "build",
+            "--strict",
+            "-d",
+            "/tmp/ctw-phase3-docs"
+          ],
+          "exit_code": 0,
+          "seconds": 1.589
+        }
+      ],
+      "log_sha256": "b4d3b28e1d3978e15ad6e22d12d2694c4f6b0e705a71b4aee7d9699f64a432d4"
+    }
+  },
+  "implementation_pull_requests": [
+    "https://github.com/edithatogo/closer-to-whom/pull/206",
+    "https://github.com/edithatogo/closer-to-whom/pull/262"
+  ],
+  "issue_reconciliation_gate": "Close #187 and parent #188 only after this final retirement and runtime fix passes ordinary protected checks and is received on main; #186 is already completed. #116 remains open until scientific replay is actually verified.",
+  "qualification_revisions": {
+    "controls_coverage_and_testing": "3d5d65b12478eac52cb9c92283b5739bbbf48599",
+    "corrected_native_runtime_and_hosted_updater": "de880ea59e46939c7b3e67c03165e7ac6ee97906"
+  },
+  "quality_testing": {
+    "receipt": "conductor/receipts/QA-010-testing-hosted-2026-12-19.json",
+    "status": "completed"
+  },
+  "renovate": {
+    "authoritative_version_updater": "renovate",
+    "automerge": false,
+    "dependabot_version_update_configuration": "removed_after_receiving_qualification",
+    "hosted_intake": {
+      "action_group_scheduled": true,
+      "action_repositories": 18,
+      "config_migration": false,
+      "dashboard_body_sha256": "bde5336c2f64bab38f66b42044eb814b1fd20543a208900812c51a7cba751d01",
+      "dashboard_updated_at": "2026-12-19T10:02:18Z",
+      "dashboard_url": "https://github.com/edithatogo/closer-to-whom/issues/214",
+      "expected_action_occurrences": 105,
+      "includes_dockerfile": true,
+      "includes_gremlins": true,
+      "includes_hashed_uv_requirements": true,
+      "includes_huggingface_dockerfile": true,
+      "includes_osrm_compose": true,
+      "includes_scipy": true,
+      "kind": "hosted_renovate_receiving_acceptance",
+      "lockfile_maintenance_scheduled": true,
+      "manual_request_pending": false,
+      "missing_actions": [],
+      "native_python_aliases": [
+        "actions/python-versions",
+        "python",
+        "python/cpython"
+      ],
+      "native_rust_records": [
+        {
+          "current_value": "stable",
+          "file": "mise.toml",
+          "manager": "mise",
+          "name": "rust",
+          "package_name": "rust"
+        },
+        {
+          "current_value": "stable",
+          "file": "rust-toolchain.toml",
+          "manager": "rust-toolchain",
+          "name": "rust",
+          "package_name": "rust"
+        }
+      ],
+      "native_tested_merge_revision": "24b53cdcb5abfc0e3e8fa52e5b11d3d2d5834eaf",
+      "native_uv_lockfiles": [
+        "uv.lock"
+      ],
+      "native_validation_url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50473376052",
+      "observed_action_occurrences": 105,
+      "package_lookup_failure": false,
+      "python_3_15_proposals_present": false,
+      "python_manifest_count": 53,
+      "python_proposal_229": {
+        "closed_at": "2026-12-19T10:02:19Z",
+        "closed_by": null,
+        "state": "closed",
+        "state_reason": null
+      },
+      "python_proposal_closure_event": {
+        "actor": "renovate[bot]",
+        "commit_id": null,
+        "created_at": "2026-12-19T10:02:19Z",
+        "event": "closed",
+        "url": "https://api.github.com/repos/edithatogo/closer-to-whom/issues/events/39940273113"
+      },
+      "receiving_revision": "de880ea59e46939c7b3e67c03165e7ac6ee97906",
+      "receiving_tree": "8c2163e0598fa363884cc24c8085eda270f45ac8",
+      "repository_problems": false,
+      "retirement_qualified": true,
+      "rust_version_proposal_present": false,
+      "unexpected_actions": [],
+      "workflow_count": 26
+    },
+    "native_validation": {
+      "action_occurrences": 105,
+      "action_repositories": 18,
+      "artifact_expires_at": "2027-01-18T09:58:37Z",
+      "artifact_id": 17304091420,
+      "artifact_size_bytes": 2808,
+      "completed_at": "2026-12-19T09:58:40Z",
+      "conclusion": "success",
+      "configuration_sha256": "900919312bfce98bee878d47306d8eab2ab7dd99dd6491f8f7b9610d748c3e38",
+      "cooldown": "native_central_rule_and_security_exception_verified",
+      "head_and_tested_merge_tree": "8c2163e0598fa363884cc24c8085eda270f45ac8",
+      "job_id": 155739284874,
+      "kind": "native_validation_not_hosted_updater_intake",
+      "lockfiles": [
+        "uv.lock"
+      ],
+      "native_tests": {
+        "failed": 0,
+        "passed": 6
+      },
+      "node_version": "24.22.0",
+      "pr_head_revision": "066badcd113a0a41e463544c21fdf3ab3f832e24",
+      "python_manifest_dependency_records_including_self": 54,
+      "renovate_version": "44.166.0",
+      "resolved_configuration_sha256": "97b07506ee7c2f6e8c5bb9e7f0b735643855a33daceb3ab1feaa65d95e53c59f",
+      "review_policy": "all_update_types_require_explicit_merge",
+      "run_id": 50473376052,
+      "run_url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50473376052",
+      "runtime_python_managers": [
+        "dockerfile",
+        "github-actions",
+        "mise",
+        "pep621",
+        "pyenv"
+      ],
+      "runtime_python_package_names": [
+        "actions/python-versions",
+        "python",
+        "python/cpython"
+      ],
+      "runtime_python_records": 26,
+      "runtime_rust_records": [
+        {
+          "current_value": "stable",
+          "file": "mise.toml",
+          "manager": "mise",
+          "name": "rust",
+          "package_name": "rust"
+        },
+        {
+          "current_value": "stable",
+          "file": "rust-toolchain.toml",
+          "manager": "rust-toolchain",
+          "name": "rust",
+          "package_name": "rust"
+        }
+      ],
+      "scipy_release_count": 108,
+      "sha256": {
+        "pr262-run50473376052-job155739284874.log": "c51320b517430673a930338de0d95f9ab3fcbbccc57570a504c62ecbc01045cc",
+        "pr262-run50473376052-observations.json": "4546512255ebfdf9daf2f07d622a6ae18c42cb81fbad9293a9cb719f072efc05",
+        "pr262-run50473376052.zip": "535bb4e3992f7e7c6c3ec132e595ffae66d0268f4fba972559e75c09bf875029"
+      },
+      "strict_repository_validation": "passed",
+      "tested_merge_parents": [
+        "3d5d65b12478eac52cb9c92283b5739bbbf48599",
+        "066badcd113a0a41e463544c21fdf3ab3f832e24"
+      ],
+      "tested_merge_revision": "24b53cdcb5abfc0e3e8fa52e5b11d3d2d5834eaf",
+      "workflow_files": 26
+    },
+    "python_series": "3.14",
+    "rust_channel": "stable",
+    "vulnerability_alerts_and_security_scanning": "preserved"
+  },
+  "repository_controls": {
+    "checked_at": "2026-12-19T09:44:11.446402+00:00",
+    "observation_sha256": "d578a638bbe2fccee259fcc53e78ef482e36f27979df800fba82ea9b3ec13eb6",
+    "observed_main_sha": "3d5d65b12478eac52cb9c92283b5739bbbf48599",
+    "source": {
+      "checker_sha256": "88270edc98e5cf52aa9fe9f9a7e237ae31362c69f390344c535d2b4333268980",
+      "commit_sha": "3d5d65b12478eac52cb9c92283b5739bbbf48599",
+      "dirty": false,
+      "policy_sha256": "678d5120dba288cf95bbc173b9463af8d9c4a215202ab6799cc95eaac533a754"
+    },
+    "status": "passed"
+  },
+  "reviewed_on": "2026-12-19",
+  "schema_version": "1.0.0",
+  "scientific_inputs": {
+    "current_scientific_make_check": "held_on_missing_frozen_inputs",
+    "frozen_hashes_changed": false,
+    "issue": "https://github.com/edithatogo/closer-to-whom/issues/116",
+    "manifest": "data/public/scientific-inputs-manifest.json",
+    "restore_command": "make scientific-inputs SOURCE=/approved/flat-bundle",
+    "status": "four_exact_frozen_files_missing",
+    "work_package": "CTW-080g"
+  },
+  "source_capture_repair": {
+    "clean_runtime_cli_exit_code": 0,
+    "clean_runtime_defusedxml_version": "0.7.1",
+    "clean_runtime_dev_tools_absent": true,
+    "clean_runtime_installed_package_count": 24,
+    "clean_runtime_python_version": "3.14.11",
+    "credential_and_http_fetch_steps": "passed",
+    "failed_run_artifacts": 0,
+    "failed_run_revision": "de880ea59e46939c7b3e67c03165e7ac6ee97906",
+    "failed_run_url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50473939981",
+    "fixture_inventory_sha256": "7dbfcdea9d2901f1323aa9accab99126c211f2a1be1c44fe30254172d6f82291",
+    "focused_tests": {
+      "command": "python -m pytest -q --no-cov -p no:cacheprovider tests/unit/test_stats_nz_structure.py tests/unit/test_workflow_hardening.py",
+      "passed": 16,
+      "subtests_passed": 35
+    },
+    "locked_package_count": 145,
+    "observed_failure": "ModuleNotFoundError: No module named 'defusedxml'",
+    "other_package_records_unchanged": true,
+    "package_versions_and_sources_unchanged": true,
+    "repair": "Move the existing guarded XML parser dependency into runtime dependencies; exercise the actual structure-inventory CLI without development dependencies before the existing full CI job installs extras.",
+    "scientific_input_bytes_recovered": false,
+    "source_capture_retry": "required_after_protected_receiving; not claimed by this implementation receipt"
+  },
+  "status": "qualified_dependency_ownership_completed",
+  "track_id": "SEC-023-solo-maintainer-quality-context"
+}

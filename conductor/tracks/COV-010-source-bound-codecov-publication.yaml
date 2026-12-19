@@ -1,6 +1,8 @@
 schema_version: "1.0.0"
 track_id: COV-010-source-bound-codecov-publication
-status: in_progress
+status: completed
+reviewed_on: "2026-12-19"
+completion_receipt: conductor/receipts/COV-010-receiving-completion-2026-12-19.json
 related_issue: https://github.com/edithatogo/repository-standards/issues/3
 objective: Publish only the verified measurement from the existing Python coverage producer.
 dependencies: [SEC-020-harness-and-supply-chain-hardening]
@@ -41,7 +43,7 @@ baseline:
   native_combined_coverage_percent: 89.58
   coverage_version: 7.15.1
   status: historical_existing_producer_verified_no_current_provider_report
-candidate_verification:
+historical_candidate_verification:
   focused_boundary: passed_83_cases_in_full_native_suite
   native_tests_passed: 266
   native_application_coverage: passed_89.58_percent_combined
@@ -69,3 +71,14 @@ historical_first_hosted_candidate:
   failure: python_audit_Bandit_B405_B314_in_new_exporter
   provider_processing_qualified: false
   successor_pass: false
+receiving_completion:
+  source_revision: 3d5d65b12478eac52cb9c92283b5739bbbf48599
+  hosted_native_run: 50472044013
+  isolated_oidc_publisher_job: 155735941958
+  provider_processing: complete
+  provider_issued_result: codecov_patch_success
+  native_combined_coverage_percent: 89.74
+  provider_fully_covered_line_percent: 87.87
+  scientific_make_check: held_on_missing_frozen_inputs_under_CTW-080g
+  new_estate_qualified_scopes: 0
+  estate_issue_3: remains_open_for_other_repositories

@@ -371,3 +371,20 @@ decisions:
       Portal terms reviewed on 2026-12-19 permit attributed CC BY 4.0 captures; the existing exact
       query and credential workflow can test recovery only after its new capture is separately
       identified and compared with the frozen source. No new source vintage or release is approved.
+  - id: DEC-039
+    date: 2026-12-19
+    status: accepted
+    decision: >-
+      Retire duplicate Dependabot version updates after the corrected native extraction and actual
+      hosted Renovate intake qualified every declared ecosystem and runtime hold. Retain vulnerability
+      alerts, security scans, explicit protected merges and zero mandatory human approvals. Classify
+      defusedxml as a runtime requirement and exercise the real Stats NZ inventory command without
+      development dependencies before retrying the original population query.
+    rationale: >-
+      Dashboard 214 refreshed on received main de880ea59e46939c7b3e67c03165e7ac6ee97906 with
+      all 105 Action references and Python/uv/Docker coverage, no provider errors or Python 3.15
+      proposal, and Renovate closed proposal 229 unmerged. Source capture run 50473939981 fetched
+      successfully but failed before retention because the guarded XML parser was a dev-only
+      dependency. The repair changes no package versions or parser safeguards. Its synthetic smoke
+      test verifies runtime installation only; original scientific bytes and replay remain separately
+      held under CTW-080g and issue 116 until exact recovery succeeds.
