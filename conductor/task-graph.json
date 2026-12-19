@@ -79,7 +79,7 @@
     },
     {
       "id": "SEC-022-scorecard-remediation",
-      "status": "in_progress",
+      "status": "completed",
       "kind": "security"
     }
   ],

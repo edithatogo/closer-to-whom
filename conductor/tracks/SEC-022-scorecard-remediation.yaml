@@ -1,8 +1,15 @@
 schema_version: "1.0.0"
 track_id: SEC-022-scorecard-remediation
-status: in_progress
+status: completed
 github_issue: https://github.com/edithatogo/repository-standards/issues/55
 receiving_pull_request: https://github.com/edithatogo/closer-to-whom/pull/260
+completion_receipt: conductor/receipts/SEC-022-scorecard-remediation-2026-12-19.json
+completed_work_packages: [SEC-022a, SEC-022b, SEC-022c]
+received_source: 478f3cfec60d8a162b856ba4fc3fa9827a38525a
+reconciliation_note: >-
+  The ordinary protected merge and fresh main scan are verified. Public API retrieval returned
+  the same received-source report. The existing missing scientific materialization input remains
+  explicit in the receipt; this completion covers Scorecard remediation, not the wider release gate.
 objective: Repair Scorecard publication and enforce immutable workflow references with retained evidence.
 dependencies: [SEC-020-harness-and-supply-chain-hardening]
 claim_boundary: >-
