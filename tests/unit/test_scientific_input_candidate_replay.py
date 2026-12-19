@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import subprocess
 import sys
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -395,8 +396,12 @@ def test_failed_stage_retains_new_inputs_without_old_reports(
         _logs: Path,
         _sources: Any,
         stages: Any,
+        *,
+        nzdep_workbook: Path | None = None,
     ) -> None:
+        assert nzdep_workbook is None
         replay.begin_stage(stages, "fixture_failure", output)
+        (current / "data/derived/.gitkeep").touch()
         (current / "data/derived/sa2-ethnicity.parquet").write_bytes(b"generated-before-failure")
         write(current / "reports/national-analysis/scenario_summary.json", {"candidate": True})
         raise RuntimeError("Synthetic generator failure")
@@ -406,6 +411,15 @@ def test_failed_stage_retains_new_inputs_without_old_reports(
         replay.subprocess, "run", lambda *_args, **_kwargs: SimpleNamespace(stdout="a" * 40 + "\n")
     )
     monkeypatch.setattr(replay, "capture_nonrouting", fail_after_input)
+    monkeypatch.setattr(
+        replay,
+        "tracked_snapshot",
+        lambda directory: {
+            path.relative_to(directory).as_posix(): replay.sha256(path)
+            for path in directory.rglob("*")
+            if path.is_file()
+        },
+    )
     output = candidate / "scientific-replay"
     with pytest.raises(RuntimeError, match="Synthetic generator failure"):
         replay.evaluate(candidate, output, root=root)
@@ -421,3 +435,109 @@ def test_failed_stage_retains_new_inputs_without_old_reports(
     assert failed["historical_freeze_unchanged"] is True
     assert failed["stages"][-1]["status"] == "failed"
     assert failed["historical_scientific_replay_passed"] is False
+    assert not (output / "partial-inputs/.gitkeep").exists()
+    assert "partial-inputs/.gitkeep" not in failed["partial_files"]
+
+
+@pytest.fixture
+def source_history(tmp_path: Path) -> tuple[Path, dict[str, Any]]:
+    root = tmp_path / "source-history"
+    root.mkdir()
+
+    def git(*arguments: str) -> str:
+        return subprocess.run(
+            ["git", *arguments],
+            cwd=root,
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
+
+    def commit() -> None:
+        git("add", ".")
+        git(
+            "-c",
+            "user.name=Fixture",
+            "-c",
+            "user.email=fixture@example.test",
+            "-c",
+            "commit.gpgsign=false",
+            "commit",
+            "--quiet",
+            "-m",
+            "fixture",
+        )
+
+    git("init", "--quiet")
+    write(root / "reports/frozen.json", {"historical": True})
+    write(root / "conductor/state.yaml", {"stage": "routing"})
+    write(root / "scripts/analysis.py", {"code": 1})
+    commit()
+    receipt = {
+        "source_revision": git("rev-parse", "HEAD"),
+        "protected_files": {
+            name: replay.sha256(root / name)
+            for name in ("reports/frozen.json", "conductor/state.yaml")
+        },
+    }
+    write(root / "conductor/state.yaml", {"stage": "analysis"})
+    write(root / "scripts/analysis.py", {"code": 2})
+    commit()
+    return root, receipt
+
+
+@pytest.mark.parametrize("explicit", [None, "not-a-revision", "b" * 40])
+def test_revision_mismatch_requires_the_exact_explicit_producer(
+    source_history: tuple[Path, dict[str, Any]],
+    explicit: str | None,
+) -> None:
+    root, receipt = source_history
+    with pytest.raises(ValueError, match="revision"):
+        replay.validate_source_revisions(root, receipt, explicit)
+
+
+def test_explicit_producer_keeps_historical_sources_and_current_conductor_protected(
+    source_history: tuple[Path, dict[str, Any]],
+) -> None:
+    root, receipt = source_history
+    head = replay.validate_source_revisions(root, receipt, receipt["source_revision"])
+    assert head != receipt["source_revision"]
+    snapshot = replay.tracked_snapshot(root)
+    assert snapshot["conductor/state.yaml"] != receipt["protected_files"]["conductor/state.yaml"]
+    write(root / "conductor/state.yaml", {"unexpected": "mutation"})
+    with pytest.raises(ValueError, match="Current tracked files changed"):
+        replay.verify_tracked_snapshot(root, snapshot)
+    write(root / "reports/frozen.json", {"changed": True})
+    with pytest.raises(ValueError, match="Historical inputs"):
+        replay.validate_source_revisions(root, receipt, receipt["source_revision"])
+
+
+def test_producer_inventory_cannot_claim_another_commit_blob(
+    source_history: tuple[Path, dict[str, Any]],
+) -> None:
+    root, receipt = source_history
+    receipt["protected_files"]["reports/frozen.json"] = "0" * 64
+    with pytest.raises(ValueError, match="protected-source mismatch"):
+        replay.validate_source_revisions(root, receipt, receipt["source_revision"])
+
+
+def test_local_workbook_records_verified_copy_and_rejects_tampering(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    source = tmp_path / "source.xlsx"
+    source.write_bytes(b"synthetic workbook transport fixture")
+    monkeypatch.setattr(replay, "NZDEP_SHA256", replay.sha256(source))
+    target = tmp_path / "private/workbook.xlsx"
+    metadata = replay.copy_nzdep_workbook(source, target)
+    assert target.read_bytes() == source.read_bytes()
+    assert metadata["transport"] == "verified_local_file_copy"
+    assert metadata["sha256"] == replay.sha256(target)
+    assert "http_status" not in metadata and "retrieved_at_utc" not in metadata
+    source.write_bytes(b"changed workbook")
+    rejected = tmp_path / "rejected/workbook.xlsx"
+    with pytest.raises(ValueError, match="approved source identity"):
+        replay.copy_nzdep_workbook(source, rejected)
+    assert not rejected.exists()
+    with pytest.raises(ValueError, match="regular, non-symlink"):
+        replay.validate_nzdep_workbook(tmp_path)

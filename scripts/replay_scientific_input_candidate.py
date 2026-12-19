@@ -26,6 +26,14 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_STATUS = "candidate_routing_materialized_not_frozen_replay"
 NZDEP_SHA256 = "9a7392a72f6412399ce44fc4d7ae84fd816514f31e4eb03327d298407d1b0f2a"
+HISTORICAL_PATHS = (
+    "data/public",
+    "reports",
+    "assumptions",
+    "uv.lock",
+    "pyproject.toml",
+    "compose.osrm.yaml",
+)
 REQUIRED_FILES = {
     "population/population.parquet": "data/derived/stats-nz-population.parquet",
     "inputs/sa2-routing-points.parquet": "data/derived/sa2-routing-points.parquet",
@@ -84,8 +92,8 @@ def write_json(path: Path, value: object) -> None:
     )
 
 
-def safe_file(root: Path, relative: str) -> Path:
-    """Resolve a regular, non-symlink file within an explicitly selected root."""
+def receipt_path(relative: str) -> PurePosixPath:
+    """Require a canonical relative receipt path before filesystem or Git lookup."""
     item = PurePosixPath(relative)
     if (
         not relative
@@ -95,6 +103,12 @@ def safe_file(root: Path, relative: str) -> Path:
         or item.as_posix() != relative
     ):
         raise ValueError(f"Unsafe receipt path: {relative!r}")
+    return item
+
+
+def safe_file(root: Path, relative: str) -> Path:
+    """Resolve a regular, non-symlink file within an explicitly selected root."""
+    item = receipt_path(relative)
     path = root.joinpath(*item.parts)
     if any(
         root.joinpath(*item.parts[:index]).is_symlink() for index in range(1, len(item.parts) + 1)
@@ -146,6 +160,98 @@ def verify_protected(root: Path, protected: dict[str, str]) -> None:
     for relative, expected in protected.items():
         if sha256(safe_file(root, relative)) != expected:
             raise ValueError(f"Protected source changed: {relative}")
+
+
+def tracked_snapshot(root: Path) -> dict[str, str]:
+    """Protect the actual current tracked files, including current Conductor records."""
+    paths = subprocess.run(
+        ["git", "ls-files", "-z"],
+        cwd=root,
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.split("\0")
+    return {path: sha256(safe_file(root, path)) for path in paths if path}
+
+
+def verify_tracked_snapshot(root: Path, expected: dict[str, str]) -> None:
+    """Reject additions, removals or byte changes to the received tracked files."""
+    if tracked_snapshot(root) != expected:
+        raise ValueError("Current tracked files changed during candidate evaluation")
+
+
+def validate_source_revisions(
+    root: Path,
+    receipt: dict[str, Any],
+    routing_source_revision: str | None,
+) -> str:
+    """Allow a different producer revision only through an explicit verified pin."""
+    head = subprocess.run(
+        ["git", "rev-parse", "HEAD"],
+        cwd=root,
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+    if routing_source_revision is None:
+        if head != receipt["source_revision"]:
+            raise ValueError("Routing candidate and current source revision differ")
+        verify_protected(root, receipt["protected_files"])
+        return head
+    if (
+        re.fullmatch(r"[0-9a-f]{40}", routing_source_revision) is None
+        or routing_source_revision != receipt["source_revision"]
+    ):
+        raise ValueError("Explicit routing source revision must match the receipt exactly")
+    subprocess.run(
+        ["git", "cat-file", "-e", f"{routing_source_revision}^{{commit}}"],
+        cwd=root,
+        check=True,
+        capture_output=True,
+    )
+    for relative, expected in receipt["protected_files"].items():
+        receipt_path(relative)
+        content = subprocess.run(
+            ["git", "cat-file", "blob", f"{routing_source_revision}:{relative}"],
+            cwd=root,
+            check=True,
+            capture_output=True,
+        ).stdout
+        if hashlib.sha256(content).hexdigest() != expected:
+            raise ValueError(f"Routing revision protected-source mismatch: {relative}")
+    difference = subprocess.run(
+        ["git", "diff", "--quiet", routing_source_revision, "--", *HISTORICAL_PATHS],
+        cwd=root,
+        check=False,
+        capture_output=True,
+    )
+    if difference.returncode == 1:
+        raise ValueError("Historical inputs, reports, assumptions or runtime files changed")
+    difference.check_returncode()
+    return head
+
+
+def validate_nzdep_workbook(path: Path) -> None:
+    """Accept only a regular local workbook with the exact approved byte identity."""
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("Local NZDep workbook must be a regular, non-symlink file")
+    if sha256(path) != NZDEP_SHA256:
+        raise ValueError("NZDep workbook differs from its approved source identity")
+
+
+def copy_nzdep_workbook(source: Path, target: Path) -> dict[str, Any]:
+    """Record an actual local verified copy without claiming an HTTP retrieval."""
+    validate_nzdep_workbook(source)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(source, target)
+    validate_nzdep_workbook(target)
+    return {
+        "transport": "verified_local_file_copy",
+        "local_source_path": str(source.resolve()),
+        "verified_at_utc": datetime.now(UTC).isoformat(),
+        "bytes": target.stat().st_size,
+        "sha256": NZDEP_SHA256,
+    }
 
 
 def copy_candidate_inputs(candidate_dir: Path, worktree: Path, files: dict[str, Any]) -> None:
@@ -312,6 +418,8 @@ def capture_nonrouting(
     logs: Path,
     sources: list[dict[str, Any]],
     stages: list[dict[str, Any]],
+    *,
+    nzdep_workbook: Path | None = None,
 ) -> None:
     """Use the existing census, deprivation, rurality and demand materializers."""
     derived = worktree / "data/derived"
@@ -361,12 +469,17 @@ def capture_nonrouting(
     private = worktree / ".candidate-sources"
     workbook = private / "NZDep2023_WgtAvSA2.xlsx"
     record = read_object(worktree / "data/public/receipts/input-freeze/candidate.nzdep2023.json")
-    metadata = download(record["url"], workbook, limit=2 * 1024 * 1024)
+    metadata = (
+        download(record["url"], workbook, limit=2 * 1024 * 1024)
+        if nzdep_workbook is None
+        else copy_nzdep_workbook(nzdep_workbook, workbook)
+    )
     if metadata["sha256"] != NZDEP_SHA256:
         raise ValueError("NZDep workbook differs from its approved source identity")
     sources.append(
         {
             **metadata,
+            "recorded_source_url": public_url(record["url"]),
             "retained_path": None,
             "omission": "Raw workbook excluded from the common evidence artifact",
         }
@@ -644,7 +757,11 @@ def retain_outputs(worktree: Path, output: Path, candidate_id: str) -> dict[str,
         destination = output / (
             "inputs" if relative == "data/derived" else "reports/national-analysis"
         )
-        shutil.copytree(worktree / relative, destination)
+        shutil.copytree(
+            worktree / relative,
+            destination,
+            ignore=shutil.ignore_patterns(".gitkeep") if relative == "data/derived" else None,
+        )
     for name in (
         "sa2-census-stratifiers",
         "sa2-deprivation",
@@ -674,20 +791,20 @@ def retain_outputs(worktree: Path, output: Path, candidate_id: str) -> dict[str,
     }
 
 
-def evaluate(candidate_dir: Path, output: Path, *, root: Path = ROOT) -> dict[str, Any]:
+def evaluate(
+    candidate_dir: Path,
+    output: Path,
+    *,
+    root: Path = ROOT,
+    nzdep_workbook: Path | None = None,
+    routing_source_revision: str | None = None,
+) -> dict[str, Any]:
     """Generate and validate candidate science without changing received frozen evidence."""
     receipt = validate_routing_receipt(candidate_dir)
-    protected = receipt["protected_files"]
-    verify_protected(root, protected)
-    head = subprocess.run(
-        ["git", "rev-parse", "HEAD"],
-        cwd=root,
-        check=True,
-        capture_output=True,
-        text=True,
-    ).stdout.strip()
-    if head != receipt["source_revision"]:
-        raise ValueError("Routing candidate and current source revision differ")
+    head = validate_source_revisions(root, receipt, routing_source_revision)
+    protected = tracked_snapshot(root)
+    if nzdep_workbook is not None:
+        validate_nzdep_workbook(nzdep_workbook)
     if output.exists() or not output.resolve().is_relative_to(candidate_dir.resolve()):
         raise ValueError("Scientific output must be a new directory inside the candidate artifact")
     output.mkdir(parents=True)
@@ -711,6 +828,10 @@ def evaluate(candidate_dir: Path, output: Path, *, root: Path = ROOT) -> dict[st
         "schema_version": "1.0.0",
         "candidate_id": receipt["candidate_id"],
         "source_revision": head,
+        "analysis_source_revision": head,
+        "routing_source_revision": receipt["source_revision"],
+        "explicit_routing_source_revision": routing_source_revision,
+        "protected_files": protected,
         "routing_receipt_sha256": sha256(candidate_dir / "receipt.json"),
         "started_at_utc": datetime.now(UTC).isoformat(),
         "disk_free_bytes_start": shutil.disk_usage(output).free,
@@ -732,7 +853,14 @@ def evaluate(candidate_dir: Path, output: Path, *, root: Path = ROOT) -> dict[st
                     name: read_object(root / f"reports/national-analysis/{name}.json")
                     for name in REPORT_NAMES
                 }
-                capture_nonrouting(worktree, output, logs, sources, stages)
+                capture_nonrouting(
+                    worktree,
+                    output,
+                    logs,
+                    sources,
+                    stages,
+                    nzdep_workbook=nzdep_workbook,
+                )
                 verify_captures(output, sources)
                 for script, arguments in analysis_plan():
                     begin_stage(stages, script, output)
@@ -765,7 +893,11 @@ def evaluate(candidate_dir: Path, output: Path, *, root: Path = ROOT) -> dict[st
                     write_json(output / "stage-progress.json", stages)
                 partial = output / "partial-inputs"
                 if (worktree / "data/derived").exists():
-                    shutil.copytree(worktree / "data/derived", partial)
+                    shutil.copytree(
+                        worktree / "data/derived",
+                        partial,
+                        ignore=shutil.ignore_patterns(".gitkeep"),
+                    )
                 for name in (*REPORT_NAMES, "receipt"):
                     path = worktree / f"reports/national-analysis/{name}.json"
                     if path.is_file():
@@ -793,7 +925,7 @@ def evaluate(candidate_dir: Path, output: Path, *, root: Path = ROOT) -> dict[st
         result["failure_type"] = type(error).__name__
         raise
     finally:
-        verify_protected(root, protected)
+        verify_tracked_snapshot(root, protected)
         result["historical_freeze_unchanged"] = True
         result["finished_at_utc"] = datetime.now(UTC).isoformat()
         result["disk_free_bytes_end"] = shutil.disk_usage(output).free
@@ -806,14 +938,23 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--candidate-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--nzdep-workbook", type=Path)
+    parser.add_argument("--routing-source-revision")
     args = parser.parse_args()
-    result = evaluate(args.candidate_dir.resolve(), args.output.resolve())
+    result = evaluate(
+        args.candidate_dir.resolve(),
+        args.output.resolve(),
+        nzdep_workbook=args.nzdep_workbook,
+        routing_source_revision=args.routing_source_revision,
+    )
     print(
         json.dumps(
             {
                 "status": result["status"],
                 "candidate_id": result["candidate_id"],
                 "source_revision": result["source_revision"],
+                "analysis_source_revision": result["analysis_source_revision"],
+                "routing_source_revision": result["routing_source_revision"],
                 "historical_scientific_replay_passed": False,
                 "replacement_freeze_approved": False,
                 "historical_freeze_unchanged": result["historical_freeze_unchanged"],
