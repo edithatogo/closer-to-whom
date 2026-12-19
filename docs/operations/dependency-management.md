@@ -20,6 +20,17 @@ and bare Action SHAs without version comments. Public PyPI returned SciPy metada
 successfully; this does not establish that the hosted updater's retry succeeded.
 Retain its fresh dashboard/run evidence before retiring the fallback.
 
+The first merged receiving revision,
+`3d5d65b12478eac52cb9c92283b5739bbbf48599`, restored SciPy lookup and all 105
+immutable Action references across 26 workflows. The dashboard refresh at
+09:44:07 UTC on 19 December also exposed a runtime-policy gap: the refreshed
+[Python proposal #229](https://github.com/edithatogo/closer-to-whom/pull/229)
+changed `mise.toml` from 3.14 to 3.15.3. Renovate extracts `python/cpython` for
+mise and `actions/python-versions` for setup-python, in addition to `python`
+for the other managers. The local restriction now covers all three identities,
+and the native regression checks the actual extracted repository records. A
+fresh hosted receiving run must confirm this correction before retirement.
+
 After that receiving gate, remove the Dependabot version-update file and change
 the ownership contract to `renovate`, with the exact receiving revision and
 evidence links. Retire overlapping bot proposals without upgrading their contents
@@ -77,7 +88,9 @@ paid service is introduced.
 The official validator runs in strict repository mode. Native Renovate contract
 tests resolve the inherited preset, exercise effective policy precedence,
 inventory immutable Action extraction and Python/uv coverage, and retry the
-specific SciPy datasource lookup. Their retained observations complement the
+specific SciPy datasource lookup. Runtime tests use each native extractor's
+package identity, including mise and setup-python aliases, rather than a
+constructed generic Python record. Their retained observations complement the
 hosted updater's actual receiving run; they do not substitute for it.
 
 Manual upgrades remain available for urgent fixes or unavailable update metadata,

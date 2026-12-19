@@ -18,7 +18,7 @@
     },
     {
       "description": "Keep the qualified Python 3.14 runtime across manifests, images and tools",
-      "matchPackageNames": ["python"],
+      "matchPackageNames": ["python", "python/cpython", "actions/python-versions"],
       "allowedVersions": "/^3\\.14(?:\\.|-|$)/"
     },
     {

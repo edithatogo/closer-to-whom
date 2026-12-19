@@ -354,3 +354,20 @@ decisions:
       ordinary protected checks, zero mandatory human approvals, native coverage, and source rights.
       Missing frozen scientific inputs remain explicit: restore only exact approved bytes through
       the validated manifest, without replacing the freeze or treating fixture tests as science.
+  - id: DEC-038
+    date: 2026-12-19
+    status: accepted
+    decision: >-
+      Complete QA-010 against the verified pull-request and manual main-branch runs. Correct the
+      Python runtime restriction using the actual identities emitted by Renovate's native extractors,
+      and retain Dependabot until the corrected hosted intake is verified. Register frozen-input
+      recovery as CTW-080g and add current attribution and transformation notices to any new Stats NZ
+      API capture without changing historical source-rights records or frozen hashes.
+    rationale: >-
+      Hosted receiving restored all 105 Action references and Python/uv/Docker detection, but the
+      refreshed mise proposal exposed that a generic Python matcher omitted python/cpython and
+      actions/python-versions. Native extraction must drive this regression check. The original
+      scientific inputs were not recovered from accessible retained storage. Current Stats NZ API
+      Portal terms reviewed on 2026-12-19 permit attributed CC BY 4.0 captures; the existing exact
+      query and credential workflow can test recovery only after its new capture is separately
+      identified and compared with the frozen source. No new source vintage or release is approved.
