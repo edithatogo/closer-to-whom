@@ -1,0 +1,128 @@
+uv run ruff check .
+All checks passed!
+uv run codespell src scripts tests docs ecosystem protocol assumptions data/public schemas
+uv run python scripts/check_complexity_budget.py
+Complexity budget passed.
+uv run python scripts/check_repository_hygiene.py
+Repository hygiene checks passed.
+uv run mypy src/closer_to_whom
+pyproject.toml: note: unused section(s): module = ['highspy.*', 'ortools.*']
+Success: no issues found in 44 source files
+uv run pyright
+0 errors, 0 warnings, 0 informations
+HYPOTHESIS_PROFILE=dev uv run pytest -q --no-cov
+........................................................................ [ 25%]
+........................................................................ [ 51%]
+........................................................................ [ 77%]
+................................................................                                              [100%]
+============================= slowest 20 durations =============================
+1.92s call     tests/test_jax_psa.py::test_jax_differential_when_available
+1.31s call     tests/unit/test_contracts.py::test_table_fingerprint_is_sort_stable
+0.35s call     tests/integration/test_demo_pipeline.py::test_demo_pipeline_and_reproducibility
+0.34s setup    tests/unit/test_codecov_publication.py::test_export_closes_version_database_on_success_and_failure[False]
+0.34s setup    tests/unit/test_codecov_publication.py::test_actual_inline_verifier_rejects_tampered_data[symlink]
+0.34s setup    tests/unit/test_codecov_publication.py::test_export_preserves_committed_native_scope_and_locked_version[floor]
+0.27s setup    tests/unit/test_codecov_publication.py::test_export_reconciles_actual_native_xml_with_the_same_database[declaration]
+0.27s setup    tests/unit/test_codecov_publication.py::test_literal_verifier_rejects_schema_and_omission_changes[missing_omission]
+0.26s call     tests/unit/test_codecov_publication.py::test_literal_verifier_rejects_schema_and_omission_changes[wrong_omission]
+0.26s call     tests/unit/test_codecov_publication.py::test_real_database_preserves_partial_missed_and_empty_files
+0.23s call     tests/contract/test_repository_contracts.py::test_machine_readable_contracts
+0.23s setup    tests/unit/test_codecov_publication.py::test_export_refuses_changed_or_incomplete_measurement[hit]
+0.21s setup    tests/unit/test_codecov_publication.py::test_export_rejects_numeric_forgeries_and_untyped_measurements[duplicate_line]
+0.20s call     tests/smoke/test_cli.py::test_cli_schema_and_demo
+0.20s call     tests/unit/test_codecov_publication.py::test_actual_inline_verifier_accepts_only_the_data_bundle
+0.20s call     tests/unit/test_codecov_publication.py::test_real_cli_matches_the_direct_export_and_emits_only_bound_outputs
+0.18s call     tests/unit/test_codecov_publication.py::test_actual_inline_verifier_rejects_unexpected_xml[comment]
+0.18s setup    tests/unit/test_codecov_publication.py::test_export_refuses_changed_or_incomplete_measurement[branch]
+0.17s setup    tests/unit/test_codecov_publication.py::test_export_reconciles_actual_native_xml_with_the_same_database[omitted_class]
+0.16s call     tests/unit/test_jax_backend.py::test_jax_differential_if_available
+280 passed, 35 subtests passed in 24.10s
+uv run python scripts/check_contracts.py
+All repository contracts passed.
+uv run python scripts/check_conductor_coherence.py
+Conductor coherence passed: 16 nodes, 280 collected tests.
+uv run python scripts/check_machine_readability.py
+All tracked JSON and YAML documents parse cleanly.
+uv run python scripts/check_assumption_coverage.py
+Validated 35 explicit assumptions across 11 domains.
+uv run python scripts/check_source_registry.py
+Validated 59 source-registry entries with fail-closed publication rules.
+uv run python scripts/check_source_receipts.py
+Validated source registry receipt links; pending candidates remain explicitly pending.
+uv run python scripts/check_service_census_capabilities.py
+Validated explicit service capability states; unknown remains distinct from absent.
+uv run python scripts/check_input_freeze.py
+Validated frozen public input-freeze manifest.
+uv run python scripts/check_clinical_review_receipt.py
+Validated clinical review receipt; external review remains pending where declared.
+uv run python scripts/check_clinical_pathway_evidence.py
+Validated clinical pathway product constraints and unfrozen setting boundaries.
+uv run python scripts/check_governance_review.py
+Validated governance review receipt; external review remains pending where declared.
+uv run python scripts/check_national_analysis_receipt.py
+Validated national analysis receipt; publication remains gated by declared status.
+uv run python scripts/check_national_scientific_outputs.py
+{
+  "claim_boundary": "Scientific contract validation only; outputs remain aggregate policy simulations, not clinical or operational evidence.",
+  "configuration_count": 5,
+  "report_names": [
+    "scenario_summary",
+    "optimisation_frontier",
+    "uncertainty_analysis",
+    "mcda_outputs",
+    "voi_outputs",
+    "distributional-equity",
+    "capacity-cost-perspective",
+    "resilience-sensitivity",
+    "optimisation-comparison"
+  ],
+  "report_sha256": {
+    "capacity-cost-perspective": "d911de1b28716b5808c29095bf25fbd858c059d7c3bfff48d408c817d81b4525",
+    "distributional-equity": "6299cb17fdcb12d3e422f85fb830a5a4f87a1afba5208166093fac8465656cff",
+    "mcda_outputs": "4b969db6b626ad7227b553c6a44371101a49c427506f432c0d0ab2f4a84825ba",
+    "optimisation-comparison": "be6e350aa4f8e7b890c74944fa73bd7c9626a3f839118c0298194199a304a616",
+    "optimisation_frontier": "4c717b4c1c055a365d340d4472f799dd61d8de297a889974988531f8cddfdbc3",
+    "resilience-sensitivity": "83f62802e784212631abe03abc8a1ceea4090d40ea111154145faac5d3fca1ef",
+    "scenario_summary": "d2387152b897d70479c4e6b13f195156161ee7e47448ad4c18dd3a701027c3a8",
+    "uncertainty_analysis": "803d66fa2b2264e8cf1cb1403680391502264fe3357e2a4ee316467b59792ccc",
+    "voi_outputs": "6c71eb329ba8634d97fbaf694266f4840fd142bcd25afc517c0519439cf6ebe2"
+  },
+  "schema_version": "1.0.0",
+  "status": "passed",
+  "uncertainty_types": [
+    "deterministic_cost_scenario",
+    "spatial_structural",
+    "temporal_scenario"
+  ]
+}
+uv run python scripts/build_publication_licence_receipt.py
+/workspace/scratch/2818d2f05a18/closer-to-whom/release/publication-licence-receipt.json
+uv run python scripts/materialize_treatment_delivery_scenarios.py --output reports/national-analysis/treatment-delivery-scenarios.json
+reports/national-analysis/treatment-delivery-scenarios.json
+uv run python scripts/materialize_distributional_equity.py --output reports/national-analysis/distributional-equity.json
+Traceback (most recent call last):
+  File "/workspace/scratch/2818d2f05a18/closer-to-whom/scripts/materialize_distributional_equity.py", line 210, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/scratch/2818d2f05a18/closer-to-whom/scripts/materialize_distributional_equity.py", line 203, in main
+    json.dumps(build_report(args.demand, args.routes), indent=2, sort_keys=True) + "\n",
+               ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/2818d2f05a18/closer-to-whom/scripts/materialize_distributional_equity.py", line 87, in build_report
+    demand = pl.read_parquet(demand_path).select(
+             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/tmp/ctw-scorecard55-venv/lib/python3.14/site-packages/polars/_utils/deprecation.py", line 128, in wrapper
+    return function(*args, **kwargs)
+  File "/tmp/ctw-scorecard55-venv/lib/python3.14/site-packages/polars/_utils/deprecation.py", line 128, in wrapper
+    return function(*args, **kwargs)
+  File "/tmp/ctw-scorecard55-venv/lib/python3.14/site-packages/polars/io/parquet/functions.py", line 293, in read_parquet
+    return lf.collect()
+           ~~~~~~~~~~^^
+  File "/tmp/ctw-scorecard55-venv/lib/python3.14/site-packages/polars/_utils/deprecation.py", line 97, in wrapper
+    return function(*args, **kwargs)
+  File "/tmp/ctw-scorecard55-venv/lib/python3.14/site-packages/polars/lazyframe/opt_flags.py", line 344, in wrapper
+    return function(*args, **kwargs)
+  File "/tmp/ctw-scorecard55-venv/lib/python3.14/site-packages/polars/lazyframe/frame.py", line 2630, in collect
+    return wrap_df(ldf.collect(engine, callback))
+                   ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+FileNotFoundError: No such file or directory (os error 2): ...workspace/scratch/2818d2f05a18/closer-to-whom/data/derived/national-demand-cells.parquet (set POLARS_VERBOSE=1 to see full path)
+make: *** [Makefile:70: contracts] Error 1

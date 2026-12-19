@@ -1,6 +1,6 @@
 schema_version: "1.0.0"
 project_id: closer-to-whom
-updated_at: 2026-12-18
+updated_at: 2026-12-19
 version: "0.2.0"
 active_track: CTW-100-publication-release-completion
 phase: post_scientific_product_completeness_planned
@@ -27,6 +27,20 @@ external_dependencies:
   - source-backed probability distributions are required before empirical national PSA or monetary VOI
   - author disclosures and authenticated journal submission remain human-controlled publication actions
 verification_status:
+  profile: scorecard_remediation_candidate
+  status: local_passed_with_existing_data_prerequisite_hold
+  receipt: conductor/receipts/SEC-022-scorecard-remediation-2026-12-19.json
+  tests: 280
+  test_count_basis: actual_full_locked_pytest_success
+  test_count_is_pass: true
+  focused_workflow_tests_passed: 15
+  focused_workflow_subtests_passed: 35
+  make_check: failed_missing_derived_materialization_input
+  native_application_coverage: passed
+  native_combined_coverage_percent: 89.58
+  hosted_receiving_checks: pending
+  post_merge_scorecard: pending
+historical_verification_status_before_sec_022:
   profile: coverage_publication_candidate
   status: incomplete
   receipt: conductor/receipts/COV-010-source-bound-codecov-publication.json

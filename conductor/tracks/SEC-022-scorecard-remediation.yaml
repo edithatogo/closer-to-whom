@@ -1,0 +1,41 @@
+schema_version: "1.0.0"
+track_id: SEC-022-scorecard-remediation
+status: in_progress
+github_issue: https://github.com/edithatogo/repository-standards/issues/55
+receiving_pull_request: https://github.com/edithatogo/closer-to-whom/pull/260
+objective: Repair Scorecard publication and enforce immutable workflow references with retained evidence.
+dependencies: [SEC-020-harness-and-supply-chain-hardening]
+claim_boundary: >-
+  Scorecard measures repository signals rather than scientific validity or operational authority.
+  Preserve zero mandatory human approvals and all existing branch, security, and publication gates.
+  Computation, SARIF ingestion, and public Scorecard publication require separate evidence.
+work_packages:
+  - id: SEC-022a
+    title: Receive verified upstream action revisions
+    acceptance:
+      - Extend the existing grouped update candidate and preserve the received Codecov work.
+      - Verify the CodeQL and Scorecard revisions in their official upstream repositories.
+      - Keep credentials scoped to the existing analysis job and use free public runners.
+  - id: SEC-022b
+    title: Preserve and qualify Scorecard results
+    acceptance:
+      - Retain results.json and results.sarif together even if publication fails.
+      - Fail the action on permanent publication rejection using its native supported input.
+      - Record source revision, engine version, report date, run attempt, and publication outcome.
+      - Compare all checks with the preserved 2026-12-18 baseline without attributing engine changes to code.
+      - Explicitly adjudicate solo-maintainer and release-related residual signals.
+  - id: SEC-022c
+    title: Enforce parsed immutable workflow references
+    acceptance:
+      - Validate external action and reusable workflow references from parsed job and step structures.
+      - Reject mutable, malformed, and non-string references while allowing valid local and digest references.
+      - Ignore action-like text inside shell commands.
+      - Run the validator before dependency auditing in pull-request CI.
+verification_contract:
+  - Run focused regression tests and the locked Python 3.14 lint, type, and test gates.
+  - Run make check before committing and preserve any failure with its concrete prerequisite.
+  - Reconcile the actual collected test count without rewriting historical COV-010 evidence.
+  - Record hashed source and validation logs with tool versions in a machine-readable receipt.
+  - Require the ordinary protected receiving checks for the exact candidate head.
+  - Remeasure received main and separately confirm report, SARIF ingestion, and public publication.
+  - Keep unavailable external publication liveness explicit with retry evidence and issue ownership.
