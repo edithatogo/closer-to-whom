@@ -31,11 +31,12 @@ def _digest(path: Path) -> str:
 
 def inventory(target: Path, operators: str) -> dict:
     """Use the pinned engine's public instrumenter; do not execute or implement mutations."""
+    if version("pytest-gremlins") != "1.16.1":
+        raise ValueError("Qualify a new pytest-gremlins version before changing this cohort")
+
     from pytest_gremlins.instrumentation import transform_source
     from pytest_gremlins.operators import ArithmeticOperator, ComparisonOperator
 
-    if version("pytest-gremlins") != "1.16.0":
-        raise ValueError("Qualify a new pytest-gremlins version before changing this cohort")
     available = {"comparison": ComparisonOperator, "arithmetic": ArithmeticOperator}
     selected = operators.split(",")
     target = target.resolve()

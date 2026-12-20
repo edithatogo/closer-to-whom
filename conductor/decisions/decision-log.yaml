@@ -516,3 +516,18 @@ decisions:
       Correct scope metadata does not alter the packages' licences or grant a licence exception.
       The separate required full-graph audit preserves vulnerability coverage for the corrected
       development scope. Installed versions, integrity values and scientific results stay unchanged.
+  - id: DEC-047
+    date: 2026-12-20
+    status: accepted
+    decision: >-
+      Qualify the exact pytest-gremlins 1.16.1 update on the existing locked Python 3.14
+      toolchain before advancing its inventory guard. Retain the proposed uv 0.13.16
+      container tool pin and all published hashes. Preserve the existing mutation targets,
+      operators, 80 percent genuine-kill floor, zero pardons, 100-mutant cap, 30-second
+      per-mutant timeout and five-minute pull-request budget. Keep future versions rejected.
+    rationale: >-
+      The existing guard correctly stopped PR257 before native controls ran. Official package
+      review, identical instrumentation on both declared targets, two deterministic replays,
+      both killed/surviving controls and all 39 genuine optimisation kills qualify this exact
+      update locally. Ordinary protected receiving checks must qualify the committed source
+      before integration; missing historical scientific inputs remain a separate explicit hold.
