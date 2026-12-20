@@ -39,5 +39,7 @@ maintenance_followthrough:
     pull_request: https://github.com/edithatogo/closer-to-whom/pull/268
     decision: DEC-048
     receipt: conductor/receipts/SEC-023-reusable-caller-2026-12-20.json
-    status: reusable_caller_locally_qualified_hosted_receiving_pending
-    scope: Preserve native digest coverage and supported reusable-job timeout semantics.
+    status: reusable_caller_received_on_main
+    receiving_receipt: conductor/receipts/SEC-023-reusable-caller-received-2026-12-20.json
+    received_revision: a2cb63f0ec7943a31bf8a560451690ec36822eec
+    scope: Preserve native digest coverage, supported reusable-job timeout semantics and exact npm manifest discovery.

@@ -1,5 +1,5 @@
 {
-  "actual_read_only_verification": {
+  "actual_read_only_verification_projection": {
     "analysis_source_revision": "70cea8b611714f142b24fe214857d71ddb7e3908",
     "candidate_id": "CTW-080g-20261219",
     "claim_boundary": "Read-only integrity and current-contract verification of a previously qualified candidate. This is not a new analysis, full parent-data revalidation, historical frozen-input replay, freeze adoption, publication, empirical qualification or operational recommendation.",
@@ -99,10 +99,24 @@
           "travel_cost_parameters_sha256": "eaf6b3c9bc0a5bd369c509727bc327ebefa6567e0a2622958bc5e83cc915560d"
         },
         "distributional-equity": {
-          "demand_cells_sha256": "b2a371f465dc66afa7f78aaebe68229230292e891106499fc32d7d9b1d51fe2c",
-          "ethnicity_sha256": "a96eb1f9ea2f254356b4abf3060f6fa0076a5aa26f241a599ed808d42a9d8a4c",
-          "route_matrix_sha256": "bec11ec6c472b42e611606f941ca0ae8245399a9abc04cccfb283250b1f22ceb",
-          "vehicle_access_sha256": "f49583ca072df8ecd580e171b0c954d903dbad0fa1e80f9469d312115ee6a769"
+          "input_digests": [
+            {
+              "report_field": "demand_cells_sha256",
+              "sha256": "b2a371f465dc66afa7f78aaebe68229230292e891106499fc32d7d9b1d51fe2c"
+            },
+            {
+              "report_field": "ethnicity_sha256",
+              "sha256": "a96eb1f9ea2f254356b4abf3060f6fa0076a5aa26f241a599ed808d42a9d8a4c"
+            },
+            {
+              "report_field": "route_matrix_sha256",
+              "sha256": "bec11ec6c472b42e611606f941ca0ae8245399a9abc04cccfb283250b1f22ceb"
+            },
+            {
+              "report_field": "vehicle_access_sha256",
+              "sha256": "f49583ca072df8ecd580e171b0c954d903dbad0fa1e80f9469d312115ee6a769"
+            }
+          ]
         },
         "optimisation-comparison": {
           "demand_cells_sha256": "b2a371f465dc66afa7f78aaebe68229230292e891106499fc32d7d9b1d51fe2c",
@@ -157,7 +171,49 @@
     "ruff_format_check": "passed (6 files)"
   },
   "claim_boundary": "Integrity, provenance and current-contract verification of the already qualified saved candidate. No new analysis, scientific result, historical replay, full parent inventory validation, source acquisition, freeze adoption or publication.",
+  "concurrent_main_receiving": {
+    "checkpoint_scope": "Recovered hosted metadata, decoded logs and artifact ZIPs are retained privately. Missing original summary bytes are not represented as byte-identically recovered.",
+    "ci_run": "https://github.com/edithatogo/closer-to-whom/actions/runs/50566431871",
+    "exact_review_boundary": "The first review of the original 886b source does not admit the distinct received 7e53 commit. Both source identities require independent native qualification before the consumer pin is corrected.",
+    "full_pytest": {
+      "passed": 699,
+      "subtests_passed": 52
+    },
+    "identical_source_tree": "5088529e49874cb9ceb60620c8dc2122f2869bec",
+    "matrix_pytest": {
+      "passed": 680,
+      "skipped": 1,
+      "subtests_passed": 52
+    },
+    "merge_observation": "Merged independently while the first central privacy review was still being received; no inference about the merging mechanism or intent.",
+    "merged_at_utc": "2026-12-20T01:43:26Z",
+    "native_combined_coverage_percent": 89.62918299668375,
+    "overall_receiving_passed": false,
+    "parent_revision": "a2cb63f0ec7943a31bf8a560451690ec36822eec",
+    "prior_full_receipt_bytes_available_after_reset": false,
+    "prior_full_receiving_receipt_sha256": "785c4088649547a25b6757a3035d8f4335dee0966afb63cae9b0912aac71d6bc",
+    "privacy_conclusion": "failure",
+    "privacy_job_id": 156028301886,
+    "privacy_run": "https://github.com/edithatogo/closer-to-whom/actions/runs/50566431821",
+    "pull_request": "https://github.com/edithatogo/closer-to-whom/pull/269",
+    "push_workflow_successes": 6,
+    "push_workflow_total": 7,
+    "received_revision": "7e53e1d8485d0733cbcf39134ecc87956ac99348",
+    "reconstructed_primary_checkpoint_sha256": "b08f32c2e3d5630aea511ea091154e0860c3d5a30fcdf0e7b7c20be3af59835d",
+    "required_follow_up": "Receive the second exact central privacy review and a separate protected consumer follow-up on the actual main ancestry.",
+    "retained_receipt_git_blob": "edad5e97add1953fb12805155a81e31ebae6d45e",
+    "source_tree_equals_original_reviewed_head": true
+  },
   "decision": "DEC-049",
+  "evidence_recovery": {
+    "historical_execution_observations_retained": true,
+    "historical_local_logs_and_full_receipts_recovered_byte_identically": false,
+    "native_recovery_source_git_blob": "edad5e97add1953fb12805155a81e31ebae6d45e",
+    "native_recovery_source_revision": "886b46438664990c25c46af374ca0beec2dce81f",
+    "native_verification_recovered_byte_identically": true,
+    "native_verification_sha256": "38958a65aeee67dc6fbae0f31f73006d9dc578eee9f75176dd092e418ccb2387",
+    "new_receipt_is_reconstructed_follow_up_not_original_bytes": true
+  },
   "focused_tests": {
     "command": "python -m pytest -q --no-cov tests/unit/test_retained_candidate_qualification.py tests/unit/test_scientific_input_candidate_replay.py tests/unit/test_national_scientific_outputs.py",
     "elapsed_seconds": 36.82,
@@ -173,6 +229,34 @@
     "execution_boundary": "Read-only Git subcommands; no observed network or protected-source writes. Failed initial external audit-harness cleanup and corrected review are retained separately.",
     "receipt_sha256": "943bf662742217b8561938d68ddf2c439cc984a9d528dd6d6cf68afcf9390a6f",
     "status": "passed_no_material_findings"
+  },
+  "initial_hosted_receiving": {
+    "ci_run": "https://github.com/edithatogo/closer-to-whom/actions/runs/50562346403",
+    "evidence_status": "Recorded earlier primary observations. This summary does not recreate the missing original full receiving receipt.",
+    "full_pytest": {
+      "passed": 699,
+      "subtests_passed": 52
+    },
+    "head_revision": "886b46438664990c25c46af374ca0beec2dce81f",
+    "matrix_pytest": {
+      "passed": 680,
+      "skipped": 1,
+      "subtests_passed": 52
+    },
+    "native_combined_coverage_percent": 89.62918299668375,
+    "overall_receiving_passed": false,
+    "prior_full_receipt_bytes_available_after_reset": false,
+    "prior_full_receiving_receipt_sha256": "1dd3e750d58bc260d632dec1168021a7e02804cbd186a58fd7c823a4f08d6b63",
+    "privacy_conclusion": "failure",
+    "privacy_run": "https://github.com/edithatogo/closer-to-whom/actions/runs/50562346438",
+    "pull_request": "https://github.com/edithatogo/closer-to-whom/pull/269",
+    "required_checks_passed": 7,
+    "synthetic_fixtures": 4,
+    "synthetic_oracle_groups": 14,
+    "tested_merge_revision": "14b4e946ad706c6b7d6373e932add4e97c53b51d",
+    "tree": "5088529e49874cb9ceb60620c8dc2122f2869bec",
+    "workflow_successes": 6,
+    "workflow_total": 7
   },
   "known_candidate_archive_sha256": "f8bb5f03082a98917bbd41f9d9573a382cc0912b0225e1623fd0e059242a846a",
   "known_qualification_receipt_sha256": "62d5c21f987610a4cf722783bf8c364ca1530a60c56afcc4089b7cab7c0bd970",
@@ -207,7 +291,7 @@
     "All54 current members reverified; full359/560 parent data inventories not reverified",
     "Original four frozen Parquets remain unavailable; historical replay gate unchanged",
     "No same-input numerical comparator or empirical treatment/capacity/cost completion in this patch",
-    "Root owns integration, full make check, protected CI and receiving metadata"
+    "The independently merged implementation had a failing privacy workflow. Exact central review and a separate protected consumer correction require their own receiving evidence."
   ],
   "schema_version": "1.0.0",
   "source_binding": {
@@ -265,5 +349,53 @@
       }
     ]
   },
-  "status": "read_only_candidate_locally_verified_implementation_receiving_pending"
+  "status": "read_only_candidate_and_local_implementation_verified_original_inputs_unrecovered",
+  "subsequent_local_integration": {
+    "command": "make check",
+    "complete_make_check_passed": false,
+    "elapsed_seconds": 267.168128,
+    "evidence_status": "Previously observed command results retained as historical execution evidence; the missing raw log has not been reconstructed or rehashed.",
+    "exit_code": 2,
+    "original_scientific_input_gate": "Failed on the four unrecovered original frozen inputs before materialization or report writes.",
+    "pytest": {
+      "elapsed_seconds": 193.48,
+      "exit_code": 0,
+      "passed": 699,
+      "subtests_passed": 52
+    },
+    "raw_log_bytes_available_after_reset": false,
+    "raw_log_sha256_observed_before_workspace_reset": "2feefd6865cb9d645e55058634e9e251db8961824dba5f7db6e66a970c36fbdf",
+    "runtime_recovery": "The retained runtime symlink was unavailable after workspace disruption. An explicit locked all-extras environment synchronization restored the runtime. The initial no-sync Ruff launch failure is retained as a failed setup attempt.",
+    "software_checks_before_scientific_input_gate": [
+      "ruff",
+      "codespell",
+      "complexity",
+      "repository hygiene",
+      "mypy",
+      "pyright",
+      "unit and contract tests",
+      "generated-file contracts",
+      "Conductor coherence",
+      "machine-readable metadata",
+      "assumptions registry",
+      "source registry",
+      "scientific oracles"
+    ],
+    "source_revision": "886b46438664990c25c46af374ca0beec2dce81f",
+    "source_scope": "The same eight verifier implementation files; subsequent working-tree changes were receipt/state/track metadata and the proposed privacy workflow pin."
+  },
+  "verification_projection": {
+    "lossless": true,
+    "native_output_changed": false,
+    "privacy_boundary": "Public aggregate input checksums remain fully represented. The exact original and received historical occurrences require their separate reviewed commit identities; this projection does not qualify either occurrence.",
+    "roundtrip_canonical_json_matches_source_sha256": true,
+    "schema_version": "1.0.0",
+    "source_bytes": 8904,
+    "source_filename": "current-candidate-read-only-verification.json",
+    "source_recovery": "Canonical JSON recovered byte-identically from the immutable 886b46438664990c25c46af374ca0beec2dce81f receipt; its Git blob is identical on received main 7e53e1d8485d0733cbcf39134ecc87956ac99348.",
+    "source_sha256": "38958a65aeee67dc6fbae0f31f73006d9dc578eee9f75176dd092e418ccb2387",
+    "transformation": "Four original report-field/digest pairs represented as an ordered input_digests array; no field name or digest value changes.",
+    "transformed_bindings": 4,
+    "transformed_path": "actual_read_only_verification_projection.source_binding_validation.extension_inputs.distributional-equity"
+  }
 }

@@ -1,0 +1,404 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "reconstructed_bounded_primary_source_receiving_summary",
+  "pull_request_url": "https://github.com/edithatogo/closer-to-whom/pull/268",
+  "title": "ci: deploy pinned merge-conflict-reconcile self-maintenance caller",
+  "reconstruction": {
+    "reason": "A second workspace reset removed the prior local receipt and raw native evidence files; this child agent's functions store was also empty.",
+    "is_byte_for_byte_reproduction": false,
+    "prior_bounded_summary_sha256": "d338bbb14868c2adeee79afafd863f5bc7ae5b6104e36e238f0950cba3a62771",
+    "prior_bounded_summary_size_bytes": 12707,
+    "prior_bounded_summary_bytes_available": false,
+    "prior_bounded_summary_digest_recomputed": false,
+    "freshly_read_primary_sources": [
+      "https://api.github.com/repos/edithatogo/closer-to-whom/pulls/268",
+      "https://api.github.com/repos/edithatogo/closer-to-whom/commits/9002822904d6feb995d7778e5fb2c42ed06048dd",
+      "https://api.github.com/repos/edithatogo/closer-to-whom/commits/004d13026d10617eb046aa0e39d7c0613e072135",
+      "https://api.github.com/repos/edithatogo/closer-to-whom/commits/a2cb63f0ec7943a31bf8a560451690ec36822eec",
+      "https://api.github.com/repos/edithatogo/closer-to-whom/actions/runs?head_sha=9002822904d6feb995d7778e5fb2c42ed06048dd&event=pull_request&per_page=100",
+      "https://api.github.com/repos/edithatogo/closer-to-whom/actions/runs?head_sha=a2cb63f0ec7943a31bf8a560451690ec36822eec&event=push&per_page=100",
+      "https://github.com/edithatogo/closer-to-whom/pull/268#issuecomment-7877909032"
+    ],
+    "scope": "Recover compact durable metadata; no repetition of the prior 105-source/11-artifact receiving exercise."
+  },
+  "source": {
+    "reviewed_head": "9002822904d6feb995d7778e5fb2c42ed06048dd",
+    "tested_merge": "004d13026d10617eb046aa0e39d7c0613e072135",
+    "received_main": "a2cb63f0ec7943a31bf8a560451690ec36822eec",
+    "identical_tree": "71fb370dda5f271f0f82a03e1ed6afdefcc043a6",
+    "merged_at": "2026-12-20T00:49:30Z",
+    "received_main_signature_verified": true,
+    "pr_head_signature_verified": false
+  },
+  "workflow_results": {
+    "pull_request": {
+      "event": "pull_request",
+      "successful_workflows": 9,
+      "runs": [
+        {
+          "name": "CI",
+          "run_id": 50561157007,
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50561157007"
+        },
+        {
+          "name": "Documentation",
+          "run_id": 50561157014,
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50561157014"
+        },
+        {
+          "name": "Privacy and secrets",
+          "run_id": 50561157046,
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50561157046"
+        },
+        {
+          "name": "Fuzz targets",
+          "run_id": 50561157032,
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50561157032"
+        },
+        {
+          "name": "Dependency review",
+          "run_id": 50561157092,
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50561157092"
+        },
+        {
+          "name": "Quality frontier",
+          "run_id": 50561157050,
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50561157050"
+        },
+        {
+          "name": "Renovate configuration",
+          "run_id": 50561157096,
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50561157096"
+        },
+        {
+          "name": "Security and supply chain",
+          "run_id": 50561157072,
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50561157072"
+        },
+        {
+          "name": "Contracts and generated files",
+          "run_id": 50561157011,
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50561157011"
+        }
+      ]
+    },
+    "main": {
+      "event": "push",
+      "successful_workflows": 8,
+      "runs": [
+        {
+          "name": "Merge conflict reconciliation",
+          "run_id": 50561459529,
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50561459529"
+        },
+        {
+          "name": "CI",
+          "run_id": 50561457699,
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50561457699"
+        },
+        {
+          "name": "Security and supply chain",
+          "run_id": 50561457651,
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50561457651"
+        },
+        {
+          "name": "Fuzz targets",
+          "run_id": 50561457620,
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50561457620"
+        },
+        {
+          "name": "Privacy and secrets",
+          "run_id": 50561457677,
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50561457677"
+        },
+        {
+          "name": "Renovate configuration",
+          "run_id": 50561457615,
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50561457615"
+        },
+        {
+          "name": "Documentation",
+          "run_id": 50561457669,
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50561457669"
+        },
+        {
+          "name": "OpenSSF Scorecard",
+          "run_id": 50561457704,
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50561457704"
+        }
+      ]
+    }
+  },
+  "native_validation": {
+    "pull_request": {
+      "run_id": 50561157096,
+      "attempt": 1,
+      "job_id": 156011798338,
+      "source_revision": "004d13026d10617eb046aa0e39d7c0613e072135",
+      "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50561157096",
+      "test_groups": [
+        6,
+        10,
+        7
+      ],
+      "passed_groups": [
+        6,
+        10,
+        7
+      ],
+      "failed_groups": [
+        0,
+        0,
+        0
+      ],
+      "skipped_groups": [
+        0,
+        0,
+        0
+      ],
+      "tests": 23,
+      "ordinary_rebuild_completed": true,
+      "re2_guard": "1.27.2 linux-x64-137 verified against sha256:f0a8150feb4e27fd70383d862f454fcf3ac1d64506773f4cecfce396e0391c85",
+      "strict_configuration_validation": true,
+      "renovate_version": "45.43.6",
+      "node_version": "24.24.0",
+      "immutable_action_workflow_references": 112,
+      "installed_audit_vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "development_packages": 582,
+      "artifact": {
+        "artifact_id": 17339282227,
+        "name": "renovate-validation-004d13026d10617eb046aa0e39d7c0613e072135",
+        "zip_size_bytes": 6431,
+        "zip_sha256": "93ce7cc11bf91a842f73a3740b897792415fd0f90d919184bea01bbb51881fd9",
+        "members": [
+          "renovate-observations.json",
+          "renovate-audit.json",
+          "renovate-installation.json",
+          "renovate-compatibility.json"
+        ],
+        "evidence_status": "Historical values retained from the prior bounded native-artifact verification; archive bytes and member digests were not re-fetched or re-computed during this reconstruction."
+      },
+      "evidence_status": "Test totals, ordinary RE2 rebuild, unchanged binary hash guard, audit outcome and immutable-reference/discovery counts are confirmed by the published receiving comment. Detailed group counts, versions, commands and artifact identities are retained from prior primary observations, not a new native job-log read."
+    },
+    "main": {
+      "run_id": 50561457615,
+      "attempt": 1,
+      "job_id": 156012781652,
+      "source_revision": "a2cb63f0ec7943a31bf8a560451690ec36822eec",
+      "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50561457615",
+      "test_groups": [
+        6,
+        10,
+        7
+      ],
+      "passed_groups": [
+        6,
+        10,
+        7
+      ],
+      "failed_groups": [
+        0,
+        0,
+        0
+      ],
+      "skipped_groups": [
+        0,
+        0,
+        0
+      ],
+      "tests": 23,
+      "ordinary_rebuild_completed": true,
+      "re2_guard": "1.27.2 linux-x64-137 verified against sha256:f0a8150feb4e27fd70383d862f454fcf3ac1d64506773f4cecfce396e0391c85",
+      "strict_configuration_validation": true,
+      "renovate_version": "45.43.6",
+      "node_version": "24.24.0",
+      "immutable_action_workflow_references": 112,
+      "installed_audit_vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "development_packages": 582,
+      "artifact": {
+        "artifact_id": 17339530594,
+        "name": "renovate-validation-a2cb63f0ec7943a31bf8a560451690ec36822eec",
+        "zip_size_bytes": 6430,
+        "zip_sha256": "b72eb4a07e550f6b11840ab56ed9f4abd4746a0fd39f254e949cd7c08d791895",
+        "members": [
+          "renovate-observations.json",
+          "renovate-audit.json",
+          "renovate-installation.json",
+          "renovate-compatibility.json"
+        ],
+        "evidence_status": "Historical values retained from the prior bounded native-artifact verification; archive bytes and member digests were not re-fetched or re-computed during this reconstruction."
+      },
+      "evidence_status": "Test totals, ordinary RE2 rebuild, unchanged binary hash guard, audit outcome and immutable-reference/discovery counts are confirmed by the published receiving comment. Detailed group counts, versions, commands and artifact identities are retained from prior primary observations, not a new native job-log read."
+    },
+    "tests_per_execution": 23,
+    "test_group_meanings": [
+      "6 migration guards",
+      "10 native policy/extraction tests",
+      "7 archive/cache compatibility tests"
+    ],
+    "re2_install_command": "npm rebuild re2 --include=dev --ignore-scripts=false",
+    "re2_verification_command": "node verify-install.mjs",
+    "installed_audit_command": "npm audit --include=dev --audit-level=moderate --json",
+    "installed_audit_scope": "Installed development-inclusive graphs on both PR and actual main; zero advisories in both prior primary observations.",
+    "validator_lock_sha256": "aba217861e9ff36c0cd19473ead1b56590c9106c8153521248a792e45872f502",
+    "npm_discovery": {
+      "matched": [
+        "tests/renovate/package.json"
+      ],
+      "negative_cases": 18,
+      "global_ignore_patterns": 10,
+      "npm_ignore_patterns": 9,
+      "excluded": [
+        "package.json",
+        "tests/package.json",
+        "tests/other/package.json",
+        "tests/renovate-extra/package.json",
+        "tests/renovate/nested/package.json",
+        "tests/renovate/fixtures/package.json",
+        "tests/renovate/__fixtures__/package.json",
+        "tests/renovate/node_modules/example/package.json",
+        "other/tests/renovate/package.json",
+        "node_modules/example/package.json",
+        "bower_components/example/package.json",
+        "vendor/example/package.json",
+        "examples/example/package.json",
+        "__tests__/example/package.json",
+        "test/example/package.json",
+        "__fixtures__/example/package.json",
+        ".mise/locks/example/package.json",
+        ".config/mise/locks/example/package.json"
+      ],
+      "qualification": "native_resolved_file_discovery_not_hosted_updater_acceptance"
+    },
+    "retained_temporary_compatibility": {
+      "yarn": "4.9.3",
+      "tar": "8.1.10",
+      "cacache": "21.0.2",
+      "status": "Unchanged; upstream removal conditions remain owned by Dependency Dashboard #214."
+    }
+  },
+  "required_pr_lock_only_audit": {
+    "run_id": 50561157092,
+    "attempt": 1,
+    "job_id": 156011798556,
+    "source_revision": "004d13026d10617eb046aa0e39d7c0613e072135",
+    "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50561157092",
+    "command": "npm audit --include=dev --package-lock-only --ignore-scripts --audit-level=moderate --json",
+    "conclusion": "success",
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "development_packages": 582,
+    "evidence_status": "Success confirmed by primary receiving comment and current run outcome; exact command and zero severity totals retained from prior primary review-job log observation.",
+    "separate_main_lock_only_audit_asserted": false
+  },
+  "hosted_updater_intake": {
+    "dashboard_url": "https://github.com/edithatogo/closer-to-whom/issues/214",
+    "manifest": "tests/renovate/package.json",
+    "npm_manifest_count": 1,
+    "npm_dependency_count": 4,
+    "dependency_names": [
+      "renovate",
+      "node",
+      "tar",
+      "cacache"
+    ],
+    "bot_intake_timestamp_as_recorded_in_primary_receipt": "2026-12-20T00:51:26Z",
+    "existing_intake_comment": "https://github.com/edithatogo/closer-to-whom/issues/214#issuecomment-7877909421",
+    "exact_hosted_updater_execution_revision": null,
+    "qualification": "Actual bot-authored npm discovery after the main merge, as confirmed by the published receiving comment. The dashboard does not expose the exact updater execution revision. Advertised updates are not approved or received upgrades.",
+    "fresh_dashboard_body_read_in_this_reconstruction": false
+  },
+  "prior_full_receiving_record": {
+    "url": "https://github.com/edithatogo/closer-to-whom/pull/268#issuecomment-7877909032",
+    "receipt_sha256": "7c7a61a6fb041b7ba5cca655f687b35e70d314c1500a1a86f8a224242bbbe8bc",
+    "reported_scope": {
+      "verification_groups": 13,
+      "source_files": 105,
+      "artifacts": 11,
+      "members": 38
+    },
+    "raw_full_receipt_bytes_available_in_current_workspace": false,
+    "full_receipt_digest_recomputed_in_this_pass": false,
+    "status": "Previously published receiving observation; the larger evidence bundle was not recreated or reverified."
+  },
+  "boundaries": [
+    "No separate main lock-only audit is asserted; main's native audit is of its installed development-inclusive graph.",
+    "No raw job-log or artifact member digest is newly asserted from unavailable bytes.",
+    "No dependency update or dashboard checkbox was requested by this reconstruction.",
+    "A green OpenSSF Scorecard workflow is not a fresh independent public-score verification.",
+    "No new downstream Codecov processing, scientific replay, candidate adoption or publication is inferred.",
+    "PR #269 and the subsequent privacy producer/consumer follow-up have separate source identities and receiving requirements; this receipt qualifies only PR #268."
+  ]
+}
+
