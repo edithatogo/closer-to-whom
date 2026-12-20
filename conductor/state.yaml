@@ -42,6 +42,12 @@ current_method_followthrough:
   hosted_oracle_run: 50493941203
   hosted_oracle_artifact_id: 17312048836
   retained_candidate_qualification: ten_current_reports_source_bound_and_independently_verified
+  retained_candidate_read_only_verification: recovered_current_candidate_verified_without_regeneration
+  retained_candidate_verification_receipt: conductor/receipts/CTW-080g-retained-verification-2026-12-20.json
+  retained_candidate_original_analysis_revision: 70cea8b611714f142b24fe214857d71ddb7e3908
+  retained_candidate_verified_indexed_members: 54
+  retained_candidate_verified_consumed_input_bindings: 19
+  retained_candidate_full_parent_inventory_reverified: false
   native_validator: Renovate_45.43.6_Node_24.24.0_integrity_locked_with_guarded_Yarn_migration
   native_dependency_receipt: conductor/receipts/SEC-023-native-validator-repair-2026-12-19.json
   native_dependency_scope: development_only_private_validation_harness
@@ -61,9 +67,9 @@ verification_status:
   profile: quality_frontier_completed
   status: software_assurance_qualified_scientific_replay_held
   receipt: conductor/receipts/SEC-023-completion-2026-12-19.json
-  tests: 677
-  test_count_basis: actual_locked_make_check_pytest_success_after_reusable_workflow_integration
-  test_count_is_pass: true
+  tests: 699
+  test_count_basis: actual_locked_collection_after_retained_candidate_verifier
+  test_count_is_pass: false
   make_check: failed_missing_four_original_frozen_scientific_inputs_before_materialization
   native_application_coverage: passed
   hosted_receiving_checks: passed_for_recorded_implementation_revision

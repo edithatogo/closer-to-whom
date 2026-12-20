@@ -1,0 +1,269 @@
+{
+  "actual_read_only_verification": {
+    "analysis_source_revision": "70cea8b611714f142b24fe214857d71ddb7e3908",
+    "candidate_id": "CTW-080g-20261219",
+    "claim_boundary": "Read-only integrity and current-contract verification of a previously qualified candidate. This is not a new analysis, full parent-data revalidation, historical frozen-input replay, freeze adoption, publication, empirical qualification or operational recommendation.",
+    "cross_report_validation": {
+      "claim_boundary": "Scientific contract validation only; outputs remain aggregate policy simulations, not clinical or operational evidence.",
+      "configuration_count": 5,
+      "historical_recognition_qualifies_current_methods": false,
+      "method_contracts": {
+        "capacity_cost_accounting": "current_v1_1_distinct_reimbursement_and_incomplete_perspectives",
+        "source_bound_frontier": "current_v1_1_source_bound_partial_resource_frontier",
+        "treatment_product_constraints": "current_v1_1_source_product_constraints_not_course_estimates"
+      },
+      "report_names": [
+        "scenario_summary",
+        "optimisation_frontier",
+        "uncertainty_analysis",
+        "mcda_outputs",
+        "voi_outputs",
+        "distributional-equity",
+        "capacity-cost-perspective",
+        "resilience-sensitivity",
+        "optimisation-comparison"
+      ],
+      "report_sha256": {
+        "capacity-cost-perspective": "b13460b2720c28e6e40975d6e58d1b5ced52ac4072cae98f4af9da39c800f3fa",
+        "distributional-equity": "02ff219b92439ce11da4b8ec10e053e4ff1536ab1ccc158d755b7906c274ce2b",
+        "mcda_outputs": "cc4f689fdf3d417c36ffc0ff6e7f07709278d0097d470f59427602e51ddc2d61",
+        "optimisation-comparison": "570d48d9d1959e4557928d230a9c01dc5ea22d9e19722401c976071786cb9814",
+        "optimisation_frontier": "327079b49d06d9b43549b8fa786575a20f2a0d1ac5fd4a35f48e698e67c5c6fd",
+        "resilience-sensitivity": "4440b7053fb9bc03e980fbeb8de2ca21595e6eb8c4c03dfc777be5c73f6ade75",
+        "scenario_summary": "afbd7353a12c091a2e623422579628c989db4ada2c4f50f8080044a9789b1a9c",
+        "uncertainty_analysis": "98c2418988a9605f7169791794830c04af03f5c0fbb0377a4384f48f937d2d91",
+        "voi_outputs": "5e653724505e607448c8209fbb47467569ee6a051be8d660d9364bc72154109d"
+      },
+      "schema_version": "1.0.0",
+      "status": "passed",
+      "uncertainty_types": [
+        "deterministic_cost_scenario",
+        "spatial_structural",
+        "temporal_scenario"
+      ],
+      "validation_scope": "current_method_contracts"
+    },
+    "data_import_performed": false,
+    "embedded_parent_receipts_verified": {
+      "previous_scientific": "8e68a5d0bdb70d3d50edcefccf2aecc6d8a68ba5853fcf33c38dda4d2c9cf6ef",
+      "routing": "2631385ad2e5b0b2d00380b1e1dc5e4e37e04d6ac2e48f721cd06361e25248d7"
+    },
+    "full_parent_inventory_reverification": false,
+    "generators_executed": false,
+    "historical_scientific_replay_passed": false,
+    "imported_model_source_sha256": {
+      "src/closer_to_whom/__init__.py": "bc4f00750a0da30dce0524ae62d68d488eb731aa2478b17110e802f06478efbb",
+      "src/closer_to_whom/cost_ledgers.py": "7cd7253ae5de137d6eac9445c4546e0b6ad6231a48c206501ccf0555c9cad680",
+      "src/closer_to_whom/models.py": "432bec72b17489264a01a1f87eceb10f233d98a307c7fee93083869c6b89ce02",
+      "src/closer_to_whom/national_routes.py": "44c7b6ff9142485931ec88d09f9ea73480805157c52329af19c2fbc61f91137b",
+      "src/closer_to_whom/optimisation.py": "132e0f0022ee43654195f74e813021985fbe0117cded54ca729db1a6484b4077",
+      "src/closer_to_whom/policy_frontier.py": "e5e77842af035b806552ee6524d863fd9fc26087753ab6a5e67d986cf4cba828",
+      "src/closer_to_whom/product_constraints.py": "5a3f0168f683528c5904dd02734324a3af0a001f1d719c97f10a60b41d9898c2",
+      "src/closer_to_whom/types.py": "da17fc44bfdfa92283143d2318333ed035472494c9c147c6b9aa296df3449605"
+    },
+    "parent_verification_scope": "Embedded receipt identities, producer sources and consumed input lineage only; unused parent data members were not supplied or reverified.",
+    "previous_analysis_source_revision": "9ca7e77d6b20ee9bc6936ff28937b9076bf8d1ec",
+    "publication_performed": false,
+    "qualification_receipt_sha256": "62d5c21f987610a4cf722783bf8c364ca1530a60c56afcc4089b7cab7c0bd970",
+    "recorded_runtime_matched_except_executable_path": true,
+    "replacement_freeze_approved": false,
+    "routing_source_revision": "e9517c6b459a3630b7cbda59008bd97883994957",
+    "runtime": {
+      "PyYAML": "6.0.3",
+      "executable": "/workspace/scratch/2818d2f05a18/closer-to-whom/.venv/bin/python",
+      "implementation": "CPython",
+      "numpy": "2.5.1",
+      "polars": "1.42.1",
+      "pyarrow": "25.0.0",
+      "pydantic": "2.13.4",
+      "pydantic-core": "2.46.4",
+      "python": "3.14.11",
+      "python_family_pin": "3.14",
+      "scipy": "1.18.0"
+    },
+    "schema_version": "1.0.0",
+    "source_acquisition_performed": false,
+    "source_binding_validation": {
+      "core_inputs": {
+        "aggregate_demand": "b2a371f465dc66afa7f78aaebe68229230292e891106499fc32d7d9b1d51fe2c",
+        "baseline_osrm_routes": "bec11ec6c472b42e611606f941ca0ae8245399a9abc04cccfb283250b1f22ceb",
+        "candidate_facilities": "372339503d80aaf9d2caf982ee911d41c199f218286b23d1163a14516cb78c54",
+        "spatial_sensitivity_osrm_routes": "47a42fbff4cf2bfae0515f364b9bf07a8da3e90b16e56fad5f2243437aeec487",
+        "travel_cost_parameters": "eaf6b3c9bc0a5bd369c509727bc327ebefa6567e0a2622958bc5e83cc915560d"
+      },
+      "extension_inputs": {
+        "capacity-cost-perspective": {
+          "national_demand_cells_sha256": "22171f50d9cf631074dbdc9250964dc1d296539e9ea379508c967caeb49b8b8c",
+          "reimbursement_source_receipt_sha256": "05f7f9ed0197952903b27a944799360eae30e1799484939de2364b00a6cfcca0",
+          "scenario_summary_sha256": "afbd7353a12c091a2e623422579628c989db4ada2c4f50f8080044a9789b1a9c",
+          "travel_cost_parameters_sha256": "eaf6b3c9bc0a5bd369c509727bc327ebefa6567e0a2622958bc5e83cc915560d"
+        },
+        "distributional-equity": {
+          "demand_cells_sha256": "b2a371f465dc66afa7f78aaebe68229230292e891106499fc32d7d9b1d51fe2c",
+          "ethnicity_sha256": "a96eb1f9ea2f254356b4abf3060f6fa0076a5aa26f241a599ed808d42a9d8a4c",
+          "route_matrix_sha256": "bec11ec6c472b42e611606f941ca0ae8245399a9abc04cccfb283250b1f22ceb",
+          "vehicle_access_sha256": "f49583ca072df8ecd580e171b0c954d903dbad0fa1e80f9469d312115ee6a769"
+        },
+        "optimisation-comparison": {
+          "demand_cells_sha256": "b2a371f465dc66afa7f78aaebe68229230292e891106499fc32d7d9b1d51fe2c",
+          "route_matrix_sha256": "bec11ec6c472b42e611606f941ca0ae8245399a9abc04cccfb283250b1f22ceb",
+          "scenario_summary_sha256": "afbd7353a12c091a2e623422579628c989db4ada2c4f50f8080044a9789b1a9c",
+          "travel_cost_parameters_sha256": "eaf6b3c9bc0a5bd369c509727bc327ebefa6567e0a2622958bc5e83cc915560d"
+        },
+        "resilience-sensitivity": {
+          "national_demand_cells_sha256": "b2a371f465dc66afa7f78aaebe68229230292e891106499fc32d7d9b1d51fe2c",
+          "route_matrix_sha256": "bec11ec6c472b42e611606f941ca0ae8245399a9abc04cccfb283250b1f22ceb",
+          "scenario_summary_sha256": "afbd7353a12c091a2e623422579628c989db4ada2c4f50f8080044a9789b1a9c"
+        },
+        "treatment-delivery-scenarios": {
+          "assumptions_sha256": "ce8fa5ec333a88ec3b43662eeff91100dd674b97fd3f683cf957a27f0cde1f5b",
+          "clinical_product_evidence_sha256": "129aed618dd626d3c0cdcdc915d93760a22456e5a03ad45fb30149d017f57405",
+          "scenario_catalogue_sha256": "f0ed4d766d13ffab40fdda4bb10c7cfe4383cb3c993b311fe8fce43faac7d7df"
+        }
+      },
+      "source_bound_frontier_inputs": {
+        "aggregate_demand": "b2a371f465dc66afa7f78aaebe68229230292e891106499fc32d7d9b1d51fe2c",
+        "baseline_osrm_routes": "bec11ec6c472b42e611606f941ca0ae8245399a9abc04cccfb283250b1f22ceb",
+        "core_receipt": "1ec31e13f620689926849dcd49b35778d9f214e16c62721b1d81a7d13adba664",
+        "scenario_summary": "afbd7353a12c091a2e623422579628c989db4ada2c4f50f8080044a9789b1a9c",
+        "travel_cost_parameters": "eaf6b3c9bc0a5bd369c509727bc327ebefa6567e0a2622958bc5e83cc915560d"
+      },
+      "status": "passed"
+    },
+    "source_checkout_and_retained_inputs_unchanged": true,
+    "status": "retained_current_candidate_verified_without_regeneration",
+    "unindexed_members_preserved_not_scientifically_validated": [
+      "README.md"
+    ],
+    "verification_helper_sha256": {
+      "scripts/check_national_scientific_outputs.py": "f35b8f7ff894f3ab103f1ffeeb6b0c03806ecad34a92393b4a692229d318b1a8",
+      "scripts/qualify_retained_scientific_candidate.py": "f2676515b530f6e06ce68ac02d1fbf8d8b79a95f1badb389c340135b3c37b19f",
+      "scripts/replay_scientific_input_candidate.py": "20f44d0a887e8ae1a44943485244de325c4a788e594b55c3e5fbaef3ef0b257e"
+    },
+    "verified_at_utc": "2026-12-20T00:29:34.268877+00:00",
+    "verified_candidate_sidecars": 10,
+    "verified_consumed_input_bindings": 19,
+    "verified_current_bytes": 6870293,
+    "verified_current_members": 54,
+    "verified_native_reports": 10,
+    "verifier_script_sha256": "703e3f10141e5a94355cbd6f552a6712fcadf00894bbe789afbdb84010453cac"
+  },
+  "actual_read_only_verification_receipt_sha256": "38958a65aeee67dc6fbae0f31f73006d9dc578eee9f75176dd092e418ccb2387",
+  "authored_static_checks": {
+    "codespell_authored_files": "passed through locked offline uv entrypoint",
+    "git_diff_check": "passed",
+    "make_target_dry_run": "offline locked no-sync",
+    "ruff_check": "passed",
+    "ruff_format_check": "passed (6 files)"
+  },
+  "claim_boundary": "Integrity, provenance and current-contract verification of the already qualified saved candidate. No new analysis, scientific result, historical replay, full parent inventory validation, source acquisition, freeze adoption or publication.",
+  "decision": "DEC-049",
+  "focused_tests": {
+    "command": "python -m pytest -q --no-cov tests/unit/test_retained_candidate_qualification.py tests/unit/test_scientific_input_candidate_replay.py tests/unit/test_national_scientific_outputs.py",
+    "elapsed_seconds": 36.82,
+    "exit_code": 0,
+    "failed": 0,
+    "fixtures": "Synthetic transport bundles and pinned Git fixtures; real source binding and historical contract tests; synthetic native execution is deliberately stubbed",
+    "passed": 88,
+    "scope": "Existing replay/qualification tests plus verify-only transport, historical default parity, retained path binding, wrong/missing/mixed identity refusals, exact runtime and loaded source parity, protected metadata output"
+  },
+  "independent_review": {
+    "actual_verification_sha256": "99d5688c380f6555e9e8f7c8ecbe435e88017c201be7599630f1506507dbb05d",
+    "checks_passed": 12,
+    "execution_boundary": "Read-only Git subcommands; no observed network or protected-source writes. Failed initial external audit-harness cleanup and corrected review are retained separately.",
+    "receipt_sha256": "943bf662742217b8561938d68ddf2c439cc984a9d528dd6d6cf68afcf9390a6f",
+    "status": "passed_no_material_findings"
+  },
+  "known_candidate_archive_sha256": "f8bb5f03082a98917bbd41f9d9573a382cc0912b0225e1623fd0e059242a846a",
+  "known_qualification_receipt_sha256": "62d5c21f987610a4cf722783bf8c364ca1530a60c56afcc4089b7cab7c0bd970",
+  "local_integrated_tests": {
+    "cause": "unexplained; required ordinary hosted699-test run must succeed before merge",
+    "collected_tests": 699,
+    "full_suite_pass_claimed": false,
+    "log_sha256": "26ee607079609d06b988a3d30aa64ad91b11f2e5c631c966fb50c619d9d5e5bf",
+    "make_exit_code": 2,
+    "pytest_exit_code": 137,
+    "status": "process_terminated_before_completion"
+  },
+  "local_qualification_receipt_sha256": "a280d97ab7a2338b068c6f42dfc6059ecb155bdbd39ef79daf5394999dd24da9",
+  "make_check": {
+    "cause": "unexplained; no finding or proven resource cause inferred",
+    "exit_code": 2,
+    "follow_up": "Separate unit/contract attempt also terminated before completion; both local failures are retained. No full local integration pass is claimed.",
+    "log_sha256": "8d3426cb3abd7886ffe08a7aa7d9c8ac140cb916ba2d5580cded75d5e2bebaaa",
+    "passed_before_termination": [
+      "ruff",
+      "codespell",
+      "complexity",
+      "repository hygiene",
+      "mypy"
+    ],
+    "pyright_exit_code": 247,
+    "required_hosted_typecheck_retained": true,
+    "status": "failed_local_pyright_process_termination"
+  },
+  "remaining_limits": [
+    "No new analysis, generators, input import, acquisition, freeze adoption or publication",
+    "All54 current members reverified; full359/560 parent data inventories not reverified",
+    "Original four frozen Parquets remain unavailable; historical replay gate unchanged",
+    "No same-input numerical comparator or empirical treatment/capacity/cost completion in this patch",
+    "Root owns integration, full make check, protected CI and receiving metadata"
+  ],
+  "schema_version": "1.0.0",
+  "source_binding": {
+    "context": "The eight reviewed verifier files are byte-identical after integration; actual saved-candidate observations below retain their original execution context.",
+    "integration_parent": "9002822904d6feb995d7778e5fb2c42ed06048dd",
+    "integration_parent_tree": "71fb370dda5f271f0f82a03e1ed6afdefcc043a6",
+    "original_patch_base": "5e46a3484e55a2183bd5e2d9fd64755680ba34e6",
+    "patch": {
+      "bytes": 49700,
+      "path": "retained-candidate-verification.patch",
+      "sha256": "38a6c9e0962b36eccf5fb474491ce34c0a236e019d20a87050ccb61d0da83b88"
+    },
+    "received_base_tree_equals_reviewed_parent_tree": true,
+    "received_integration_base": "a2cb63f0ec7943a31bf8a560451690ec36822eec",
+    "source_files": [
+      {
+        "bytes": 8562,
+        "path": "Makefile",
+        "sha256": "ed812e5f0542bba045a62bd76ad1003056f53adc4a41c25e981b0ca99089b9ee"
+      },
+      {
+        "bytes": 11522,
+        "path": "docs/offline-candidate-qualification.md",
+        "sha256": "696513989bfae3fe196d2dc249d1e1a1e139b3ec3a8f15bee1771ce2c995ff88"
+      },
+      {
+        "bytes": 9988,
+        "path": "scripts/check_national_scientific_outputs.py",
+        "sha256": "f35b8f7ff894f3ab103f1ffeeb6b0c03806ecad34a92393b4a692229d318b1a8"
+      },
+      {
+        "bytes": 46438,
+        "path": "scripts/replay_scientific_input_candidate.py",
+        "sha256": "20f44d0a887e8ae1a44943485244de325c4a788e594b55c3e5fbaef3ef0b257e"
+      },
+      {
+        "bytes": 18170,
+        "path": "scripts/verify_retained_scientific_candidate.py",
+        "sha256": "703e3f10141e5a94355cbd6f552a6712fcadf00894bbe789afbdb84010453cac"
+      },
+      {
+        "bytes": 3074,
+        "path": "tests/unit/test_national_scientific_outputs.py",
+        "sha256": "34a9b31231bd1c59738feb1416189cb598bd4fbdae3c2c69258e16089bf75828"
+      },
+      {
+        "bytes": 29421,
+        "path": "tests/unit/test_retained_candidate_qualification.py",
+        "sha256": "4bd20f9b8ed088a43970145c69fb706d6f97be56159bc5eb2295f8947df6f958"
+      },
+      {
+        "bytes": 26734,
+        "path": "tests/unit/test_scientific_input_candidate_replay.py",
+        "sha256": "cff37b9fd3bbb36eb7553fcd6db36758a71b3aecf756efe66123747a399bfefb"
+      }
+    ]
+  },
+  "status": "read_only_candidate_locally_verified_implementation_receiving_pending"
+}
