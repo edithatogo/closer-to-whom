@@ -9,6 +9,7 @@ Generated from `assumptions/assumptions.yaml`; do not edit by hand.
 | C01 | early_iv_demo_administrations = 18. Demonstrates cumulative travel; publication value requires clinical source and review. | synthetic_fixture | discrete |  |
 | C02 | home_self_administration = excluded. Home scenarios are healthcare-professional administered. | hard_constraint | none |  |
 | C03 | initial_higher_risk_doses = hospital_capable_setting. Initial and clinically constrained administrations remain at eligible facilities. | hard_constraint | pathway_specific |  |
+| C04 | captured_product_constraints = separate_from_unestimated_full_course_resources. Captured per-administration and observation constraints retain their conditions and source identities; they do not establish a national treatment mix, full-course visits, setting time, capability, or patient/provider travel. Synthetic course profiles remain separate. | hard_constraint | pathway_specific |  |
 | D01 | principal_geography = SA2_SSGA23. SA2 under Stats NZ SSGA23 is frozen from the authenticated POPES_SUB_004 artifact for authorized local use; redistribution remains blocked pending licence adjudication. | frozen_public_input_artifact_only | spatial |  |
 | D02 | within_area_allocation = official_true_centroid_baseline. The official Stats NZ true-centroid layer provides the deterministic baseline; 31,599 positive-population SA1 centroids provide population-weighted sensitivity origins, with 49 SA2s retaining an explicit true-centroid fallback. | materialized_public_aggregate_with_spatial_sensitivity | spatial |  |
 | D03 | her2_positive_probability = 0.15. Te Aho reports approximately 15 percent HER2-positive nationally; subgroup differences remain structural scenarios and are not applied to SA2 cells. | captured_public_aggregate_estimate | structural_scenario |  |
@@ -29,10 +30,13 @@ Generated from `assumptions/assumptions.yaml`; do not edit by hand.
 | K03 | patient_time_value = 25. Primary reporting keeps time separate; monetisation is secondary. | illustrative | gamma |  |
 | K04 | nta_accommodation_cap = 140. Eligibility-dependent reimbursement cap, not observed accommodation expenditure. | source_backed_2024_reimbursement_cap | deterministic_scenario |  |
 | K05 | nta_friends_whanau_accommodation_rate = 35. Eligibility-dependent reimbursement rate, not observed accommodation expenditure. | source_backed_2024_reimbursement_rate | deterministic_scenario |  |
+| K06 | incomplete_cost_perspectives_and_transfers = explicit_unknown_totals_and_non_additive_views. Reimbursement is a signed transfer, not an additional resource cost. Financial expenses and resource valuations are alternative non-additive views. Missing components remain null; the available national vehicle scenario covers one return journey per expected course without a full-course visit multiplier. | hard_constraint | structural |  |
 | O01 | safety_constraints = non_compensatory. Clinical eligibility and safety cannot be traded against travel convenience. | hard_constraint | none |  |
 | O02 | uncapacitated_interpretation = potential_geography_and_implied_capacity. Results do not claim current operational feasibility. | hard_constraint | structural |  |
+| O03 | source_bound_candidate_frontier = access_worst_known_quintile_vehicle_resources_and_hypothetical_site_removal. Compare the declared candidate networks on the same keyed inputs, retaining all dominated alternatives and unknown deprivation. The resource dimension excludes unestimated facility, staffing, time and other transport costs. A dominating network is not a least-cost service design or an operational recommendation; one-site removals are undefined and excluded explicitly. | method | structural |  |
 | R01 | canonical_exchange = Arrow_Parquet. Language-neutral contracts enable Python, Rust, Julia, Mojo, and JAX components. | architecture | none |  |
 | R02 | healthpoint_payloads = fail_closed. Live payloads remain private unless redistribution and dashboard permissions are explicit. | hard_constraint | none |  |
+| R03 | independent_numerical_method_oracles = registered_synthetic_references_and_source_bound_receipts. Hand-calculated and independently enumerated references verify numerical methods and invalid-input rejection. Fixture, implementation, runtime and hosted receipt hashes retain the evidence. These checks do not substitute for the missing original frozen inputs or establish empirical uncertainty. | method | none |  |
 | T01 | publication_route_method = self_hosted_osrm_on_pinned_osm_pbf. The national road matrix uses a pinned OSM extract and loopback-only OSRM table client; public demo servers and straight-line distances are not release evidence. | implemented_pending_network_build_and_matrix | structural |  |
 | T02 | synthetic_road_circuity = 1.25. Offline software tests only; never a policy estimate. | synthetic_fixture | uniform |  |
 | T03 | synthetic_average_speed = 65. Offline software tests only. | synthetic_fixture | uniform |  |
@@ -40,4 +44,4 @@ Generated from `assumptions/assumptions.yaml`; do not edit by hand.
 | U02 | structural_uncertainty = reported_separately. Structural alternatives are not collapsed into false-precision intervals. | hard_constraint | none |  |
 | V01 | microdata_decision_rule = positive_ENBS_and_decision_relevance. Granular research is justified only when it may change a material decision or equity conclusion. | method | decision |  |
 
-Total assumptions: **35**.
+Total assumptions: **39**.

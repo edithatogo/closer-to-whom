@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0.0",
+  "manifest_id": "CTW-SCIENTIFIC-INPUTS-001",
+  "purpose": "Exact local restoration of the four frozen inputs consumed by make check",
+  "local_use_only": true,
+  "redistribution_allowed": false,
+  "authorization_receipt": "data/public/receipts/governance/user-scope-approval-2026-07-22.json",
+  "input_freeze": "data/public/input-freeze.yaml",
+  "claim_boundary": "File identity verification restores approved local aggregate evidence. It does not grant redistribution, refresh a source freeze, establish clinical eligibility, or validate operational service capability.",
+  "files": [
+    {
+      "name": "national-demand-cells.parquet",
+      "sha256": "e198e77eae3ec9d5d9afe94fd9c2bb829e2fc877aede36bc4a3101fb4a5e7785",
+      "recorded_rows": 2313,
+      "materialization_report": "reports/national-demand-cells.json",
+      "hash_evidence": [
+        {
+          "path": "reports/national-analysis/distributional-equity.json",
+          "keys": ["source_inputs", "demand_cells_sha256"]
+        },
+        {
+          "path": "reports/national-analysis/resilience-sensitivity.json",
+          "keys": ["source_inputs", "national_demand_cells_sha256"]
+        },
+        {
+          "path": "reports/national-analysis/optimisation-comparison.json",
+          "keys": ["source_inputs", "demand_cells_sha256"]
+        }
+      ]
+    },
+    {
+      "name": "route-matrix.parquet",
+      "sha256": "9dcb9cba37de8d2e7c332d8799daefb61a641fc5437e98e3416e95c21282190b",
+      "recorded_rows": 43947,
+      "materialization_report": "reports/routing-costs-flow.json",
+      "hash_evidence": [
+        {
+          "path": "reports/national-analysis/distributional-equity.json",
+          "keys": ["source_inputs", "route_matrix_sha256"]
+        },
+        {
+          "path": "reports/national-analysis/resilience-sensitivity.json",
+          "keys": ["source_inputs", "route_matrix_sha256"]
+        },
+        {
+          "path": "reports/national-analysis/optimisation-comparison.json",
+          "keys": ["source_inputs", "route_matrix_sha256"]
+        }
+      ]
+    },
+    {
+      "name": "sa2-ethnicity.parquet",
+      "sha256": "95388ad0ef9e44cb76ee75e22e4c62e546823fceab733841afe1b94d61cfd67f",
+      "recorded_rows": 13878,
+      "materialization_report": "reports/sa2-census-stratifiers.json",
+      "hash_evidence": [
+        {
+          "path": "reports/national-analysis/distributional-equity.json",
+          "keys": ["source_inputs", "ethnicity_sha256"]
+        }
+      ]
+    },
+    {
+      "name": "sa2-vehicle-access.parquet",
+      "sha256": "93dbc6b31dd919cc569e7fd55b01cb854aa0b0c3622717e15efa2dff28789b14",
+      "recorded_rows": 2313,
+      "materialization_report": "reports/sa2-census-stratifiers.json",
+      "hash_evidence": [
+        {
+          "path": "reports/national-analysis/distributional-equity.json",
+          "keys": ["source_inputs", "vehicle_access_sha256"]
+        }
+      ]
+    }
+  ]
+}

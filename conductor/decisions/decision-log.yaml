@@ -323,3 +323,252 @@ decisions:
       The owner confirmed the signing key and authorized a new public record only if no prior release
       existed. Zenodo and GitHub searches found no existing release; the signed tag, GitHub Release,
       Zenodo DOI, and independent recovery receipt now provide the required Option A evidence.
+  - id: DEC-036
+    date: 2026-12-19
+    status: accepted
+    decision: >-
+      Repair Scorecard publication through the existing grouped action update PR 260, enforce parsed
+      immutable workflow references before dependency auditing, retain raw JSON and SARIF evidence,
+      and fail permanent publication rejections using the Scorecard action's native control.
+      Keep calculation, GitHub SARIF ingestion, and public API acceptance distinct in receiving evidence.
+    rationale: >-
+      The 2026-12-18 run calculated 6.8 and uploaded SARIF, but four HTTP 400 publication attempts
+      rejected the previous CodeQL revision. A green job therefore did not establish publication.
+      The successor uses official verified CodeQL and Scorecard revisions. Named steps and reusable
+      jobs also escaped the old line-regex reference check. These bounded repairs preserve the
+      zero-reviewer sole-maintainer policy, existing protections, Codecov work, and scientific boundaries.
+  - id: DEC-037
+    date: 2026-12-19
+    status: accepted
+    decision: >-
+      Complete the warranted quality-frontier suites through PR 206, using deterministic synthetic
+      replay and a bounded native mutation cohort with a predeclared 80 percent genuine-kill floor.
+      Validate the sole-maintainer repository policy with source-bound, read-only observations.
+      Use short-lived OIDC only in the existing isolated Codecov publisher. Inherit the central
+      Renovate preset with explicit local merge/runtime controls and retain Dependabot until
+      receiving updater coverage is verified.
+    rationale: >-
+      The existing permutation invariant did not close mutation and stateful-retrieval gaps.
+      Public GitHub responses also hide settings that must not be assumed enabled, and most
+      immutable Action pins lacked the tracking comments Renovate requires. These repairs preserve
+      ordinary protected checks, zero mandatory human approvals, native coverage, and source rights.
+      Missing frozen scientific inputs remain explicit: restore only exact approved bytes through
+      the validated manifest, without replacing the freeze or treating fixture tests as science.
+  - id: DEC-038
+    date: 2026-12-19
+    status: accepted
+    decision: >-
+      Complete QA-010 against the verified pull-request and manual main-branch runs. Correct the
+      Python runtime restriction using the actual identities emitted by Renovate's native extractors,
+      and retain Dependabot until the corrected hosted intake is verified. Register frozen-input
+      recovery as CTW-080g and add current attribution and transformation notices to any new Stats NZ
+      API capture without changing historical source-rights records or frozen hashes.
+    rationale: >-
+      Hosted receiving restored all 105 Action references and Python/uv/Docker detection, but the
+      refreshed mise proposal exposed that a generic Python matcher omitted python/cpython and
+      actions/python-versions. Native extraction must drive this regression check. The original
+      scientific inputs were not recovered from accessible retained storage. Current Stats NZ API
+      Portal terms reviewed on 2026-12-19 permit attributed CC BY 4.0 captures; the existing exact
+      query and credential workflow can test recovery only after its new capture is separately
+      identified and compared with the frozen source. No new source vintage or release is approved.
+  - id: DEC-039
+    date: 2026-12-19
+    status: accepted
+    decision: >-
+      Retire duplicate Dependabot version updates after the corrected native extraction and actual
+      hosted Renovate intake qualified every declared ecosystem and runtime hold. Retain vulnerability
+      alerts, security scans, explicit protected merges and zero mandatory human approvals. Classify
+      defusedxml as a runtime requirement and exercise the real Stats NZ inventory command without
+      development dependencies before retrying the original population query.
+    rationale: >-
+      Dashboard 214 refreshed on received main de880ea59e46939c7b3e67c03165e7ac6ee97906 with
+      all 105 Action references and Python/uv/Docker coverage, no provider errors or Python 3.15
+      proposal, and Renovate closed proposal 229 unmerged. Source capture run 50473939981 fetched
+      successfully but failed before retention because the guarded XML parser was a dev-only
+      dependency. The repair changes no package versions or parser safeguards. Its synthetic smoke
+      test verifies runtime installation only; original scientific bytes and replay remain separately
+      held under CTW-080g and issue 116 until exact recovery succeeds.
+  - id: DEC-040
+    date: 2026-12-19
+    status: accepted
+    decision: >-
+      Verify population CSV and Parquet identities from the recorded latest SA2 capture before
+      either frozen reconstruction workflow consumes a new download. Verify the PBF SHA256,
+      size and MD5 against the existing road-network freeze before building its routing graph.
+      Check all four input byte identities before make check materializes reports, and validate
+      the cross-report scientific contract after generation as well as before it. Keep separately
+      identified candidate experiments outside the historical input and report acceptance path.
+    rationale: >-
+      The original-query capture on main succeeded but returned different bytes and a different
+      population subtotal for the same recorded 49-area subset. Shape-only checks could therefore
+      mislabel a current source as frozen. The repair preserves historical identities, model
+      parameters, source rights, and the scientific replay hold.
+  - id: DEC-041
+    date: 2026-12-19
+    status: accepted
+    decision: >-
+      Continue the requested recovery work with a separately identified candidate scientific
+      experiment on a standard free public GitHub runner. Bind the retained December population
+      artifact, dated December road-network extract, original pinned OSRM engine, captured
+      geography responses and both actual route matrices. Generate the complete demand and strata
+      inputs and all ten national reports in a detached worktree, validate their shared input
+      identities, and compare numeric, categorical and structural changes. Preserve the original
+      freeze and reports; retain completed input stages even if a later candidate step fails.
+    rationale: >-
+      The owner asked to continue after the original recovery failure was reported. Source
+      acquisition and isolated scientific evaluation are necessary to prepare a concrete
+      reconciliation. This experiment does not adopt a replacement freeze, publish new scientific
+      results, or declare that the historical results were reproduced.
+  - id: DEC-042
+    date: 2026-12-19
+    status: accepted
+    decision: >-
+      Repair the optimisation-comparison loader with explicit numeric indices on both matrix
+      axes and verify costs, weights and reported facility IDs against independent keyed-input
+      regressions. Reuse the verified retained December routing candidate through an explicit
+      producer-revision pin, preserving historical data, reports, assumptions and runtime files.
+      Permit the exact frozen NZDep workbook recovered from local cache as a verified local
+      transport, without inventing an HTTP retrieval or including the raw workbook in common
+      evidence. Keep source and analysis revisions distinct and protect all current tracked files.
+    rationale: >-
+      String-preserving replacements sorted index 10 before index 2 and could mislabel an exact
+      solution to a permuted problem. The separate candidate run completed both routing matrices
+      and census stratifiers but stopped at an NZDep HTTP 403 before national reports. The original
+      workbook survived locally with the exact frozen SHA256. Corrected same-input evaluation is
+      necessary before numerical qualification; software tests and cross-report status checks
+      alone cannot establish it. This is an implementation and transport correction under CTW-080g,
+      not a model-parameter change, historical replay, replacement-freeze adoption or publication.
+  - id: DEC-043
+    date: 2026-12-19
+    status: accepted
+    decision: >-
+      Complete the bounded scientific method contracts with a distinct reimbursement transfer
+      ledger, explicit incomplete cost perspectives, direct projection of the existing frozen
+      clinical product constraints, a four-dimension source-bound candidate frontier, and
+      registered independent numerical oracles. Reject incomplete joins, invalid weights and
+      ambiguous route identities. Retain exact historical reports through separately labelled
+      compatibility recognition; require the current contracts for every new candidate output.
+      Evaluate the already retained candidate offline at a new exact analysis revision, without
+      modifying or adopting the historical scientific freeze.
+    rationale: >-
+      Metadata-only reimbursement, synthetic course profiles, proxy frontier dimensions and
+      repeatability checks did not satisfy the remaining method-level acceptance criteria.
+      Known product constraints can be projected without inventing complete courses. Existing
+      routing and cost evidence can support a limited vehicle-resource frontier, but missing
+      facility, staffing, time, capability and reimbursement uptake cannot be assigned zeros.
+      Independent references exposed silent demand loss and weighted-summary defects. Changed
+      analysis assumptions and software require a separate, source-bound candidate qualification.
+  - id: DEC-044
+    date: 2026-12-19
+    status: accepted
+    decision: >-
+      Install the native Renovate validator from a committed npm lock with package integrity
+      hashes, disabled general install scripts, and an explicit native regex-engine rebuild
+      whose binary must match its packaged SHA256 before loading. Upgrade the validation-only
+      runtime to Renovate 45.43.6 and Node 24.24.0 while retaining the existing dependency-policy
+      regression tests and scientific Python lock. Exclude only the generated npm lockfile
+      from spelling checks; retain all dependency integrity and security checks.
+    rationale: >-
+      A version-only npm installation left validator dependencies mutable. The compatible
+      upgrade reduces the audit from fifteen affected package entries to three, but upstream
+      Renovate/Yarn/cache version constraints still hold tar, glob and minimatch below the
+      fixed major versions. Record that failed audit and its owning dependency tracker without
+      unsafe overrides, a false clean-audit claim, or a security-control exemption.
+  - id: DEC-045
+    date: 2026-12-19
+    status: accepted
+    decision: >-
+      Repair the validation-only npm graph through exact parent-scoped tar and cacache upgrades,
+      with a deterministic, source-hash-guarded migration of Yarn's archive reader to tar 8.
+      Use the upstream open migration as a source reference and route its packaged worker through
+      the existing official worker entrypoint so the old embedded parser is not executed.
+      Preserve entry filtering, path handling, modes and the existing worker dispatch contract.
+      Require actual direct, default-worker and async archive checks, actual Renovate cache
+      checks, native policy tests, an audit with no reported advisories and ordinary hosted
+      dependency review before receiving the repair. Track maintenance and removal with issue 214.
+    rationale: >-
+      Dependency review rejected the initial integrity-locked graph at source 70cea8b6.
+      A version-only tar override is incompatible with Yarn's event-based parser and would leave
+      its bundled worker on the old implementation. Upstream Yarn PR 7369, inspected at
+      b6d6a547186dc3800fd9ca9c39112202c632a148, contains the API migration but is open and unreleased.
+      The shipped worker entrypoint permits a narrow local adaptation without a new bundler.
+      The supported Node 24 validation runtime meets both fixed dependencies' engine requirements.
+      Future package changes must fail the source guards until reviewed; remove this adaptation
+      only after a supported upstream package fixes both archive paths and passes the same gates.
+      This does not modify hosted Renovate's updater, scientific dependencies or any security gate.
+  - id: DEC-046
+    date: 2026-12-19
+    status: accepted
+    decision: >-
+      Classify Renovate and its locked validation-only dependency graph as development
+      dependencies of the private tests/renovate harness. Explicitly include development
+      dependencies in native installation and audit. Add a lock-only audit of that complete
+      graph to the already required dependency-review job, without install scripts, so a
+      moderate-or-higher advisory continues to block merging. Preserve the existing runtime
+      dependency-review scope, AGPL denial, severity threshold, required checks and ruleset.
+    rationale: >-
+      Hosted source 353acace passed the ordinary native RE2 installation, all 21 native tests,
+      all scientific CI jobs and a zero-finding npm audit. Dependency review then rejected
+      Renovate and detect-tools because the test manifest incorrectly described them as runtime
+      dependencies. The exact pinned review action defaults to runtime scope before applying
+      both its licence and vulnerability checks. Built Python wheel and source-archive inspection
+      found no installed Node packages, and the application does not depend on this test harness.
+      Correct scope metadata does not alter the packages' licences or grant a licence exception.
+      The separate required full-graph audit preserves vulnerability coverage for the corrected
+      development scope. Installed versions, integrity values and scientific results stay unchanged.
+  - id: DEC-047
+    date: 2026-12-20
+    status: accepted
+    decision: >-
+      Qualify the exact pytest-gremlins 1.16.1 update on the existing locked Python 3.14
+      toolchain before advancing its inventory guard. Retain the proposed uv 0.13.16
+      container tool pin and all published hashes. Preserve the existing mutation targets,
+      operators, 80 percent genuine-kill floor, zero pardons, 100-mutant cap, 30-second
+      per-mutant timeout and five-minute pull-request budget. Keep future versions rejected.
+    rationale: >-
+      The existing guard correctly stopped PR257 before native controls ran. Official package
+      review, identical instrumentation on both declared targets, two deterministic replays,
+      both killed/surviving controls and all 39 genuine optimisation kills qualify this exact
+      update locally. Ordinary protected receiving checks must qualify the committed source
+      before integration; missing historical scientific inputs remain a separate explicit hold.
+  - id: DEC-048
+    date: 2026-12-20
+    status: accepted
+    decision: >-
+      Accept the pinned central merge-conflict reconciliation caller through GitHub's supported
+      reusable-job schema, preserving cache-mode none and read-only permissions. Require
+      executable-job timeouts in the called workflow rather than adding an unsupported caller
+      timeout. Retain immutable-reference validation, reject executable-only caller settings,
+      and track the central main branch through a truthful digest comment and native Renovate tests.
+      Give the npm manager exact discovery scope for its one tracked private validator manifest,
+      retaining every other inherited test, fixture and vendor exclusion. Verify actual native
+      file discovery before extraction and fail if the tracked manifest scope changes.
+    rationale: >-
+      PR268 failed because the local checker incorrectly treated a reusable caller as an
+      executable job and the immutable pin lacked its native tracking comment. The reviewed
+      pinned callee has a 12-minute timeout and rejects a mismatched standards revision. The
+      local native test qualifies all 112 references, including this caller, while a regression
+      binds its two revision fields. Ordinary hosted RE2 installation and protected receiving
+      remain required; the successful verified local binary transport is recorded separately.
+      Native discovery review also showed the inherited tests exclusion hid the validator manifest
+      from hosted intake, despite the extraction-only test passing. Exclude installed third-party
+      validator files from spelling so the authored-source gate also works after native setup.
+  - id: DEC-049
+    date: 2026-12-20
+    status: accepted
+    decision: >-
+      Support read-only verification of the previously qualified current-method candidate
+      recovered from retained storage. Require an independently known receipt hash, every indexed
+      member, report and sidecar, embedded parent identities and consumed-input lineage, the exact
+      clean original analysis source, matching imported model bytes, and the recorded locked runtime.
+      Reuse the current scientific contracts and source-binding validators through explicit paths.
+      Keep verification receipts outside protected scientific data and report trees.
+    rationale: >-
+      The saved current candidate is available, but the existing qualification command would
+      regenerate outputs and require the full parent bundles. Its known receipt can instead
+      qualify the retained bytes and current contracts without claiming another analysis run or
+      revalidating unused parent data. Actual verification and independent review matched all 54
+      indexed members, ten reports and sidecars, 19 consumed inputs, eight imported model modules
+      and the recorded runtime while preserving the original bytes. This infrastructure does not
+      recover the four historical inputs, change methods or assumptions, adopt a replacement freeze,
+      publish results or close the remaining empirical treatment, cost, capacity and frontier scope.

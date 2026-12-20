@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "repository": {
+    "full_name": "edithatogo/closer-to-whom",
+    "default_branch": "main",
+    "private": false,
+    "archived": false,
+    "allow_squash_merge": true,
+    "allow_merge_commit": false,
+    "allow_rebase_merge": false,
+    "delete_branch_on_merge": true
+  },
+  "ruleset": {
+    "id": 18829292,
+    "name": "main-high-assurance",
+    "target": "branch",
+    "source": "edithatogo/closer-to-whom",
+    "source_type": "Repository",
+    "enforcement": "active",
+    "bypass_actors": [],
+    "conditions": {
+      "ref_name": {
+        "include": ["refs/heads/main"],
+        "exclude": []
+      }
+    }
+  },
+  "rules": {
+    "deletion": {},
+    "non_fast_forward": {},
+    "pull_request": {
+      "required_approving_review_count": 0,
+      "dismiss_stale_reviews_on_push": true,
+      "required_reviewers": [],
+      "require_code_owner_review": false,
+      "require_last_push_approval": false,
+      "required_review_thread_resolution": true,
+      "require_extra_approval_for_unattributed_changes": true
+    },
+    "required_status_checks": {
+      "strict_required_status_checks_policy": true,
+      "do_not_enforce_on_create": false,
+      "required_status_checks": [
+        {"context": "CodeQL"},
+        {"context": "codeql"},
+        {"context": "contracts"},
+        {"context": "full"},
+        {"context": "python-audit"},
+        {"context": "review"},
+        {"context": "test-matrix (3.14)"}
+      ]
+    },
+    "code_scanning": {
+      "code_scanning_tools": [
+        {"tool": "CodeQL", "security_alerts_threshold": "all", "alerts_threshold": "all"}
+      ]
+    }
+  }
+}

@@ -18,14 +18,14 @@ jobs:
       matrix:
         python: ["3.14"]
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python }}
           cache: pip
-      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
       - name: Install project
@@ -36,17 +36,24 @@ jobs:
     timeout-minutes: 35
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.14"
           cache: pip
-      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
+      - name: Smoke test source inventory without dev dependencies
+        run: |
+          uv sync --locked --no-dev
+          uv run --locked --no-sync python scripts/inspect_stats_nz_structure.py \
+            tests/fixtures/stats-nz-structure.xml \
+            "$RUNNER_TEMP/stats-nz-structure-inventory.json"
+          test -s "$RUNNER_TEMP/stats-nz-structure-inventory.json"
       - run: uv sync --locked --all-extras
       - name: Local quality and governance contract
         run: |
@@ -59,8 +66,23 @@ jobs:
           uv run ruff check src tests scripts
           uv run mypy src
           uv run pyright src
+      - name: Show formatting differences after a failed check
+        if: failure()
+        run: uv run ruff format --diff src tests scripts
       - name: Test with coverage
         run: uv run pytest -q --cov=closer_to_whom --cov-report=xml --cov-report=term-missing --cov-fail-under=89
+      - name: Independent scientific method oracles
+        run: >-
+          uv run --locked --no-sync python -m scripts.check_scientific_oracles
+          --receipt "$RUNNER_TEMP/scientific-oracle-receipt.json"
+      - name: Retain source-bound oracle observations
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: scientific-oracles-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/scientific-oracle-receipt.json
+          if-no-files-found: error
+          retention-days: 90
       - name: Contracts and boundaries
         run: |
           uv run python scripts/check_contracts.py
@@ -72,8 +94,265 @@ jobs:
       - name: JAX differential
         run: uv run python scripts/jax_differential.py
       - name: Upload coverage
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: coverage
           path: coverage.xml
           if-no-files-found: error
+      - name: Bind the existing native measurement to the tested source
+        id: coverage_report
+        run: |
+          set -euo pipefail
+          uv run --locked --no-sync python -m coverage json \
+            -o "$RUNNER_TEMP/closer-native-coverage.json" --fail-under=89
+          uv run --locked --no-sync python scripts/prepare_codecov_report.py \
+            --native-json "$RUNNER_TEMP/closer-native-coverage.json" \
+            --expected-commit "$GITHUB_SHA" \
+            --run-id "$GITHUB_RUN_ID" \
+            --run-attempt "$GITHUB_RUN_ATTEMPT" \
+            --output "$RUNNER_TEMP/closer-codecov-export"
+      - name: Retain the exact publication report and receipt
+        id: coverage_artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: codecov-publication-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/closer-codecov-export/coverage.xml
+            ${{ runner.temp }}/closer-codecov-export/receipt.json
+          if-no-files-found: error
+          retention-days: 30
+    outputs:
+      coverage_artifact_id: ${{ steps.coverage_artifact.outputs.artifact-id }}
+      source_sha: ${{ steps.coverage_report.outputs.source_sha }}
+      source_tree: ${{ steps.coverage_report.outputs.source_tree }}
+      report_sha256: ${{ steps.coverage_report.outputs.report_sha256 }}
+      receipt_sha256: ${{ steps.coverage_report.outputs.receipt_sha256 }}
+
+  publish-codecov:
+    name: Publish validated Python coverage
+    needs: full
+    if: >-
+      github.repository == 'edithatogo/closer-to-whom' &&
+      ((github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+       (github.event_name == 'pull_request' &&
+        github.event.pull_request.head.repo.full_name == github.repository) ||
+       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Create separate artifact and empty network directories
+        id: coverage_paths
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/closer-codecov-artifact" "$RUNNER_TEMP/closer-codecov-network"
+          printf 'CODECOV_ARTIFACT_DIR=%s\n' "$RUNNER_TEMP/closer-codecov-artifact" >> "$GITHUB_ENV"
+          printf 'CODECOV_NETWORK_DIR=%s\n' "$RUNNER_TEMP/closer-codecov-network" >> "$GITHUB_ENV"
+      - name: Install the isolated data-verifier runtime
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14.11"
+      - name: Download the exact current-run publication artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.full.outputs.coverage_artifact_id }}
+          path: ${{ env.CODECOV_ARTIFACT_DIR }}
+          digest-mismatch: error
+      - name: Verify the source-bound data artifact without repository code
+        id: verify_coverage
+        env:
+          EXPECTED_SOURCE_SHA: ${{ needs.full.outputs.source_sha }}
+          EXPECTED_CONTEXT_SHA: ${{ github.sha }}
+          EXPECTED_SOURCE_TREE: ${{ needs.full.outputs.source_tree }}
+          EXPECTED_REPORT_SHA256: ${{ needs.full.outputs.report_sha256 }}
+          EXPECTED_RECEIPT_SHA256: ${{ needs.full.outputs.receipt_sha256 }}
+          EXPECTED_RUN_ID: ${{ github.run_id }}
+          EXPECTED_RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          python -I - <<'PY'
+          import hashlib
+          import json
+          import math
+          import os
+          import re
+          from pathlib import Path, PurePosixPath
+          from xml.etree import ElementTree
+
+          def require(value):
+              if not value:
+                  raise ValueError("invalid source-bound coverage artifact")
+
+          def pairs(items):
+              result = {}
+              for key, value in items:
+                  require(key not in result)
+                  result[key] = value
+              return result
+
+          def integer(value):
+              require(type(value) is int and 0 <= value <= 2**63 - 1)
+              return value
+
+          def hex_value(value, length):
+              require(isinstance(value, str) and re.fullmatch(r"[0-9a-f]{" + str(length) + r"}", value))
+
+          require(os.environ["EXPECTED_SOURCE_SHA"] == os.environ["EXPECTED_CONTEXT_SHA"])
+          artifact = Path(os.environ["CODECOV_ARTIFACT_DIR"])
+          network = Path(os.environ["CODECOV_NETWORK_DIR"])
+          require(artifact.is_dir() and not artifact.is_symlink())
+          require(network.is_dir() and not network.is_symlink() and not list(network.iterdir()))
+          require(artifact.resolve() != network.resolve())
+          require({item.name for item in artifact.iterdir()} == {"coverage.xml", "receipt.json"})
+          data = {}
+          for name, limit, expected in (
+              ("coverage.xml", 32 * 1024 * 1024, "EXPECTED_REPORT_SHA256"),
+              ("receipt.json", 1024 * 1024, "EXPECTED_RECEIPT_SHA256"),
+          ):
+              path = artifact / name
+              require(path.is_file() and not path.is_symlink() and 0 < path.stat().st_size <= limit)
+              raw = path.read_bytes()
+              hex_value(os.environ[expected], 64)
+              require(hashlib.sha256(raw).hexdigest() == os.environ[expected])
+              data[name] = raw
+          receipt = json.loads(data["receipt.json"], object_pairs_hook=pairs)
+          require(type(receipt) is dict and set(receipt) == {
+              "schema_version", "measurement", "source_sha", "source_tree", "run_id",
+              "run_attempt", "coverage_version", "configuration", "lock", "database_sha256",
+              "native_json_sha256", "native_xml_sha256", "report", "totals", "source_files",
+              "excluded_source_files",
+          })
+          require(type(receipt["schema_version"]) is int and receipt["schema_version"] == 1)
+          require(receipt["measurement"] == "native_closer_to_whom_python_branch_coverage")
+          require(receipt["coverage_version"] == "7.15.1")
+          for key, expected in (("source_sha", "EXPECTED_SOURCE_SHA"), ("source_tree", "EXPECTED_SOURCE_TREE")):
+              hex_value(receipt[key], 40)
+              require(receipt[key] == os.environ[expected])
+          for key, expected in (("run_id", "EXPECTED_RUN_ID"), ("run_attempt", "EXPECTED_RUN_ATTEMPT")):
+              require(isinstance(receipt[key], str) and re.fullmatch(r"[1-9][0-9]*", receipt[key]))
+              require(receipt[key] == os.environ[expected])
+          for key in ("configuration", "lock"):
+              require(type(receipt[key]) is dict and set(receipt[key]) == {"git_blob_sha", "sha256"})
+              hex_value(receipt[key]["git_blob_sha"], 40)
+              hex_value(receipt[key]["sha256"], 64)
+          for key in ("database_sha256", "native_json_sha256", "native_xml_sha256"):
+              hex_value(receipt[key], 64)
+          require(receipt["report"] == {
+              "file": "coverage.xml", "sha256": os.environ["EXPECTED_REPORT_SHA256"],
+              "bytes": len(data["coverage.xml"]),
+          })
+          require(type(receipt["source_files"]) is list and 0 < len(receipt["source_files"]) <= 20000)
+          sources = {}
+          for item in receipt["source_files"]:
+              require(type(item) is dict and set(item) == {"path", "git_blob_sha", "sha256", "source_lines", "executable_lines"})
+              name = item["path"]
+              require(isinstance(name, str) and name.startswith("src/closer_to_whom/") and name.endswith(".py"))
+              path = PurePosixPath(name)
+              require(not path.is_absolute() and ".." not in path.parts and str(path) == name and "\\" not in name and ":" not in name)
+              require(name not in sources)
+              hex_value(item["git_blob_sha"], 40)
+              hex_value(item["sha256"], 64)
+              require(integer(item["executable_lines"]) <= integer(item["source_lines"]))
+              sources[name] = item
+          excluded = receipt["excluded_source_files"]
+          require(type(excluded) is list and len(excluded) == 1)
+          item = excluded[0]
+          require(type(item) is dict and set(item) == {"path", "git_blob_sha", "sha256", "source_lines"})
+          require(item["path"] == "src/closer_to_whom/dashboard/app.py" and item["path"] not in sources)
+          hex_value(item["git_blob_sha"], 40)
+          hex_value(item["sha256"], 64)
+          integer(item["source_lines"])
+          raw = data["coverage.xml"]
+          require(b"<!DOCTYPE" not in raw.upper() and b"<!ENTITY" not in raw.upper())
+          header = b"<?xml version='1.0' encoding='utf-8'?>\n"
+          require(raw.startswith(header) and b"<?" not in raw[len(header):] and b"<!--" not in raw)
+          root = ElementTree.fromstring(raw)
+          require(root.tag == "coverage" and root.get("version") == "7.15.1")
+          require(set(root.attrib) == {"version", "complexity", "lines-valid", "lines-covered", "branches-valid", "branches-covered", "line-rate", "branch-rate"})
+          require(root.get("complexity") == "0")
+          require([item.tag for item in root] == ["sources", "packages"])
+          source_container, package_container = root
+          require(not source_container.attrib and not package_container.attrib)
+          require([item.tag for item in source_container] == ["source"])
+          source = source_container[0]
+          require(source.text == "." and not source.attrib and not len(source))
+          require([item.tag for item in package_container] == ["package"])
+          package = package_container[0]
+          require(package.attrib == {"name": "closer_to_whom"})
+          require([item.tag for item in package] == ["classes"] and not package[0].attrib)
+          classes = package[0]
+          for node in root.iter():
+              require(node.text is None or node.text.isspace() or (node is source and node.text == "."))
+              require(node.tail is None or node.tail.isspace())
+          totals = {key: 0 for key in ("files", "num_statements", "covered_lines", "num_branches", "covered_branches")}
+          seen = set()
+          for node in classes:
+              require(node.tag == "class" and set(node.attrib) == {"name", "filename", "complexity"})
+              require(node.get("complexity") == "0")
+              name = node.get("filename")
+              require(name in sources and name not in seen and node.get("name") == name)
+              seen.add(name)
+              require([item.tag for item in node] == ["lines"] and not node[0].attrib)
+              numbers = set()
+              for line in node.find("lines"):
+                  require(line.tag == "line" and not len(line))
+                  require(re.fullmatch(r"[1-9][0-9]*", line.get("number", "")))
+                  number = int(line.get("number"))
+                  require(number not in numbers and number <= sources[name]["source_lines"])
+                  numbers.add(number)
+                  require(line.get("hits") in {"0", "1"})
+                  totals["num_statements"] += 1
+                  totals["covered_lines"] += int(line.get("hits"))
+                  if line.get("branch") is not None:
+                      require(set(line.attrib) == {"number", "hits", "branch", "condition-coverage"} and line.get("branch") == "true")
+                      match = re.fullmatch(r"([0-9]+)% \(([0-9]+)/([1-9][0-9]*)\)", line.get("condition-coverage", ""))
+                      require(match is not None)
+                      percent, hit, total = map(int, match.groups())
+                      require(0 <= hit <= total and percent == 100 * hit // total)
+                      require(hit == 0 or line.get("hits") == "1")
+                      totals["num_branches"] += total
+                      totals["covered_branches"] += hit
+                  else:
+                      require(set(line.attrib) == {"number", "hits"})
+              require(len(numbers) == sources[name]["executable_lines"])
+              totals["files"] += 1
+          require(seen == sources.keys())
+          recorded = receipt["totals"]
+          require(type(recorded) is dict and set(recorded) == {
+              "files", "num_statements", "covered_lines", "missing_lines", "excluded_lines",
+              "num_branches", "covered_branches", "missing_branches",
+          })
+          for key, value in recorded.items():
+              integer(value)
+          for key, value in totals.items():
+              require(recorded[key] == value)
+          require(recorded["missing_lines"] == totals["num_statements"] - totals["covered_lines"])
+          require(recorded["missing_branches"] == totals["num_branches"] - totals["covered_branches"])
+          require(totals["num_statements"] > 0 and totals["covered_lines"] > 0 and totals["num_branches"] > 0)
+          for attribute, key in (("lines-valid", "num_statements"), ("lines-covered", "covered_lines"), ("branches-valid", "num_branches"), ("branches-covered", "covered_branches")):
+              require(root.get(attribute) == str(totals[key]))
+          for attribute, hit, count in (("line-rate", "covered_lines", "num_statements"), ("branch-rate", "covered_branches", "num_branches")):
+              rate = float(root.get(attribute, "nan"))
+              require(math.isfinite(rate) and math.isclose(rate, totals[hit] / totals[count], rel_tol=1e-12))
+          print(json.dumps({"source_sha": receipt["source_sha"], "totals": totals}))
+          PY
+      - name: Publish the verified report using short-lived OIDC
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          version: v11.3.2
+          use_oidc: true
+          files: ${{ env.CODECOV_ARTIFACT_DIR }}/coverage.xml
+          working-directory: ${{ env.CODECOV_NETWORK_DIR }}
+          root_dir: ${{ env.CODECOV_NETWORK_DIR }}
+          disable_search: true
+          disable_file_fixes: true
+          plugins: noop
+          disable_safe_directory: true
+          disable_telem: true
+          cleanup: true
+          fail_ci_if_error: true
+          slug: edithatogo/closer-to-whom
+          override_commit: ${{ needs.full.outputs.source_sha }}
+          override_branch: ${{ github.head_ref || github.ref_name }}
+          override_pr: ${{ github.event.pull_request.number || '' }}

@@ -48,3 +48,20 @@ Prefer adapters and thin compatibility layers. Reusable functionality that belon
 ## Generated files
 
 Files marked with `GENERATED — DO NOT EDIT` must be regenerated through the documented command. CI checks drift.
+
+## Repository controls and recovery
+
+The reviewed settings contract is `.github/repository-controls.json`; the operating
+procedure is `docs/operations/repository-controls.md`. Run `make repository-controls`
+to retain read-only settings evidence. Missing API fields remain unverified, and a
+recent complete observation from the existing authorised connector can be replayed
+with `SNAPSHOT=/path/to/observation.json`.
+
+Keep zero mandatory approving reviews, no Code Owner or last-push approval, strict
+required checks, resolved review threads, and force-push/deletion protection. Use an
+ordinary fixing pull request for recovery. Do not widen token permissions or weaken
+the ruleset to turn an unavailable observation or failed check into a pass.
+
+`make scientific-inputs` identifies the exact frozen data required by the existing
+scientific materialisation checks. Restore only verified original inputs through
+the documented restore command; synthetic fixtures do not satisfy those gates.

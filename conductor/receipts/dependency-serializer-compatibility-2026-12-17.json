@@ -1,0 +1,130 @@
+{
+  "source_head": "67a83f534ac3cd5ace92e68f4bd4bc56a00b7d6d",
+  "baseline_encoder": "orjson 3.11.9, OPT_SORT_KEYS",
+  "candidate_encoder": "pydantic-core 2.46.4 to_json, recursively sorted JSON, ISO dates, nonfinite floats null",
+  "comparison_interpreter": "CPython 3.12.16",
+  "project_validation_interpreter": "3.14.11",
+  "fixtures": [
+    {
+      "name": "primitives",
+      "bytes": 65,
+      "sha256": "f4537cc7e6bfde512fe8a17179f5564d9dd2e10bf410406a045b9e0e859131ae",
+      "byte_equal": true
+    },
+    {
+      "name": "finite-floats",
+      "bytes": 134,
+      "sha256": "d0897308b8ca5d5b8c5753fee7bfac9e1fe970a5be028c6e1d44f064c43097dd",
+      "byte_equal": true
+    },
+    {
+      "name": "nonfinite-floats",
+      "bytes": 16,
+      "sha256": "fe44a8cccd89edae70b54c5e58399979bd7d8b12643a8396ad62d089a781b692",
+      "byte_equal": true
+    },
+    {
+      "name": "dates",
+      "bytes": 99,
+      "sha256": "63583a610122468b5e50162edc106ab0262bc056d603140707bdb66bbf65ef93",
+      "byte_equal": true
+    },
+    {
+      "name": "unicode",
+      "bytes": 57,
+      "sha256": "cb371d17ccfc6bde63d16033ff8dc656479588536a27dd79e5672b94693ca3f1",
+      "byte_equal": true
+    },
+    {
+      "name": "assumptions/assumptions.yaml",
+      "bytes": 12630,
+      "sha256": "994d4cdd6b3e7727ddcfd0942e9532620abb5263732740dc104624c2eee9801d",
+      "byte_equal": true
+    },
+    {
+      "name": "assumptions/distributions.yaml",
+      "bytes": 1074,
+      "sha256": "0685fd07fb0284c94065fc1d6a8cca63a5962dafed99740e7df1aee83f675315",
+      "byte_equal": true
+    },
+    {
+      "name": "assumptions/mcda-profiles.yaml",
+      "bytes": 1136,
+      "sha256": "64d8464c1c88c2da380e462f76a61d1ac34c16762242986dc2dbf5301e77b957",
+      "byte_equal": true
+    },
+    {
+      "name": "assumptions/performance-budgets.yaml",
+      "bytes": 471,
+      "sha256": "a890d3cfce9a08dc9a64213be7765c722e3104d3f681dff2e28e97e82f4f2155",
+      "byte_equal": true
+    },
+    {
+      "name": "assumptions/research-designs.yaml",
+      "bytes": 1156,
+      "sha256": "994f1310cb8bd86ab3a9eec22650a920e9f797683d8723fa22ce613fffa87d3f",
+      "byte_equal": true
+    },
+    {
+      "name": "all-assumptions-fingerprint",
+      "bytes": 16740,
+      "sha256": "809a228d3329de6b56309d4c940a5fdc18e53e6b3973dc90e67b0acbafdb5c55",
+      "byte_equal": true
+    },
+    {
+      "name": "20000-random-floats",
+      "bytes": 468543,
+      "sha256": "bfab4b721804f11e00c67544d8e54acf984c303bb2049c6a0074963b6f8f05fe",
+      "byte_equal": true
+    }
+  ],
+  "assumption_sources": [
+    {
+      "path": "assumptions/assumptions.yaml",
+      "sha256": "d454975d00a6d2d379becb6bc9ef6f7cd66cfb0e784ed4f224799bcb933e7e08"
+    },
+    {
+      "path": "assumptions/distributions.yaml",
+      "sha256": "5def5a1dccaf8498fe7be0153b078e85de5e214894f361263bdbbb152e55a8fe"
+    },
+    {
+      "path": "assumptions/mcda-profiles.yaml",
+      "sha256": "fa22e7c90be0fa93546fadde3d0c529b906937fd4357acb5f8c452ba33717765"
+    },
+    {
+      "path": "assumptions/performance-budgets.yaml",
+      "sha256": "e4a2f1d82035d2142b6d75c9e25900b9386c90d69c32d15aa746d6845d0b0c8b"
+    },
+    {
+      "path": "assumptions/research-designs.yaml",
+      "sha256": "be6c349531acc055a2f8a0784fcbf104702632104dfc99b653933f8a64b256bd"
+    }
+  ],
+  "lock_sha256": "65d19e976efa7dcf9638cf03fab9b7368394749811eafd9d90e99217950f9dca",
+  "audit": {
+    "known_vulnerabilities": 0,
+    "installed_records": 143,
+    "local_project_not_on_pypi": "closer-to-whom 0.2.0"
+  },
+  "limits": [
+    "JSON-compatible values and YAML dates; no general orjson API compatibility claim",
+    "Engineering fingerprint compatibility only; no scientific or clinical acceptance",
+    "Current-head hosted gates and receiving-main validation remain required"
+  ],
+  "native_tests": {
+    "collected": 183,
+    "passed": 183,
+    "coverage_percent": 89.58,
+    "required_coverage_percent": 89,
+    "thread_limits": {
+      "POLARS_MAX_THREADS": 2,
+      "OPENBLAS_NUM_THREADS": 1,
+      "OMP_NUM_THREADS": 1
+    }
+  },
+  "native_check_limits": [
+    "make check: Pyright process terminated with exit 247; explicit 256 MB heap attempt exhausted its heap; hosted typecheck remains required",
+    "Separate remaining targets passed 183 tests and early contracts, then required unavailable frozen national-demand-cells.parquet; no source or scientific receipt was substituted",
+    "A parallel direct-core coverage attempt exited 137; the isolated rerun passed with bounded numerical-library threads"
+  ]
+}

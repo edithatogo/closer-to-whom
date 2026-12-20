@@ -1,0 +1,400 @@
+{
+  "schema_version": "1.0.0",
+  "receipt_id": "SEC-023-native-validator-repair-2026-12-19",
+  "observed_at_utc": "2026-12-19T14:13:29.248946+00:00",
+  "status": "locally_verified_pending_exact_committed_hosted_receiving",
+  "scope": "Validator-only parent-scoped dependency repair with an explicit locally maintained Yarn archive and worker migration. No dependency-review exemption or advisory waiver.",
+  "source_binding": {
+    "kind": "uncommitted_working_tree_delta",
+    "base_revision": "70cea8b611714f142b24fe214857d71ddb7e3908",
+    "final_committed_revision": null,
+    "final_commit_and_hosted_job_binding_required": true,
+    "files_sha256": {
+      ".github/workflows/renovate-validation.yml": "86c5827e1aba1ab59d3ebcda22bc82cfd2ef18063095a23d541239e452bd8788",
+      "docs/operations/dependency-management.md": "6554c08ea334d0d520732f96d888558d237a29e6f8181fdba14b9a83fd9883c5",
+      "tests/renovate/fixtures/cacache-20.json": "05d024028a65ebff86c1cca82081c4bd3d5087b593ba93734a8578dfd5e0b0e8",
+      "tests/renovate/fixtures/ordinary-archive.json": "1ff8285d2f477a65d92b4221b8e350cb97182efbdb0cf97933042dd0cec92fd2",
+      "tests/renovate/migrate-native-dependencies.mjs": "6e8f71774ec978073673992469a0f898b6c2f02f05a5a28b457cbea9d310a6ea",
+      "tests/renovate/package-lock.json": "e5bc4c1b5e8f623df067c3ed1e44c7c67a2eb19da6701c450ecbabcb1f3aa733",
+      "tests/renovate/package.json": "895844543509642d29c87ded578f8ab56681e82b09cecedb123b93714bee140d",
+      "tests/renovate/test-compatibility.mjs": "17303d1ff0d7e627f8343abaa0622bdc32fae1950a784931b86e0617cdca6278",
+      "tests/renovate/test-migration.mjs": "101859fee66a8562b5c4edbf70408174be274277bc6e586422f0a275e9361e57",
+      "tests/renovate/test-policy.mjs": "455b88e4ef16c88c7d48430895d36ee7f175773f11fe80cc5eb60f562452b7ff",
+      "tests/renovate/yarn-tar8-migration.json": "1f4c0ed514b33e5eed0db55d478dbab610ea6f2535778e7f0ed1c4f7b6f5357c",
+      "tests/unit/test_dependency_policy.py": "3c6366ce3421e48ed9addc91fb89e9ef30ee4d15ef5b879b826a3f11fd0fb903"
+    },
+    "unchanged_native_binary_guard_sha256": "0241ec066c146d94d9cce18be071f342a3540608531c33d75ebf3acf689367db",
+    "delta_patch_sha256": "50511d0aa8ebb62f5656d729438993b710f8797dc4a1e255c9e845aa379f305a"
+  },
+  "runtime": {
+    "node": "v24.24.0",
+    "npm": "11.21.3",
+    "python_validation": "Python 3.14.11",
+    "installed_versions": {
+      "renovate": "45.43.6",
+      "yarn_core": "4.9.3",
+      "tar": "8.1.10",
+      "cacache": "21.0.2"
+    },
+    "re2": "1.27.2"
+  },
+  "locked_graph": {
+    "package_count": 582,
+    "integrity_algorithm": "sha512",
+    "repaired_paths": {
+      "@yarnpkg/core@4.9.3 -> tar": "8.1.10",
+      "renovate@45.43.6 -> cacache": "21.0.2",
+      "cacache -> glob": "14.0.9",
+      "glob -> minimatch": "11.0.12"
+    },
+    "audit_command": [
+      "npm",
+      "audit",
+      "--audit-level=moderate",
+      "--json"
+    ],
+    "audit_exit_code": 0,
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    }
+  },
+  "local_qualification": {
+    "clean_npm_ci_exit_code": 0,
+    "migration_tests_passed": 6,
+    "exact_repeat_idempotence": true,
+    "strict_configuration_validator_exit_code": 0,
+    "native_policy_tests_passed": 8,
+    "immutable_action_refs_observed": 110,
+    "qualified_python_series": "3.14",
+    "qualified_rust_channel": "stable",
+    "compatibility_tests_passed": 7,
+    "actual_archive_modes_passed": 6,
+    "actual_cache_checks_passed": 10,
+    "focused_python_tests_passed": 19,
+    "focused_python_subtests_passed": 35,
+    "ruff_check": "passed",
+    "ruff_format_check": "passed",
+    "authored_file_codespell": "passed_existing_lockfile_exclusion_only",
+    "workflow_structure": "passed",
+    "workflow_action_pins": "passed",
+    "secret_scan": "passed",
+    "machine_readability": "passed",
+    "repository_hygiene": "passed",
+    "git_diff_check": "passed"
+  },
+  "local_native_binary_transport": {
+    "ordinary_rebuild_exit_code": 0,
+    "ordinary_rebuild_hash_guard_exit_code": 1,
+    "ordinary_rebuild_result": "Local transport fell back to a different compiled binary; unchanged guard rejected it. This attempt remains failed.",
+    "subsequent_transport": "Previously obtained official RE2 1.27.2 linux-x64-137 artifact, decompressed and checked against exact hash in the SHA512-locked npm metadata before writing.",
+    "verified_binary_sha256": "f0a8150feb4e27fd70383d862f454fcf3ac1d64506773f4cecfce396e0391c85",
+    "subsequent_hash_guard_exit_code": 0,
+    "required_hosted_receiving": "The next exact committed public Ubuntu native workflow must pass ordinary npm rebuild re2 and the unchanged guard before merge."
+  },
+  "test_harness_evidence": {
+    "isolated_node_test_exit_code": 1,
+    "cause": "Node test process isolation injects execArgv flags that the unchanged Yarn WorkerPool forwards and workers reject.",
+    "retained_failed_receipt_status": "failed_or_incomplete",
+    "qualified_invocation": [
+      "node",
+      "tests/renovate/test-compatibility.mjs"
+    ],
+    "direct_invocation_test_api": "node:test",
+    "deliberate_benign_failed_assertion_exit_code": 1,
+    "default_worker_paths_exercised": true
+  },
+  "upstream_and_maintenance": {
+    "reference": {
+      "issue": "https://github.com/yarnpkg/berry/issues/7364",
+      "pull_request": "https://github.com/yarnpkg/berry/pull/7369",
+      "revision": "b6d6a547186dc3800fd9ca9c39112202c632a148",
+      "status_at_review": "open_unmerged_contributor_proposal",
+      "source": "https://github.com/yarnpkg/berry/blob/b6d6a547186dc3800fd9ca9c39112202c632a148/packages/yarnpkg-core/sources/tgzUtils.ts"
+    },
+    "local_worker_change": "Replace the published Brotli worker bundle with the unchanged official Worker.js entry point, resolving its absolute path at runtime. Both worker and async conversion use the migrated archive adapter.",
+    "preserved_behavior": "Yarn archive filtering, path mapping, permission normalization and timestamps remain unchanged. The adapter follows tar8 default parsing policy; qualification uses benign supported archives.",
+    "removal_condition": "Remove the Yarn override and two-file migration together only when a released upstream Yarn archive adapter and published worker both use a supported fixed tar API and all compatibility/native tests plus npm audit pass. Remove the cacache override when Renovate itself requires a fixed compatible cache dependency chain.",
+    "locally_patched_yarn": true,
+    "migration_files": [
+      {
+        "path": "lib/tgzUtils.js",
+        "upstream_sha256": "39721ac62f84d768486d5442bd96aac0e2b60d709a14b049a7d5f880a1243deb",
+        "patched_sha256": "3fe1dd03f1cff922e35832c24fabd5c8f4ffac1980b0d3552d8d27745e0005b0"
+      },
+      {
+        "path": "lib/worker-zip/index.js",
+        "upstream_sha256": "3495e1cbc70687b44c9c40dd77f92c0f9c8786d476dedb1a9029b3cf473f6f67",
+        "patched_sha256": "0cf21deb9b33803a559142ef9ced861ced3d990b4d2901c1f5cfaf1be4597c81"
+      }
+    ],
+    "unchanged_worker_contract_files": {
+      "lib/worker-zip/Worker.js": "d0fd1861b3670525fe667a7e901d1ffe3a02f62d9ceddbe0e1471a363386ce43",
+      "lib/TaskPool.js": "a2586bda3bd78633c3038b06ed7b3b87eec60e016e690ef458e4e2f2594c047b"
+    }
+  },
+  "independent_review": {
+    "reviewer": "/root/reimbursement_ledger",
+    "status": "passed_bounded_compatibility_review",
+    "receipt_sha256": "e7899b4c6add6d016e8da12d8c2514949c5967f33390176fb4bcb82d4e65ece1",
+    "primary_source_snapshots_sha256": "64308d440e6ff393a3c2336d9c50805cee3c21d5d4af9bfb4196f48f56705e4d",
+    "outcomes": {
+      "archive_snapshots_matching_original": 6,
+      "reader_cleanup_cases": 4,
+      "actual_cache_consumer_checks": 10,
+      "guard_observations": 4,
+      "guarded_package_files": 4
+    },
+    "qualification_limits": [
+      "Ordinary supported tar/tgz archive fixtures and actual installed cache APIs; not all possible archive formats or damaged-input behavior.",
+      "ZIP conversion error-path code unchanged; reader cleanup separately observed.",
+      "Hosted dependency review and native-policy gates are separate parent-task evidence.",
+      "No remote service or repository source changes performed by this reviewer."
+    ],
+    "source_bindings_match_final_files": true,
+    "proof_sha256": {
+      "archive-baseline.json": "edec0b5fb38f215e5d1f14df1346154429212592e3fabbd8863a63e9cec500a2",
+      "archive-candidate.json": "4947abc82e6ffc741b42d5613d1b620b203477032dcb19f066d0e256960388eb",
+      "reader-cleanup.json": "cee677cc29ad858ea6dd0ac9fc16bc165c777d4fcd51fec993b7b8b0d7afe9ac",
+      "cache-candidate.json": "f7f1fd23b05567342d265c6f83e14d7a675a9f4ffb9a175ec2e5320a4d323c15",
+      "adapter-source-and-guards.json": "5d0187ef2ac49d426943bfc88282594f4370130fa0a465229bacbd375271f5f6"
+    },
+    "interface_review_sha256": "f3360a682ec557b3da872090c4c1770a1c74fb6d4364801da27128f716c049fa"
+  },
+  "preserved_failed_audit_history": [
+    {
+      "observation": "original_44.166.0_failed_audit",
+      "path": "renovate-44.166.0-npm-audit.json",
+      "sha256": "308e4e80cb0d7ad3e7571939fc55e8d810b6037f3661222c192578a573985f67",
+      "status": "failed_preserved_as_history",
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 11,
+        "high": 4,
+        "critical": 0,
+        "total": 15
+      }
+    },
+    {
+      "observation": "initial_45.43.6_failed_audit",
+      "path": "final-npm-audit.json",
+      "sha256": "8bc3f3351d9f6ad4abbadd7539648a5fba9f8907371ef49e4ea96c86f9e0d4ed",
+      "status": "failed_preserved_as_history",
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 2,
+        "high": 1,
+        "critical": 0,
+        "total": 3
+      }
+    }
+  ],
+  "scope_preservation": {
+    "compared_to": "70cea8b611714f142b24fe214857d71ddb7e3908",
+    "unchanged_paths": [
+      "src",
+      "scripts",
+      "data",
+      "reports",
+      "pyproject.toml",
+      "uv.lock",
+      ".github/dependency-policy.yaml",
+      ".github/workflows/dependency-review.yml",
+      "tests/renovate/verify-install.mjs"
+    ],
+    "git_diff_exit_code": 0,
+    "single_updater_ownership_test": "passed_Renovate_only",
+    "token_permissions": "unchanged_contents_read",
+    "npm_lifecycle_scripts": "disabled_except_explicit_RE2_rebuild"
+  },
+  "full_repository_gate": {
+    "agent_attempt_exit_code": 2,
+    "agent_attempt_result": "Codespell encountered spelling in generated ignored node_modules. Failure retained; no new exclusion added.",
+    "integration_make_check": "Root will run unchanged full make check on final integrated source checkout without generated node_modules; not claimed passed here."
+  },
+  "local_evidence_sha256": {
+    "repair-final-npm-audit.json": "e4162c35c3e1539d05de4ba62ca7fe1bb9532fa2aadb32965c617f4afba455d7",
+    "repair-final-installation.json": "039ed3e80730dafcf4dd9212239e5afdc5ad607ebc39cd82480f285b692543cd",
+    "repair-final-installation-repeat.json": "59e7e70c4206866cd2404bfbd19423124234c499e7fdca98511a503f9524552f",
+    "repair-final-observations.json": "31a668e20e2bd140adf38d9547256c8144362cee0643d974efe2c83dbc6e6fe7",
+    "repair-final-compatibility.json": "c3005f51c5b15d39ca026f73b33ebf44be4faa72c7f258a026f5291698853108",
+    "final-repair-command-receipt.json": "ab58e05e9ee8062fcc76798a5626e8cf91fbfdbf1e61e7e1fc2c03569f7ab79e",
+    "repair-harness-isolation-failed.json": "014db9090b1b3e2b5ebe5ad142d4a87bbe5da664624b5b2f87a1461572db20f5",
+    "repair-final-re2-ordinary-guard.log": "4f849e7e58cc05209c83e1f73f5385999252a230ef50b0b58106922a0d15dd96",
+    "repair-final-re2-official-artifact-transport.log": "64ae045756641dba8cced4adf1fbb0849054892f711f4c5401b8c731e48fee4f",
+    "repair-final-re2-official-guard.log": "70c925d915420307d89748664b5ca1e030259a025fb1f42494cbf55b76225611",
+    "repair-final-direct-node-test-failure-exit.log": "240b8506c7a44d461b8c292d2fdbc4dad187d6bb7a6f31f04442576da9ceca49",
+    "repair-attempt1-make-check-installed-dependencies.log": "3cfa2e81fccca1672a26c78c346633a2e4c46c45b399bbd1ed12050ded840963"
+  },
+  "command_receipt": "final-repair-command-receipt.json",
+  "hosted_receiving_status": "pending_for_this_repair; earlier PR267 native pass does not qualify this new graph",
+  "public_scorecard_status": "not_rerun_or_claimed_changed",
+  "native_verification_commands": [
+    {
+      "name": "npm-ci",
+      "argv": [
+        "npm",
+        "ci",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "/tmp/ctw-next-scorecard-npm-cache"
+      ],
+      "cwd": "/tmp/ctw-next-scorecard/tests/renovate",
+      "exit_code": 0,
+      "log_sha256": "c6531aef26812c664fd96dde728915913c7597488877a38e21f7f86615de6890"
+    },
+    {
+      "name": "npm-audit-stdout-separated",
+      "argv": [
+        "npm",
+        "audit",
+        "--audit-level=moderate",
+        "--json"
+      ],
+      "cwd": "/tmp/ctw-next-scorecard/tests/renovate",
+      "exit_code": 0,
+      "log_sha256": "2b5169317f308fc96de492324c0b7caa481aac4932cd26aa6fab09bab4687c38"
+    },
+    {
+      "name": "migration-tests",
+      "argv": [
+        "node",
+        "--test",
+        "test-migration.mjs"
+      ],
+      "cwd": "/tmp/ctw-next-scorecard/tests/renovate",
+      "exit_code": 0,
+      "log_sha256": "85b6f826008f097733288d2c004e3982db82d340da78335c7ee11aad10f157c8"
+    },
+    {
+      "name": "migration-install",
+      "argv": [
+        "node",
+        "migrate-native-dependencies.mjs"
+      ],
+      "cwd": "/tmp/ctw-next-scorecard/tests/renovate",
+      "exit_code": 0,
+      "log_sha256": "f4c2d48f5d3e7507cda8299dd4513146cc8913eb504ada22819eafc7e64b84bc"
+    },
+    {
+      "name": "migration-repeat",
+      "argv": [
+        "node",
+        "migrate-native-dependencies.mjs"
+      ],
+      "cwd": "/tmp/ctw-next-scorecard/tests/renovate",
+      "exit_code": 0,
+      "log_sha256": "f4c2d48f5d3e7507cda8299dd4513146cc8913eb504ada22819eafc7e64b84bc"
+    },
+    {
+      "name": "re2-rebuild",
+      "argv": [
+        "npm",
+        "rebuild",
+        "re2",
+        "--ignore-scripts=false",
+        "--cache",
+        "/tmp/ctw-next-scorecard-npm-cache"
+      ],
+      "cwd": "/tmp/ctw-next-scorecard/tests/renovate",
+      "exit_code": 0,
+      "log_sha256": "5858d6e4eff4e0a2e208d296f047b1aca8a708f7666920c133b99f08fdfe6a1b"
+    },
+    {
+      "name": "re2-ordinary-guard",
+      "argv": [
+        "node",
+        "tests/renovate/verify-install.mjs"
+      ],
+      "cwd": "/tmp/ctw-next-scorecard",
+      "exit_code": 1,
+      "log_sha256": "4f849e7e58cc05209c83e1f73f5385999252a230ef50b0b58106922a0d15dd96"
+    },
+    {
+      "name": "re2-official-artifact-transport",
+      "argv": [
+        "node",
+        "/tmp/ctw-next-scorecard-evidence/restore-native-artifact.mjs"
+      ],
+      "cwd": "/tmp/ctw-next-scorecard",
+      "exit_code": 0,
+      "log_sha256": "64ae045756641dba8cced4adf1fbb0849054892f711f4c5401b8c731e48fee4f"
+    },
+    {
+      "name": "re2-official-guard",
+      "argv": [
+        "node",
+        "tests/renovate/verify-install.mjs"
+      ],
+      "cwd": "/tmp/ctw-next-scorecard",
+      "exit_code": 0,
+      "log_sha256": "70c925d915420307d89748664b5ca1e030259a025fb1f42494cbf55b76225611"
+    },
+    {
+      "name": "strict-config",
+      "argv": [
+        "/tmp/ctw-next-scorecard/tests/renovate/node_modules/.bin/renovate-config-validator",
+        "--strict",
+        "--no-global",
+        "renovate.json"
+      ],
+      "cwd": "/tmp/ctw-next-scorecard",
+      "exit_code": 0,
+      "log_sha256": "8d713bf5164a9413fcfbb50ce16bdc24dae33015774a82f2141b588739f3d7bc"
+    },
+    {
+      "name": "native-policy",
+      "argv": [
+        "node",
+        "--test",
+        "tests/renovate/test-policy.mjs"
+      ],
+      "cwd": "/tmp/ctw-next-scorecard",
+      "exit_code": 0,
+      "log_sha256": "1053a619fe87de901cc51a512682be6a72bb1590154c6f71fccceecc276581a9"
+    },
+    {
+      "name": "native-compatibility",
+      "argv": [
+        "node",
+        "tests/renovate/test-compatibility.mjs"
+      ],
+      "cwd": "/tmp/ctw-next-scorecard",
+      "exit_code": 0,
+      "log_sha256": "52e699c06accdd8d2a1aca8984e3cb31cd9a14ad506ff53551c75b3e916f9165"
+    },
+    {
+      "name": "direct-node-test-failure-exit",
+      "argv": [
+        "node",
+        "/tmp/ctw-next-scorecard-evidence/benign-failing-node-test.mjs"
+      ],
+      "cwd": "/tmp/ctw-next-scorecard",
+      "exit_code": 1,
+      "log_sha256": "240b8506c7a44d461b8c292d2fdbc4dad187d6bb7a6f31f04442576da9ceca49"
+    },
+    {
+      "name": "focused-python-tests",
+      "argv": [
+        "/tmp/ctw-candidate-verification-20261219/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--no-cov",
+        "tests/unit/test_dependency_policy.py",
+        "tests/unit/test_workflow_hardening.py"
+      ],
+      "cwd": "/tmp/ctw-next-scorecard",
+      "exit_code": 0,
+      "log_sha256": "0460fda6e28e3d7d30da30ec02e39c2f5c109e73c52659505bb69080b454dae6"
+    }
+  ]
+}

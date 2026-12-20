@@ -1,0 +1,681 @@
+{
+  "all_pull_request_gates_passed": false,
+  "candidate_id": "CTW-080g-20261219",
+  "claim_boundary": "Current analysis methods passed on the explicitly pinned retained aggregate candidate and were independently checked within the stated scopes. This is separate from original frozen-input reproducibility, empirical parameter qualification, replacement-freeze adoption, publication, clinical or operational authority, and later-revision qualification.",
+  "claim_boundary_checks": {
+    "capacity_remains_unknown": true,
+    "clinical_safety_not_compensatory": true,
+    "complete_economic_totals_not_estimated": true,
+    "empirical_uncertainty_not_qualified": true,
+    "full_course_resources_not_estimated": true,
+    "monetary_evpi_evsi_enbs_not_estimated": true,
+    "national_reimbursement_eligibility_and_uptake_not_estimated": true,
+    "operational_recommendation_false": true,
+    "scenario_capability_unknown": true,
+    "scenario_eligibility_not_estimated": true
+  },
+  "complete_historical_make_check_passed": false,
+  "copied_inputs": [
+    {
+      "path": "data/derived/baseline-route-origins.parquet",
+      "sha256": "a2abb87be07496be2a8723fa4a94848af8590b90e4f5b17056134a08ec238ce9"
+    },
+    {
+      "path": "data/derived/facility-registry.parquet",
+      "sha256": "372339503d80aaf9d2caf982ee911d41c199f218286b23d1163a14516cb78c54"
+    },
+    {
+      "path": "data/derived/national-demand-cells.parquet",
+      "sha256": "b2a371f465dc66afa7f78aaebe68229230292e891106499fc32d7d9b1d51fe2c"
+    },
+    {
+      "path": "data/derived/route-matrix-spatial-sensitivity.parquet",
+      "sha256": "47a42fbff4cf2bfae0515f364b9bf07a8da3e90b16e56fad5f2243437aeec487"
+    },
+    {
+      "path": "data/derived/route-matrix.parquet",
+      "sha256": "bec11ec6c472b42e611606f941ca0ae8245399a9abc04cccfb283250b1f22ceb"
+    },
+    {
+      "path": "data/derived/sa2-demographic-allocation.parquet",
+      "sha256": "729380f249335e14c4a1c51b2f2196f1e6188975234f11b3b05bbb5e58c3b903"
+    },
+    {
+      "path": "data/derived/sa2-deprivation.parquet",
+      "sha256": "8f7cd1bbbd9f30f8efdb2611083e2c3e94a0d67ea473d28873732b157676574b"
+    },
+    {
+      "path": "data/derived/sa2-ethnicity.parquet",
+      "sha256": "a96eb1f9ea2f254356b4abf3060f6fa0076a5aa26f241a599ed808d42a9d8a4c"
+    },
+    {
+      "path": "data/derived/sa2-population-weighted-origins.parquet",
+      "sha256": "e9b76501261041a92e7e59575df49e604314a1616b08fc325865ceb2b19ea522"
+    },
+    {
+      "path": "data/derived/sa2-routing-points.parquet",
+      "sha256": "50309383e7b7249dd1a68ecf6e10d5f0d11cea38e580edcafe5ef90163661311"
+    },
+    {
+      "path": "data/derived/sa2-rurality.parquet",
+      "sha256": "d4953595ed0280c51d2e3ce3b3b6c84da2778ac984cf0da9b014c4863fa291fd"
+    },
+    {
+      "path": "data/derived/sa2-vehicle-access.parquet",
+      "sha256": "f49583ca072df8ecd580e171b0c954d903dbad0fa1e80f9469d312115ee6a769"
+    },
+    {
+      "path": "data/derived/stats-nz-population.parquet",
+      "sha256": "75b517ef40596f0f18e3faaa3708630e3444259001098150e1592fa7956f6cab"
+    },
+    {
+      "path": "reports/national-demand-calibration.json",
+      "sha256": "8aad7a0edb2bb48aa8aa6b76a4d5911b627ff1b89235aa3ef0e54cab75c02211"
+    },
+    {
+      "path": "reports/national-demand-cells.json",
+      "sha256": "22171f50d9cf631074dbdc9250964dc1d296539e9ea379508c967caeb49b8b8c"
+    },
+    {
+      "path": "reports/sa2-census-stratifiers.json",
+      "sha256": "b9aa2cdc854f2854f06be60fe9832729bd0adb9453c8e0de197bab8dd28717ed"
+    },
+    {
+      "path": "reports/sa2-deprivation.json",
+      "sha256": "f51a358a37ed6973a6951e61ebb09f5eb2b5ba85bba2941c5d1cfbb93348acd5"
+    },
+    {
+      "path": "reports/sa2-rurality.json",
+      "sha256": "40b0f7969742bf4f031542f4fc0a6b3321ccf5ab4bd0216bff77969e02f3faa9"
+    },
+    {
+      "path": "reports/travel-cost-parameters.json",
+      "sha256": "eaf6b3c9bc0a5bd369c509727bc327ebefa6567e0a2622958bc5e83cc915560d"
+    }
+  ],
+  "current_execution": {
+    "all_retained_file_hashes_rechecked_at_receiving": true,
+    "captured_input_stage_snapshots_preserved": 4,
+    "copied_input_bindings": 19,
+    "copied_input_stage_reports": 6,
+    "copied_parquets": 13,
+    "core_receipt_sha256": "1ec31e13f620689926849dcd49b35778d9f214e16c62721b1d81a7d13adba664",
+    "cross_report_validation": {
+      "configuration_count": 5,
+      "historical_recognition_qualifies_current_methods": false,
+      "method_contracts": {
+        "capacity_cost_accounting": "current_v1_1_distinct_reimbursement_and_incomplete_perspectives",
+        "source_bound_frontier": "current_v1_1_source_bound_partial_resource_frontier",
+        "treatment_product_constraints": "current_v1_1_source_product_constraints_not_course_estimates"
+      },
+      "numerical_report_count": 9,
+      "status": "passed",
+      "treatment_register_separately_validated": true,
+      "validation_scope": "current_method_contracts"
+    },
+    "finished_at_utc": "2026-12-19T13:37:26.869271+00:00",
+    "native_reports": 10,
+    "passed_stages": [
+      {
+        "name": "materialize_national_analysis.py",
+        "status": "passed"
+      },
+      {
+        "name": "materialize_treatment_delivery_scenarios.py",
+        "status": "passed"
+      },
+      {
+        "name": "materialize_distributional_equity.py",
+        "status": "passed"
+      },
+      {
+        "name": "materialize_capacity_cost_perspective.py",
+        "status": "passed"
+      },
+      {
+        "name": "materialize_resilience_sensitivity.py",
+        "status": "passed"
+      },
+      {
+        "name": "materialize_optimisation_comparison.py",
+        "status": "passed"
+      },
+      {
+        "name": "check_national_scientific_outputs.py",
+        "status": "passed"
+      }
+    ],
+    "receipt_sha256": "62d5c21f987610a4cf722783bf8c364ca1530a60c56afcc4089b7cab7c0bd970",
+    "report_hashes": [
+      {
+        "report": "capacity-cost-perspective",
+        "sha256": "b13460b2720c28e6e40975d6e58d1b5ced52ac4072cae98f4af9da39c800f3fa"
+      },
+      {
+        "report": "distributional-equity",
+        "sha256": "02ff219b92439ce11da4b8ec10e053e4ff1536ab1ccc158d755b7906c274ce2b"
+      },
+      {
+        "report": "mcda_outputs",
+        "sha256": "cc4f689fdf3d417c36ffc0ff6e7f07709278d0097d470f59427602e51ddc2d61"
+      },
+      {
+        "report": "optimisation-comparison",
+        "sha256": "570d48d9d1959e4557928d230a9c01dc5ea22d9e19722401c976071786cb9814"
+      },
+      {
+        "report": "optimisation_frontier",
+        "sha256": "327079b49d06d9b43549b8fa786575a20f2a0d1ac5fd4a35f48e698e67c5c6fd"
+      },
+      {
+        "report": "resilience-sensitivity",
+        "sha256": "4440b7053fb9bc03e980fbeb8de2ca21595e6eb8c4c03dfc777be5c73f6ade75"
+      },
+      {
+        "report": "scenario_summary",
+        "sha256": "afbd7353a12c091a2e623422579628c989db4ada2c4f50f8080044a9789b1a9c"
+      },
+      {
+        "report": "treatment-delivery-scenarios",
+        "sha256": "50fa3c87b92b96200671a51dc0b8550be0e9dc0f3ee41327576cbe030925409b"
+      },
+      {
+        "report": "uncertainty_analysis",
+        "sha256": "98c2418988a9605f7169791794830c04af03f5c0fbb0377a4384f48f937d2d91"
+      },
+      {
+        "report": "voi_outputs",
+        "sha256": "5e653724505e607448c8209fbb47467569ee6a051be8d660d9364bc72154109d"
+      }
+    ],
+    "retained_bytes": 6870293,
+    "retained_files": 54,
+    "source_binding_validation": "passed",
+    "started_at_utc": "2026-12-19T13:37:17.825838+00:00",
+    "status": "retained_candidate_current_methods_qualified"
+  },
+  "historical_freeze_unchanged": true,
+  "historical_input_hold": {
+    "manifest": {
+      "path": "data/public/scientific-inputs-manifest.json",
+      "sha256": "625a24d918cffed638feb6b06b6e903d8103881c88135492e8e612c45bf9783e"
+    },
+    "missing_original_inputs": [
+      {
+        "name": "national-demand-cells.parquet",
+        "sha256": "e198e77eae3ec9d5d9afe94fd9c2bb829e2fc877aede36bc4a3101fb4a5e7785"
+      },
+      {
+        "name": "route-matrix.parquet",
+        "sha256": "9dcb9cba37de8d2e7c332d8799daefb61a641fc5437e98e3416e95c21282190b"
+      },
+      {
+        "name": "sa2-ethnicity.parquet",
+        "sha256": "95388ad0ef9e44cb76ee75e22e4c62e546823fceab733841afe1b94d61cfd67f"
+      },
+      {
+        "name": "sa2-vehicle-access.parquet",
+        "sha256": "93dbc6b31dd919cc569e7fd55b01cb854aa0b0c3622717e15efa2dff28789b14"
+      }
+    ],
+    "original_input_identities_preserved": true,
+    "original_replay_guard_preserved": true,
+    "precommit_local_make_check": {
+      "base_revision": "f405739c655025801f997d6e7d836eefb58d754b",
+      "exit_code": 2,
+      "index_tree": "7a5d63c0fe03b0c99fabb38945564164245d4f27",
+      "log_sha256": "6ec60b3dc73820bab6c47d90b7e90ba8620088788f27010e582f9ebe835fd7ed",
+      "receipt_sha256": "4f978cc92edc068cc4bc24e3c007b345082d9e7ed608e48e9a6132e9c116408c",
+      "scientific_generation_started": false,
+      "scope": "Precommit local check reached the original four-input identity hold. It is not a successful historical make check or an execution on the later committed revision.",
+      "working_tree_dirty": true
+    },
+    "status": "held_on_four_missing_original_parquets"
+  },
+  "historical_scientific_replay_passed": false,
+  "implementation_hosted_oracle_receipt": {
+    "path": "conductor/receipts/CTW-080f-hosted-oracles-2026-12-19.json",
+    "scope": "Separate synthetic method implementation evidence; the actual retained candidate execution above is local.",
+    "sha256": "54e7663eca853f7e07d5eac7f459e01ab90f45598843260e50e3dc09cb747644"
+  },
+  "independent_cost_and_product_validation": {
+    "audit_script_sha256": "bce9dde21c557ed2a283eacb27a7512fd5b7f781dca74009090655e67f9f1774",
+    "costs": {
+      "capability_and_operational_claims_unchanged": true,
+      "captured_cost_records_unchanged": true,
+      "configurations_checked": 5,
+      "independent_assignment_rule": "minimum one_way_minutes, facility_id ascending on ties; one return journey per aggregate expected course",
+      "perspective_counts": {
+        "excluded_transfer_occurrences": 5,
+        "known_vehicle_subtotals": 5,
+        "null_full_totals": 25,
+        "perspectives": 25,
+        "wholly_unknown_subtotals": 20
+      },
+      "report_sha256": "b13460b2720c28e6e40975d6e58d1b5ced52ac4072cae98f4af9da39c800f3fa",
+      "seven_ledger_totals_null": true,
+      "source_files": [
+        {
+          "path": "assumptions/assumptions.yaml",
+          "sha256": "ce8fa5ec333a88ec3b43662eeff91100dd674b97fd3f683cf957a27f0cde1f5b"
+        },
+        {
+          "path": "data/public/receipts/input-freeze/candidate.healthnz-nta-2024.json",
+          "sha256": "05f7f9ed0197952903b27a944799360eae30e1799484939de2364b00a6cfcca0"
+        },
+        {
+          "path": "data/public/receipts/input-freeze/candidate.ird-kilometre-rates-2025-26.json",
+          "sha256": "ce43f3bddc86bd7f313dabe3f782cd5c44bc36ca59c818ed2546fe3bd974fe05"
+        }
+      ],
+      "status": "passed",
+      "transfers": {
+        "all_amounts_unknown": true,
+        "excluded_from_societal_resources": true,
+        "payer_sign": 1,
+        "recipient_sign": -1
+      }
+    },
+    "identity_preflight": {
+      "analysis_source_revision": "70cea8b611714f142b24fe214857d71ddb7e3908",
+      "candidate_receipt_sha256": "62d5c21f987610a4cf722783bf8c364ca1530a60c56afcc4089b7cab7c0bd970",
+      "native_reports": 10,
+      "qualifier_script_sha256": "f2676515b530f6e06ce68ac02d1fbf8d8b79a95f1badb389c340135b3c37b19f",
+      "recorded_passed_stages": 7,
+      "source_checkout_clean_at_audit": true,
+      "source_tree": "d4c153b49a265350311e9a4f6beaae3ce9cb13a0",
+      "status": "passed",
+      "verified_copied_input_bindings": 19,
+      "verified_inventory_bytes": 6870293,
+      "verified_inventory_members": 54,
+      "verified_prior_absence_checks": 26,
+      "verified_source_change_pairs": 60,
+      "verified_source_git_blob_or_absence_checks": 120,
+      "verified_source_git_blobs": 94
+    },
+    "independent_of_production_validators": true,
+    "products": {
+      "all_scenario_capabilities_unknown": true,
+      "all_scenario_eligibility_and_travel_not_estimated": true,
+      "captured_products_checked": 3,
+      "full_course_null_fields": 15,
+      "iv_conditionality_preserved": true,
+      "phesgo_administration_and_observation_phases_preserved": true,
+      "report_sha256": "50fa3c87b92b96200671a51dc0b8550be0e9dc0f3ee41327576cbe030925409b",
+      "sc_range_and_funding_unknown_preserved": true,
+      "scenario_count": 11,
+      "scenario_product_references": 16,
+      "source_files": [
+        {
+          "path": "assumptions/assumptions.yaml",
+          "sha256": "ce8fa5ec333a88ec3b43662eeff91100dd674b97fd3f683cf957a27f0cde1f5b"
+        },
+        {
+          "path": "data/public/clinical-pathway-evidence.yaml",
+          "sha256": "129aed618dd626d3c0cdcdc915d93760a22456e5a03ad45fb30149d017f57405"
+        },
+        {
+          "path": "scenarios/scenario-catalogue.yaml",
+          "sha256": "f0ed4d766d13ffab40fdda4bb10c7cfe4383cb3c993b311fe8fce43faac7d7df"
+        }
+      ],
+      "status": "passed",
+      "synthetic_resource_profiles_kept_separate": 16
+    },
+    "receipt_sha256": "96c4788f3eef8aa4cbf8f24ea928d1b59efed095d228866a9af4c5a14fc4663a",
+    "status": "passed_independent_actual_cost_product_output_audit"
+  },
+  "independent_frontier_validation": {
+    "all_objectives_and_dominance_membership_matched": true,
+    "candidate_receipt_sha256": "62d5c21f987610a4cf722783bf8c364ca1530a60c56afcc4089b7cab7c0bd970",
+    "checks_by_kind": {
+      "access_weighted_mean_minutes": 18,
+      "equity_worst_quintile_mean_minutes": 18,
+      "quintile_means": 90,
+      "quintile_weights": 90,
+      "removal_deltas": 74,
+      "removal_means": 74,
+      "resilience_worst_removal_delta_mean_minutes": 13,
+      "resource_round_trip_vehicle_cost_nzd": 18,
+      "total_weights": 4
+    },
+    "decision_scope": "total_resource_cost_and_operational_feasibility_unknown",
+    "demand_cells_checked": 2313,
+    "distinct_candidate_networks_checked": 18,
+    "eligible_networks_checked": 13,
+    "facility_ids_checked": 19,
+    "five_single_site_networks_have_undefined_removal_resilience": true,
+    "global_multiobjective_optimality_claimed": false,
+    "maximum_absolute_reconstruction_error_by_kind": {
+      "access_weighted_mean_minutes": 2.842170943040401e-14,
+      "equity_worst_quintile_mean_minutes": 1.1368683772161603e-13,
+      "quintile_means": 2.2737367544323206e-13,
+      "quintile_weights": 1.4210854715202004e-14,
+      "removal_deltas": 1.7053025658242404e-13,
+      "removal_means": 2.2737367544323206e-13,
+      "resilience_worst_removal_delta_mean_minutes": 1.7053025658242404e-13,
+      "resource_round_trip_vehicle_cost_nzd": 2.9103830456733704e-11,
+      "total_weights": 6.938893903907228e-18
+    },
+    "receipt_sha256": "19e348c54fcf79347a7cfded7103dad751577dfe19d723849a3ad2df2394b645",
+    "report_sha256": "570d48d9d1959e4557928d230a9c01dc5ea22d9e19722401c976071786cb9814",
+    "resource_scope": "partial_vehicle_resource_scenario_only",
+    "retained_input_hashes_checked": 19,
+    "route_pairs_checked": 43947,
+    "scope": "Independent direct keyed reconstruction; no project assignment, matrix, frontier or accounting calculation functions imported.",
+    "site_removals_checked": 74,
+    "source_candidate_labels_checked": 23,
+    "status": "passed"
+  },
+  "local_use_only": true,
+  "merge_or_release_qualification_claimed": false,
+  "new_scientific_publication_performed": false,
+  "observed_date": "2026-12-19",
+  "parent_receipts": [
+    {
+      "role": "routing_producer",
+      "sha256": "2631385ad2e5b0b2d00380b1e1dc5e4e37e04d6ac2e48f721cd06361e25248d7",
+      "source_revision": "e9517c6b459a3630b7cbda59008bd97883994957",
+      "verified_inventory_files": 359
+    },
+    {
+      "role": "previous_completed_scientific_candidate",
+      "sha256": "8e68a5d0bdb70d3d50edcefccf2aecc6d8a68ba5853fcf33c38dda4d2c9cf6ef",
+      "source_revision": "9ca7e77d6b20ee9bc6936ff28937b9076bf8d1ec",
+      "verified_inventory_files": 560
+    }
+  ],
+  "pull_request": "https://github.com/edithatogo/closer-to-whom/pull/267",
+  "receipt_id": "CTW-080-current-method-candidate-2026-12-19",
+  "related_issues": [
+    "https://github.com/edithatogo/closer-to-whom/issues/117",
+    "https://github.com/edithatogo/closer-to-whom/issues/119",
+    "https://github.com/edithatogo/closer-to-whom/issues/120",
+    "https://github.com/edithatogo/closer-to-whom/issues/122"
+  ],
+  "remaining_scope": [
+    "Recover and verify the four exact original scientific inputs before claiming historical replay.",
+    "National treatment mix, full-course and setting resources, capability and capacity remain unqualified.",
+    "Reimbursement eligibility, uptake and complete economic perspectives remain unestimated.",
+    "The vehicle-only finite-candidate frontier does not establish a least-cost service design.",
+    "Empirical parameter uncertainty and defensible monetary decision values remain unavailable.",
+    "Separate Dependency review failure at the stated implementation source remains recorded in the hosted receipt."
+  ],
+  "replacement_freeze_approved": false,
+  "repository": "edithatogo/closer-to-whom",
+  "runtime": {
+    "PyYAML": "6.0.3",
+    "implementation": "CPython",
+    "numpy": "2.5.1",
+    "polars": "1.42.1",
+    "pyarrow": "25.0.0",
+    "pydantic": "2.13.4",
+    "pydantic-core": "2.46.4",
+    "python": "3.14.11",
+    "python_family_pin": "3.14",
+    "scipy": "1.18.0"
+  },
+  "runtime_and_frozen_source_compatibility": {
+    "changed_source_path_count": 60,
+    "frozen_paths_unchanged": [
+      "data/public",
+      "reports",
+      "uv.lock",
+      ".python-version",
+      "compose.osrm.yaml"
+    ],
+    "independently_verified_source_change_pairs": 60,
+    "nonruntime_pyproject_change": true,
+    "pyproject_sha256": {
+      "current": "599d6e54a2e8a9e7dfc4cc7606b351b4f47dac4421375236ac6bc0a195c03215",
+      "previous": "385e90eef606fe004d3e4be97bfa9fb6ece5d14ceb7a03bb52cb839fd5eb87b9"
+    },
+    "runtime_tables_unchanged": [
+      "project",
+      "build-system",
+      "dependency-groups",
+      "tool.uv"
+    ]
+  },
+  "same_input_comparison": {
+    "comparison": "previous_corrected_candidate_vs_current_methods_same_retained_inputs",
+    "current_analysis_revision": "70cea8b611714f142b24fe214857d71ddb7e3908",
+    "excluded_metadata": [
+      "generated timestamps",
+      "runtime",
+      "input-hash metadata"
+    ],
+    "new_fields_independently_validated": true,
+    "previous_analysis_revision": "9ca7e77d6b20ee9bc6936ff28937b9076bf8d1ec",
+    "receipt_sha256": "c42e6f16b82f9d78c8a23d89524d2074e14b56cd506af8d69a80c8145fa086f2",
+    "report_count": 10,
+    "reports": [
+      {
+        "changed_numeric_values_at_shared_keys": 0,
+        "report": "capacity-cost-perspective",
+        "structural_change_counts": {
+          "added_mapping_key": 36,
+          "added_sequence_item": 8,
+          "categorical_change": 11
+        }
+      },
+      {
+        "changed_numeric_values_at_shared_keys": 0,
+        "report": "distributional-equity",
+        "structural_change_counts": {}
+      },
+      {
+        "changed_numeric_values_at_shared_keys": 0,
+        "report": "mcda_outputs",
+        "structural_change_counts": {}
+      },
+      {
+        "changed_numeric_values_at_shared_keys": 0,
+        "report": "optimisation-comparison",
+        "structural_change_counts": {
+          "added_mapping_key": 1,
+          "categorical_change": 1
+        }
+      },
+      {
+        "changed_numeric_values_at_shared_keys": 0,
+        "report": "optimisation_frontier",
+        "structural_change_counts": {}
+      },
+      {
+        "changed_numeric_values_at_shared_keys": 0,
+        "report": "resilience-sensitivity",
+        "structural_change_counts": {}
+      },
+      {
+        "changed_numeric_values_at_shared_keys": 0,
+        "report": "scenario_summary",
+        "structural_change_counts": {}
+      },
+      {
+        "changed_numeric_values_at_shared_keys": 0,
+        "report": "treatment-delivery-scenarios",
+        "structural_change_counts": {
+          "added_mapping_key": 14,
+          "categorical_change": 2
+        }
+      },
+      {
+        "changed_numeric_values_at_shared_keys": 0,
+        "report": "uncertainty_analysis",
+        "structural_change_counts": {}
+      },
+      {
+        "changed_numeric_values_at_shared_keys": 0,
+        "report": "voi_outputs",
+        "structural_change_counts": {}
+      }
+    ],
+    "scope": "Shared numeric keys on the same retained candidate inputs only; additions and categorical changes are separately recorded and independently validated. This does not claim identical reports or a historical frozen-input replay.",
+    "shared_numeric_values_unchanged": true
+  },
+  "schema_version": "1.0.0",
+  "scientific_result_values": "Retained separately; this public receipt registers method, source and receiving evidence without publishing national numerical outputs or selected frontier networks.",
+  "source_acquisition_performed": false,
+  "source_bindings": {
+    "core_inputs": [
+      {
+        "input_id": "aggregate_demand",
+        "sha256": "b2a371f465dc66afa7f78aaebe68229230292e891106499fc32d7d9b1d51fe2c"
+      },
+      {
+        "input_id": "baseline_osrm_routes",
+        "sha256": "bec11ec6c472b42e611606f941ca0ae8245399a9abc04cccfb283250b1f22ceb"
+      },
+      {
+        "input_id": "candidate_facilities",
+        "sha256": "372339503d80aaf9d2caf982ee911d41c199f218286b23d1163a14516cb78c54"
+      },
+      {
+        "input_id": "spatial_sensitivity_osrm_routes",
+        "sha256": "47a42fbff4cf2bfae0515f364b9bf07a8da3e90b16e56fad5f2243437aeec487"
+      },
+      {
+        "input_id": "travel_cost_parameters",
+        "sha256": "eaf6b3c9bc0a5bd369c509727bc327ebefa6567e0a2622958bc5e83cc915560d"
+      }
+    ],
+    "extension_inputs": [
+      {
+        "inputs": [
+          {
+            "report_field": "national_demand_cells_sha256",
+            "sha256": "22171f50d9cf631074dbdc9250964dc1d296539e9ea379508c967caeb49b8b8c"
+          },
+          {
+            "report_field": "reimbursement_source_receipt_sha256",
+            "sha256": "05f7f9ed0197952903b27a944799360eae30e1799484939de2364b00a6cfcca0"
+          },
+          {
+            "report_field": "scenario_summary_sha256",
+            "sha256": "afbd7353a12c091a2e623422579628c989db4ada2c4f50f8080044a9789b1a9c"
+          },
+          {
+            "report_field": "travel_cost_parameters_sha256",
+            "sha256": "eaf6b3c9bc0a5bd369c509727bc327ebefa6567e0a2622958bc5e83cc915560d"
+          }
+        ],
+        "report": "capacity-cost-perspective"
+      },
+      {
+        "inputs": [
+          {
+            "report_field": "demand_cells_sha256",
+            "sha256": "b2a371f465dc66afa7f78aaebe68229230292e891106499fc32d7d9b1d51fe2c"
+          },
+          {
+            "report_field": "ethnicity_sha256",
+            "sha256": "a96eb1f9ea2f254356b4abf3060f6fa0076a5aa26f241a599ed808d42a9d8a4c"
+          },
+          {
+            "report_field": "route_matrix_sha256",
+            "sha256": "bec11ec6c472b42e611606f941ca0ae8245399a9abc04cccfb283250b1f22ceb"
+          },
+          {
+            "report_field": "vehicle_access_sha256",
+            "sha256": "f49583ca072df8ecd580e171b0c954d903dbad0fa1e80f9469d312115ee6a769"
+          }
+        ],
+        "report": "distributional-equity"
+      },
+      {
+        "inputs": [
+          {
+            "report_field": "demand_cells_sha256",
+            "sha256": "b2a371f465dc66afa7f78aaebe68229230292e891106499fc32d7d9b1d51fe2c"
+          },
+          {
+            "report_field": "route_matrix_sha256",
+            "sha256": "bec11ec6c472b42e611606f941ca0ae8245399a9abc04cccfb283250b1f22ceb"
+          },
+          {
+            "report_field": "scenario_summary_sha256",
+            "sha256": "afbd7353a12c091a2e623422579628c989db4ada2c4f50f8080044a9789b1a9c"
+          },
+          {
+            "report_field": "travel_cost_parameters_sha256",
+            "sha256": "eaf6b3c9bc0a5bd369c509727bc327ebefa6567e0a2622958bc5e83cc915560d"
+          }
+        ],
+        "report": "optimisation-comparison"
+      },
+      {
+        "inputs": [
+          {
+            "report_field": "national_demand_cells_sha256",
+            "sha256": "b2a371f465dc66afa7f78aaebe68229230292e891106499fc32d7d9b1d51fe2c"
+          },
+          {
+            "report_field": "route_matrix_sha256",
+            "sha256": "bec11ec6c472b42e611606f941ca0ae8245399a9abc04cccfb283250b1f22ceb"
+          },
+          {
+            "report_field": "scenario_summary_sha256",
+            "sha256": "afbd7353a12c091a2e623422579628c989db4ada2c4f50f8080044a9789b1a9c"
+          }
+        ],
+        "report": "resilience-sensitivity"
+      },
+      {
+        "inputs": [
+          {
+            "report_field": "assumptions_sha256",
+            "sha256": "ce8fa5ec333a88ec3b43662eeff91100dd674b97fd3f683cf957a27f0cde1f5b"
+          },
+          {
+            "report_field": "clinical_product_evidence_sha256",
+            "sha256": "129aed618dd626d3c0cdcdc915d93760a22456e5a03ad45fb30149d017f57405"
+          },
+          {
+            "report_field": "scenario_catalogue_sha256",
+            "sha256": "f0ed4d766d13ffab40fdda4bb10c7cfe4383cb3c993b311fe8fce43faac7d7df"
+          }
+        ],
+        "report": "treatment-delivery-scenarios"
+      }
+    ],
+    "source_bound_frontier_inputs": [
+      {
+        "input_id": "aggregate_demand",
+        "sha256": "b2a371f465dc66afa7f78aaebe68229230292e891106499fc32d7d9b1d51fe2c"
+      },
+      {
+        "input_id": "baseline_osrm_routes",
+        "sha256": "bec11ec6c472b42e611606f941ca0ae8245399a9abc04cccfb283250b1f22ceb"
+      },
+      {
+        "input_id": "core_receipt",
+        "sha256": "1ec31e13f620689926849dcd49b35778d9f214e16c62721b1d81a7d13adba664"
+      },
+      {
+        "input_id": "scenario_summary",
+        "sha256": "afbd7353a12c091a2e623422579628c989db4ada2c4f50f8080044a9789b1a9c"
+      },
+      {
+        "input_id": "travel_cost_parameters",
+        "sha256": "eaf6b3c9bc0a5bd369c509727bc327ebefa6567e0a2622958bc5e83cc915560d"
+      }
+    ]
+  },
+  "source_identity": {
+    "analysis_revision": "70cea8b611714f142b24fe214857d71ddb7e3908",
+    "analysis_tree": "d4c153b49a265350311e9a4f6beaae3ce9cb13a0",
+    "clean_committed_analysis_revision_verified": true,
+    "later_revision_qualification_claimed": false,
+    "previous_analysis_revision": "9ca7e77d6b20ee9bc6936ff28937b9076bf8d1ec",
+    "qualifier_script": {
+      "path": "scripts/qualify_retained_scientific_candidate.py",
+      "sha256": "f2676515b530f6e06ce68ac02d1fbf8d8b79a95f1badb389c340135b3c37b19f"
+    },
+    "routing_producer_revision": "e9517c6b459a3630b7cbda59008bd97883994957",
+    "source_checkout_and_retained_inputs_unchanged": true
+  },
+  "status": "current_method_candidate_received_and_independently_validated_historical_replay_held",
+  "track_id": "CTW-080-national-scientific-completeness",
+  "tracking_issue": "https://github.com/edithatogo/closer-to-whom/issues/116"
+}
