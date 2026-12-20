@@ -1,0 +1,329 @@
+{
+  "boundaries": {
+    "full_make_check": "Run by integration owner; failed at unchanged four-original-input identity gate before report materialization.",
+    "hosted_receiving": "pending the subsequent ordinary source change; prior failure is retained",
+    "hosted_reruns_triggered": false,
+    "maximum_mutants": 100,
+    "minimum_genuine_kill_percent": 80,
+    "operator_or_target_scope_changed": false,
+    "pardons_allowed": 0,
+    "per_mutant_timeout_seconds": 30,
+    "pr_mutation_budget_seconds": 300,
+    "remote_mutations": false,
+    "scientific_source_or_data_changed": false,
+    "unqualified_release_regressions": [
+      "1.16.0",
+      "1.16.1rc1",
+      "1.16.1.post1",
+      "1.16.2"
+    ],
+    "version_guard_remains_exact": "1.16.1",
+    "workflow_file_changed": false
+  },
+  "claim_boundary": "Synthetic software qualification only. No historical scientific input recovery, replacement-freeze adoption or publication.",
+  "decision": "DEC-047",
+  "dependency_scope": {
+    "candidate_uv_lock_sha256": "764b9356cfb53166c1d22121ee59cae520f0b7b564786b99d1d9bbd84d9cdda3",
+    "changed_package_records": [
+      "closer-to-whom",
+      "pytest-gremlins"
+    ],
+    "main_uv_lock_sha256": "c3a408ec10fd592fb432bd6288301ae29726753fc715cd4a96cd68a01f4c3901",
+    "mutation_dependencies_unchanged": true,
+    "only_root_mutation_requirement_and_gremlins_artifacts_changed": true,
+    "packages": 145,
+    "scientific_packages_unchanged": true
+  },
+  "evidence_sha256": {
+    "instrumentation-equivalence.json": "82ef07be158974248482dbc8c8f9e400dc734549767353456df4cd56532f3b78",
+    "lock-scope-check.json": "e8e1e53eb6301a323bcee62f6b3510379b65767b6991b95c4204fe4f789d95f5",
+    "package-metadata-check.json": "7335d563e63efa2451bfc78904ab86a21d0de1b117cd4b7b8efbc59238bfb02f",
+    "quality/control-inventory.json": "2dff4adce5d1613b325232100d99db37dfaffc9fe634ba1449dfded33ec2207d",
+    "quality/control-killed-gate.json": "7d1ca7685e453895de17690282e4418d882450bc59a90e2da9c8418652266e62",
+    "quality/control-killed.json": "ea9c91def92d5d0618b5b5f58e877f16d8f394f17ecd1fc0b9375b1ea8feb782",
+    "quality/control-killed.log": "169eb1dd4105bb5bd86d6c6e1cef66db8bde1e2210b52f0abc956ffb4a8e21bf",
+    "quality/control-survivor-gate.json": "eb2bab8c48a1312596963a9755f27457ac0c8c5d5e865622f4529b0c26c37664",
+    "quality/control-survivor.json": "63c5f070dc3d7080e5f629537a3dc79476b441b7e8606760951c534944ee7543",
+    "quality/control-survivor.log": "846b5b743aec89b87dea54f4e85773d046a096dc597459d14504de981c8df34c",
+    "quality/optimisation-gate.json": "2462b7c688beca7b1cc948cb326c04b5c2c42f6bb2d0807cd96563a6946e7de1",
+    "quality/optimisation-inventory.json": "cc25f0f527ffe7912fba8d1b8674cfcbf25b0cb1f956d363e2b1bd4dcbf155b4",
+    "quality/optimisation-mutation.log": "cfee0541c7695c31c998eaf54fae1e681db89b2b10164463613a1b5851d513ec",
+    "quality/optimisation-native.json": "448075c0df5b190b095523292dc98c11f5f217be2e88fc51b0608e166fe184ff",
+    "quality/packages.json": "4f7ef5ad10bf01e6eeadeea4d468ddfb6a505600803f0944de6923d718e3bbb1",
+    "quality/python-version.txt": "21f58f5b06262c5f7e661b9f940ec3632d622d0202c827532311a7040d7dfa82",
+    "quality/replay-1.log": "57a44955418e5c1fd9f81a6a11c1b5960952fb3016987ab2f0f1afc8f93989c2",
+    "quality/replay-1.xml": "e7e733889beac5ada4765aef1b9e2f5b69744a3949bff2d9cde1e990b4ab3ca3",
+    "quality/replay-2.log": "37ff9ad410d0eabc721fbbc530dbcf4d574c08cb890371d0ce6156be67fcaa55",
+    "quality/replay-2.xml": "78399d5d74fe963b6cf100f4755f235b8e60deab08d975f6ecd0bfabf2119722",
+    "quality/source-commit.txt": "2acb2e0f6e816cbb3cd09e6e7be23ffa8112887effb982b20c91e3146dee16a4",
+    "quality/uv-version.txt": "7c088c266af6718ac28ff1cdf8a8ac68128c22fe040a90aa6cbb3d834052ae7c"
+  },
+  "make_check": {
+    "codespell": "passed",
+    "complexity": "passed",
+    "contracts_before_input_gate": "passed",
+    "exit_code": 2,
+    "historical_report_writes_performed": false,
+    "hygiene": "passed",
+    "independent_scientific_oracle_groups_passed": 14,
+    "log": "root-make-check.log",
+    "log_sha256": "57ca6248680a96c9c0d0576c3629212a0b9dafdf62534f9ca67fe5e551ee675b",
+    "mypy": "passed",
+    "pyright": "passed",
+    "ruff": "passed",
+    "status": "failed_missing_four_original_frozen_scientific_inputs_before_materialization",
+    "subtests_passed": 35,
+    "test_seconds": 115.15,
+    "tests_passed": 671
+  },
+  "observed_at_utc": "2026-12-20T00:22:22.336568+00:00",
+  "original_failure": {
+    "artifact_id": 17319604705,
+    "artifact_sha256_reported_by_upload": "e897dc905b5ee7dff3e42aa999a6b029abfefde4f5fe1d4ffaa64c7f5c503c71",
+    "checkout_merge_revision": "ffd6b0cd8840624ee9cc3339bc39749cdbc58c83",
+    "conclusion": "failure",
+    "failed_artifact_content_not_downloaded_in_this_review": true,
+    "head_sha": "4b6bb845e7649c148a0b035e549bf8a48fd91677",
+    "job_id": 155867081379,
+    "local_reproduction": {
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "python",
+        "scripts/check_mutation.py",
+        "inventory",
+        "--target",
+        "tests/mutation/mutation_canary.py",
+        "--operators",
+        "comparison",
+        "--output",
+        "/workspace/scratch/2818d2f05a18/pr257-evidence/original-control-inventory.json"
+      ],
+      "exit_code": 1,
+      "expected_rejection": true,
+      "gate_before_sha256": "a278e86333e6bc9a58ee7951d7c90ef01f1fa94b91c7c9870a5698490813feea",
+      "inventory_written": false
+    },
+    "reason": "The exact 1.16.0 inventory guard rejected installed pytest-gremlins1.16.1 before generating an inventory or running either native control.",
+    "run_id": 50514894632,
+    "step": "Qualify killed and surviving native controls",
+    "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50514894632"
+  },
+  "package_integrity": {
+    "pytest_gremlins": {
+      "artifacts_match": 2,
+      "version": "1.16.1",
+      "yanked": false
+    },
+    "uv": {
+      "all_published_hashes_match": true,
+      "artifact_count": 19,
+      "version": "0.13.16"
+    }
+  },
+  "primary_sources": {
+    "changelog_url": "https://github.com/mikelane/pytest-gremlins/blob/6aa19ed062f69121a4785937ab5703e02399d0ff/CHANGELOG.md",
+    "comparison_url": "https://github.com/mikelane/pytest-gremlins/compare/v1.16.0...v1.16.1",
+    "new_revision": "6aa19ed062f69121a4785937ab5703e02399d0ff",
+    "old_revision": "f621cea9ea6f3e27e6c3f677cbbcad9d89b9c94c",
+    "pypi_urls": [
+      "https://pypi.org/pypi/pytest-gremlins/1.16.0/json",
+      "https://pypi.org/pypi/pytest-gremlins/1.16.1/json",
+      "https://pypi.org/pypi/uv/0.13.16/json"
+    ],
+    "review_scope": "Official release, selected comparison/arithmetic operators, instrumentation, runner and JSON report deltas; direct official-wheel comparison on the two declared source targets."
+  },
+  "pull_request": "https://github.com/edithatogo/closer-to-whom/pull/257",
+  "qualification_evidence_sha256": "fc910f5f40d3fa3257e83eef7a61dde82cf78d99bfe1c231a2089d9b4a26e090",
+  "runtime": {
+    "installed_packages": 99,
+    "python": "Python 3.14.11",
+    "tools": {
+      "coverage": "7.15.1",
+      "hypothesis": "6.156.6",
+      "numpy": "2.5.1",
+      "polars": "1.42.1",
+      "pyarrow": "25.0.0",
+      "pytest": "9.1.1",
+      "pytest-gremlins": "1.16.1",
+      "pytest-xdist": "3.8.0",
+      "ruff": "0.15.21",
+      "scipy": "1.18.0"
+    },
+    "uv": "uv 0.13.16 (x86_64-unknown-linux-gnu)",
+    "uv_executable": "/workspace/scratch/2818d2f05a18/pr257-evidence/tools/uv",
+    "uv_executable_sha256": "75587c10da0cdd29cf7e4a60866b724ef5d56fafb006b5158c13ee86964232fc"
+  },
+  "schema_version": "1.0.0",
+  "source_binding": {
+    "changed_paths": [
+      "docs/operations/testing.md",
+      "scripts/check_mutation.py",
+      "tests/unit/test_mutation_report.py"
+    ],
+    "files_sha256": {
+      ".github/workflows/quality-frontier.yml": "9b19a5e6b796df9d024f3d6022ccd807c1bc0feafd3a46698106394a5e4ea4ab",
+      "containers/uv-requirements.txt": "fb06dcdaa0147f1f6343aed13f54990915457a8abd5c857738fee8527bf671f7",
+      "docs/operations/testing.md": "b73fa3625608983f0a78bcb3c641e96083a0e644a0d745ea52aca8c826709166",
+      "pyproject.toml": "05b9b16305943b83c092f94e21acb619e5768c2b335693049f832802374b2d53",
+      "scripts/check_mutation.py": "c48e66f7f948362ac11d4a43be68d023cbc10103b6ea26fbaa3c054cd86ddb48",
+      "src/closer_to_whom/optimisation.py": "132e0f0022ee43654195f74e813021985fbe0117cded54ca729db1a6484b4077",
+      "tests/mutation/mutation_canary.py": "4a5bdee2ee724f076177492924dec0c572bf84d7585f6c064283590d70a9d129",
+      "tests/mutation/test_controls.py": "fbcb7ac031e5bc950183fa61ca36d3bfb2ad7934e67ac964879774807ef680e2",
+      "tests/property/test_optimisation_metamorphic.py": "49c5155157e0e1eba6d79b8b849b539e0626c27dd35286af152fe57ef62aae64",
+      "tests/unit/test_mutation_report.py": "0365e40beeaa71ec8a9fc37b817e52024fe909e395ec72d97d5a68aabef5571d",
+      "tests/unit/test_optimisation.py": "8f56b0a7eecfcff7112529e1ae0f3461d622735585e50fb340a6ffbabf012c43",
+      "uv.lock": "764b9356cfb53166c1d22121ee59cae520f0b7b564786b99d1d9bbd84d9cdda3"
+    },
+    "integration_metadata_paths": [
+      "conductor/decisions/decision-log.yaml",
+      "conductor/state.yaml",
+      "conductor/tracks/QA-010-quality-frontier-testing.yaml",
+      "conductor/receipts/QA-010-mutation-update-2026-12-20.json"
+    ],
+    "main_revision": "5e46a3484e55a2183bd5e2d9fd64755680ba34e6",
+    "patch": "pr257-quality-qualification.patch",
+    "patch_sha256": "c447e90df3baa6d591a1841807f2e64a089dc43b4372eb308c8d4e58e6cae93c",
+    "pr_head": "4b6bb845e7649c148a0b035e549bf8a48fd91677",
+    "pr_head_tree": "73c8b27ea7b0dc82eb75442a901284e29835d333",
+    "pull_request": 257,
+    "repository": "https://github.com/edithatogo/closer-to-whom",
+    "verification_kind": "uncommitted local patch against exact PR head",
+    "worktree": "/workspace/scratch/2818d2f05a18/worktrees/pr257"
+  },
+  "status": "exact_release_locally_qualified_hosted_receiving_pending",
+  "verification": {
+    "codespell": "passed",
+    "controls_and_cohort": {
+      "cohort": {
+        "counts": {
+          "error": 0,
+          "pardoned": 0,
+          "survived": 0,
+          "timeout": 0,
+          "zapped": 39
+        },
+        "denominator": 39,
+        "equivalent_or_pardoned_excluded_from_denominator": 0,
+        "failures": [],
+        "generated": 39,
+        "genuine_kills": 39,
+        "kill_percent": 100.0,
+        "minimum_kill_percent": 80,
+        "qualified": true,
+        "uncovered": 0
+      },
+      "killed_control": {
+        "counts": {
+          "error": 0,
+          "pardoned": 0,
+          "survived": 0,
+          "timeout": 0,
+          "zapped": 2
+        },
+        "denominator": 2,
+        "equivalent_or_pardoned_excluded_from_denominator": 0,
+        "failures": [],
+        "generated": 2,
+        "genuine_kills": 2,
+        "kill_percent": 100.0,
+        "minimum_kill_percent": null,
+        "qualified": true,
+        "uncovered": 0
+      },
+      "survivor_control": {
+        "counts": {
+          "error": 0,
+          "pardoned": 0,
+          "survived": 1,
+          "timeout": 0,
+          "zapped": 1
+        },
+        "denominator": 2,
+        "equivalent_or_pardoned_excluded_from_denominator": 0,
+        "failures": [],
+        "generated": 2,
+        "genuine_kills": 1,
+        "kill_percent": 50.0,
+        "minimum_kill_percent": null,
+        "qualified": true,
+        "uncovered": 0
+      }
+    },
+    "exact_existing_workflow_steps": [
+      {
+        "exit_code": 0,
+        "log": "workflow-step-1.log",
+        "name": "Record toolchain and replay the bounded suites twice",
+        "script": "workflow-step-1.sh",
+        "seconds": 17.923107624053955
+      },
+      {
+        "exit_code": 0,
+        "log": "workflow-step-2.log",
+        "name": "Qualify killed and surviving native controls",
+        "script": "workflow-step-2.sh",
+        "seconds": 18.338294744491577
+      },
+      {
+        "exit_code": 0,
+        "log": "workflow-step-3.log",
+        "name": "Measure and enforce the declared optimisation cohort",
+        "script": "workflow-step-3.sh",
+        "seconds": 168.39360761642456
+      }
+    ],
+    "format": "passed; both Python files unchanged by Ruff format",
+    "git_diff_check": "passed",
+    "instrumentation_equivalence": {
+      "cohorts": [
+        {
+          "mutants": 2,
+          "source_sha256": "4a5bdee2ee724f076177492924dec0c572bf84d7585f6c064283590d70a9d129",
+          "target": "tests/mutation/mutation_canary.py"
+        },
+        {
+          "mutants": 39,
+          "source_sha256": "132e0f0022ee43654195f74e813021985fbe0117cded54ca729db1a6484b4077",
+          "target": "src/closer_to_whom/optimisation.py"
+        }
+      ],
+      "compared_fields": [
+        "mutant IDs",
+        "line numbers",
+        "operators",
+        "original AST",
+        "mutated AST",
+        "descriptions",
+        "pardons",
+        "complete instrumented AST"
+      ],
+      "evidence_sha256": {
+        "instrumentation-1.16.0.json": "3baa0332a2d96f10f64ad17b95910384e9c61664e32aed4463e2a4119fd9ef33",
+        "instrumentation-1.16.1.json": "4db0ac31beaa8bcc410c23e29a115b8de2d56cd346491299afeefbc37b1c5ebc"
+      },
+      "matched": true
+    },
+    "native_cohort_log_seconds": 166.15,
+    "replays": [
+      {
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "57",
+        "time": "6.363"
+      },
+      {
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "57",
+        "time": "0.985"
+      }
+    ],
+    "ruff": "passed",
+    "workflow_hardening": "passed",
+    "workflow_structure": "passed"
+  }
+}

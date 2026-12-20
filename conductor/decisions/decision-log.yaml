@@ -516,3 +516,40 @@ decisions:
       Correct scope metadata does not alter the packages' licences or grant a licence exception.
       The separate required full-graph audit preserves vulnerability coverage for the corrected
       development scope. Installed versions, integrity values and scientific results stay unchanged.
+  - id: DEC-047
+    date: 2026-12-20
+    status: accepted
+    decision: >-
+      Qualify the exact pytest-gremlins 1.16.1 update on the existing locked Python 3.14
+      toolchain before advancing its inventory guard. Retain the proposed uv 0.13.16
+      container tool pin and all published hashes. Preserve the existing mutation targets,
+      operators, 80 percent genuine-kill floor, zero pardons, 100-mutant cap, 30-second
+      per-mutant timeout and five-minute pull-request budget. Keep future versions rejected.
+    rationale: >-
+      The existing guard correctly stopped PR257 before native controls ran. Official package
+      review, identical instrumentation on both declared targets, two deterministic replays,
+      both killed/surviving controls and all 39 genuine optimisation kills qualify this exact
+      update locally. Ordinary protected receiving checks must qualify the committed source
+      before integration; missing historical scientific inputs remain a separate explicit hold.
+  - id: DEC-048
+    date: 2026-12-20
+    status: accepted
+    decision: >-
+      Accept the pinned central merge-conflict reconciliation caller through GitHub's supported
+      reusable-job schema, preserving cache-mode none and read-only permissions. Require
+      executable-job timeouts in the called workflow rather than adding an unsupported caller
+      timeout. Retain immutable-reference validation, reject executable-only caller settings,
+      and track the central main branch through a truthful digest comment and native Renovate tests.
+      Give the npm manager exact discovery scope for its one tracked private validator manifest,
+      retaining every other inherited test, fixture and vendor exclusion. Verify actual native
+      file discovery before extraction and fail if the tracked manifest scope changes.
+    rationale: >-
+      PR268 failed because the local checker incorrectly treated a reusable caller as an
+      executable job and the immutable pin lacked its native tracking comment. The reviewed
+      pinned callee has a 12-minute timeout and rejects a mismatched standards revision. The
+      local native test qualifies all 112 references, including this caller, while a regression
+      binds its two revision fields. Ordinary hosted RE2 installation and protected receiving
+      remain required; the successful verified local binary transport is recorded separately.
+      Native discovery review also showed the inherited tests exclusion hid the validator manifest
+      from hosted intake, despite the extraction-only test passing. Exclude installed third-party
+      validator files from spelling so the authored-source gate also works after native setup.

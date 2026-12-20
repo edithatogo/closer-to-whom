@@ -17,12 +17,33 @@ GITHUB_ACTION_PATH = re.compile(
 )
 FULL_SHA = re.compile(r"^[0-9a-f]{40}$")
 DOCKER_ACTION = re.compile(r"docker://[A-Za-z0-9][A-Za-z0-9._:/-]*@sha256:[0-9a-f]{64}")
+REUSABLE_WORKFLOW_PATH = re.compile(r"\.github/workflows/[A-Za-z0-9_.-]+\.ya?ml")
+# GitHub's caller-job schema excludes executable-job settings such as timeout-minutes.
+# https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations
+REUSABLE_JOB_KEYS = frozenset(
+    {
+        "name",
+        "uses",
+        "with",
+        "secrets",
+        "strategy",
+        "needs",
+        "if",
+        "concurrency",
+        "permissions",
+        "cache-mode",
+    }
+)
 DANGEROUS = ("pull_request_target",)
 
 
 def _reference_failures(value: object, workflow_name: str, *, reusable: bool = False) -> list[str]:
     if not isinstance(value, str) or not value:
         return [f"{workflow_name}: action reference must be a non-empty string"]
+    if reusable:
+        path = value[2:] if value.startswith("./") else value.rpartition("@")[0].split("/", 2)[-1]
+        if not REUSABLE_WORKFLOW_PATH.fullmatch(path):
+            return [f"{workflow_name}: invalid reusable workflow path: {value}"]
     if value.startswith("./"):
         parts = value[2:].split("/")
         if all(part and part not in {".", ".."} for part in parts):
@@ -42,6 +63,16 @@ def _reference_failures(value: object, workflow_name: str, *, reusable: bool = F
     return [f"{workflow_name}: mutable or non-commit action reference: {value}"]
 
 
+def _reusable_job_failures(job: dict[str, Any], workflow_name: str) -> list[str]:
+    failures = _reference_failures(job.get("uses"), workflow_name, reusable=True)
+    unsupported = set(job) - REUSABLE_JOB_KEYS
+    if unsupported:
+        failures.append(
+            f"{workflow_name}: unsupported reusable-workflow job keys: {', '.join(sorted(unsupported))}"
+        )
+    return failures
+
+
 def _workflow_action_reference_failures(payload: Any, workflow_name: str) -> list[str]:
     if not isinstance(payload, dict):
         return [f"{workflow_name}: top-level workflow is not a mapping"]
@@ -54,7 +85,7 @@ def _workflow_action_reference_failures(payload: Any, workflow_name: str) -> lis
             failures.append(f"{workflow_name}:{job_name}: job is not a mapping")
             continue
         if "uses" in job:
-            failures.extend(_reference_failures(job["uses"], workflow_name, reusable=True))
+            failures.extend(_reusable_job_failures(job, f"{workflow_name}:{job_name}"))
         steps = job.get("steps", [])
         if not isinstance(steps, list):
             failures.append(f"{workflow_name}:{job_name}: steps is not a list")
@@ -101,7 +132,7 @@ def main() -> int:
         for job_name, job in jobs.items():
             if not isinstance(job, dict):
                 continue
-            if "timeout-minutes" not in job:
+            if "uses" not in job and "timeout-minutes" not in job:
                 warnings.append(f"{path.name}:{job_name}: no timeout-minutes")
         failures.extend(_workflow_action_reference_failures(payload, path.name))
     if warnings:

@@ -1,6 +1,6 @@
 schema_version: "1.0.0"
 project_id: closer-to-whom
-updated_at: 2026-12-19
+updated_at: 2026-12-20
 version: "0.2.0"
 active_track: CTW-080-national-scientific-completeness
 phase: scientific_method_qualification
@@ -61,8 +61,8 @@ verification_status:
   profile: quality_frontier_completed
   status: software_assurance_qualified_scientific_replay_held
   receipt: conductor/receipts/SEC-023-completion-2026-12-19.json
-  tests: 667
-  test_count_basis: actual_locked_full_method_integration_pytest_success
+  tests: 677
+  test_count_basis: actual_locked_make_check_pytest_success_after_reusable_workflow_integration
   test_count_is_pass: true
   make_check: failed_missing_four_original_frozen_scientific_inputs_before_materialization
   native_application_coverage: passed
@@ -156,3 +156,23 @@ release_status:
     The clean main revision passed all 27 required release gates; the signed release candidate is
     published to GitHub and Zenodo, and independent recovery verification passed. The claim boundary
     remains research-software-only and does not establish clinical or operational authority.
+maintenance_followthrough:
+  mutation_engine_update:
+    exact_release: pytest-gremlins_1.16.1
+    pull_request: https://github.com/edithatogo/closer-to-whom/pull/257
+    receipt: conductor/receipts/QA-010-mutation-update-2026-12-20.json
+    local_native_qualification: all_39_genuine_kills_both_controls_and_two_replays_passed
+    hosted_receiving: all_11_PR_and_8_main_workflows_passed
+    receiving_receipt: conductor/receipts/QA-010-mutation-update-received-2026-12-20.json
+    qualified_head: 2f1db23cbfe76ed5ed72622c0fe12c3bdcb22d4b
+    received_revision: 637ab087e928a37acb3e71387f3e231fe7b7fbe9
+  reusable_workflow_caller:
+    pull_request: https://github.com/edithatogo/closer-to-whom/pull/268
+    receipt: conductor/receipts/SEC-023-reusable-caller-2026-12-20.json
+    native_policy_tests: 10
+    total_native_tests: 23
+    immutable_action_and_workflow_references: 112
+    local_qualification: combined_10_policy_tests_and_constituent_archive_migration_checks_passed
+    combined_native_verification: pending_for_hosted_source
+    ordinary_hosted_installation: pending_for_new_source
+    hosted_npm_discovery: pending_receiving_after_native_scope_repair

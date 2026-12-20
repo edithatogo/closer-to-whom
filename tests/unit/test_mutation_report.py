@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import sys
 from collections import Counter
 from pathlib import Path
 from runpy import run_path
@@ -11,7 +12,22 @@ import pytest
 
 ROOT = Path(__file__).parents[2]
 _CHECKER = run_path(ROOT / "scripts" / "check_mutation.py")
+_INVENTORY = _CHECKER["inventory"]
 _QUALIFY = _CHECKER["qualify"]
+
+
+@pytest.mark.parametrize("installed", ["1.16.0", "1.16.1rc1", "1.16.1.post1", "1.16.2"])
+def test_unqualified_engine_is_rejected_before_import(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, installed: str
+) -> None:
+    def installed_version(name: str) -> str:
+        assert name == "pytest-gremlins"
+        return installed
+
+    monkeypatch.setitem(_INVENTORY.__globals__, "version", installed_version)
+    monkeypatch.setitem(sys.modules, "pytest_gremlins.instrumentation", None)
+    with pytest.raises(ValueError, match="Qualify a new pytest-gremlins version"):
+        _INVENTORY(tmp_path / "unread_subject.py", "comparison")
 
 
 def _fixture(tmp_path: Path, statuses: tuple[str, ...] = ("zapped",) * 4 + ("survived",)):
