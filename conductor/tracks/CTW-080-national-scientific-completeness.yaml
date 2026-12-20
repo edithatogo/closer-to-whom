@@ -65,11 +65,14 @@ work_packages:
   - id: CTW-080g
     title: Frozen-input recovery and scientific replay
     status: in_progress
+    read_only_verifier: make retained-scientific-verify
+    retained_verification_status: existing_candidate_verified_original_replay_still_held
     evidence_receipts:
       - conductor/receipts/CTW-080g-source-recovery-continuation-2026-12-19.json
       - conductor/receipts/CTW-080g-matrix-alignment-2026-12-19.json
       - conductor/receipts/CTW-080g-candidate-receiving-2026-12-19.json
       - conductor/receipts/CTW-080-current-method-candidate-2026-12-19.json
+      - conductor/receipts/CTW-080g-retained-verification-2026-12-20.json
     acceptance:
       - Recover the four required scientific inputs from approved storage or deterministic reconstruction using their recorded sources, rights, and exact SHA256 identities.
       - Treat any new Stats NZ API capture as a separate acquisition with current attribution, terms evidence, and transformation notices; verify its bytes against the frozen source before using it for reconstruction.
@@ -84,6 +87,7 @@ work_packages:
       - Accept a local NZDep workbook only when its regular-file bytes match the frozen SHA256; record verified local transport and exclude the raw workbook from common evidence artifacts.
       - Preserve failed-stage evidence and identify receiving exceptions explicitly; omit only .gitkeep placeholders from derived-input retention without relaxing scientific-file validation or synthesizing missing artifact members.
       - Qualify changed analysis methods separately and offline against explicitly pinned completed-candidate and routing receipts, checking every retained member, producer revision, current clean commit, and active locked scientific runtime. Require all current method contracts, preserve the original replay guard, and retain outputs without adopting a new freeze.
+      - Verify a saved current candidate in place using an independent receipt pin, exact producer and imported model sources, recorded runtime, complete current inventory and consumed-input lineage; require current contracts without regenerating, importing, fetching, overwriting or adopting scientific outputs.
 verification_contract:
   - Every new national report has a schema, deterministic generator, tests, source and assumption fingerprints, and an immutable receipt.
   - make check passes and the hosted analysis artifact independently validates.

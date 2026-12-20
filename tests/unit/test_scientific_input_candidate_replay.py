@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import shutil
 import subprocess
 import sys
 from collections.abc import Iterator
@@ -283,6 +284,31 @@ def test_new_method_reports_bind_rates_product_evidence_and_core_receipt(modern_
     assert result["status"] == "passed"
     assert len(result["extension_inputs"]) == 5
     assert len(result["source_bound_frontier_inputs"]) == 5
+
+
+def test_retained_layout_resolves_sources_without_worktree_data_or_reports(
+    modern_bound_tree, tmp_path
+) -> None:
+    expected = replay.verify_source_bindings(modern_bound_tree)
+    retained = tmp_path / "saved-layout"
+    retained.mkdir()
+    shutil.move(modern_bound_tree / "data/derived", retained / "inputs")
+    shutil.move(modern_bound_tree / "reports", retained / "reports")
+    assert (
+        replay.verify_source_bindings(
+            modern_bound_tree,
+            input_dir=retained / "inputs",
+            reports_root=retained / "reports",
+        )
+        == expected
+    )
+    write(retained / "inputs/route-matrix.parquet", {"different_synthetic_input": True})
+    with pytest.raises(ValueError, match="complete candidate input set"):
+        replay.verify_source_bindings(
+            modern_bound_tree,
+            input_dir=retained / "inputs",
+            reports_root=retained / "reports",
+        )
 
 
 @pytest.mark.parametrize(

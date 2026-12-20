@@ -5,7 +5,9 @@ from __future__ import annotations
 import importlib.metadata
 import json
 import os
+import shutil
 import subprocess
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
@@ -13,6 +15,56 @@ from typing import Any
 import pytest
 from scripts import qualify_retained_scientific_candidate as qualification
 from scripts import replay_scientific_input_candidate as replay
+from scripts import verify_retained_scientific_candidate as verification
+
+
+@pytest.fixture
+def saved_current(retained: SimpleNamespace, monkeypatch: pytest.MonkeyPatch) -> SimpleNamespace:
+    """Exercise only transport using the existing synthetic native-stage fixture."""
+    _native_fixture(retained, monkeypatch)
+    retained.qualified = _qualify(retained)
+    retained.output_pin = replay.sha256(retained.output / "receipt.json")
+    (retained.output / "README.md").write_text("Synthetic supplemental metadata, not indexed.\n")
+    retained.verification_calls = []
+
+    def no_execution(*args, **kwargs):
+        pytest.fail("Verification must not invoke native stages or create a worktree")
+
+    def contracts(*, report_dir, source_root, allow_historical):
+        assert report_dir == retained.output / "reports/national-analysis"
+        assert source_root == retained.root
+        assert allow_historical is False
+        retained.verification_calls.append("contracts")
+        return retained.qualified["cross_report_validation"]
+
+    def bindings(source_root, *, input_dir, reports_root):
+        assert source_root == retained.root
+        assert input_dir == retained.output / "inputs"
+        assert reports_root == retained.output / "reports"
+        retained.verification_calls.append("bindings")
+        return {"status": "passed", "synthetic_transport_fixture": True}
+
+    monkeypatch.setattr(replay, "python_command", no_execution)
+    monkeypatch.setattr(replay, "detached_worktree", no_execution)
+    monkeypatch.setattr(verification.scientific, "validate", contracts)
+    monkeypatch.setattr(replay, "verify_source_bindings", bindings)
+    return retained
+
+
+def _verify_saved(case: SimpleNamespace) -> dict[str, Any]:
+    return verification.verify(case.output, receipt_sha256=case.output_pin, source_root=case.root)
+
+
+def _pin_saved(case: SimpleNamespace, receipt: dict[str, Any]) -> None:
+    replay.write_json(case.output / "receipt.json", receipt)
+    case.output_pin = replay.sha256(case.output / "receipt.json")
+
+
+def _refresh_saved_member(case: SimpleNamespace, relative: str) -> dict[str, Any]:
+    receipt = replay.read_object(case.output / "receipt.json")
+    receipt["files"][relative] = _inventory(case.output)[relative]
+    _pin_saved(case, receipt)
+    return receipt
 
 
 def _git(root: Path, *arguments: str) -> str:
@@ -75,6 +127,14 @@ def retained(tmp_path: Path) -> SimpleNamespace:
     (root / "compose.osrm.yaml").write_text("# Synthetic unchanged engine fixture\n")
     _write(root, "data/public/frozen.json", {"classification": "synthetic"})
     _write(root, "src/method.json", {"synthetic_method": "previous"})
+    for name, module in list(sys.modules.items()):
+        if name == "closer_to_whom" or name.startswith("closer_to_whom."):
+            suffix = "/__init__.py" if hasattr(module, "__path__") else ".py"
+            target = root / f"src/{name.replace('.', '/')}{suffix}"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(module.__file__, target)
+    (root / "scripts").mkdir()
+    shutil.copy2(Path(qualification.__file__), root / "scripts" / Path(qualification.__file__).name)
     (root / "data/derived").mkdir()
     (root / "data/derived/.gitkeep").touch()
     for name in qualification.STAGE_REPORTS:
@@ -245,6 +305,173 @@ def _native_fixture(
         lambda worktree: {"status": "passed", "fixture_only": True},
     )
     return called
+
+
+def test_saved_verification_needs_only_current_members_and_preserves_all_originals(saved_current):
+    before = verification._snapshot(saved_current.output)
+    source_before = replay.tracked_snapshot(saved_current.root)
+    shutil.rmtree(saved_current.routing)
+    shutil.rmtree(saved_current.candidate)
+    result = _verify_saved(saved_current)
+    assert result["status"] == "retained_current_candidate_verified_without_regeneration"
+    assert result["analysis_source_revision"] == saved_current.current
+    assert result["verified_current_members"] == 54
+    assert result["verified_native_reports"] == result["verified_candidate_sidecars"] == 10
+    assert result["verified_consumed_input_bindings"] == 19
+    assert result["full_parent_inventory_reverification"] is False
+    assert result["generators_executed"] is result["data_import_performed"] is False
+    assert result["source_acquisition_performed"] is result["publication_performed"] is False
+    assert result["unindexed_members_preserved_not_scientifically_validated"] == ["README.md"]
+    assert saved_current.verification_calls == ["contracts", "bindings"]
+    assert verification._snapshot(saved_current.output) == before
+    assert replay.tracked_snapshot(saved_current.root) == source_before
+
+
+def test_saved_verification_requires_previously_known_receipt_pin(saved_current):
+    saved_current.output_pin = "0" * 64
+    with pytest.raises(ValueError, match="explicit SHA256 pin"):
+        _verify_saved(saved_current)
+    assert not saved_current.verification_calls
+
+
+@pytest.mark.parametrize(
+    "relative",
+    [
+        "inputs/national-demand-cells.parquet",
+        "reports/national-analysis/scenario_summary.json",
+        "logs/materialize_national_analysis.log",
+    ],
+)
+def test_saved_verification_hashes_even_unconsumed_current_members(saved_current, relative):
+    path = saved_current.output / relative
+    assert path.is_file()
+    path.write_bytes(path.read_bytes() + b" ")
+    with pytest.raises(ValueError, match="Retained size mismatch"):
+        _verify_saved(saved_current)
+    assert not saved_current.verification_calls
+
+
+def test_saved_verification_rejects_missing_and_unindexed_required_members(saved_current):
+    relative = "reports/national-analysis/voi_outputs.candidate.json"
+    path = saved_current.output / relative
+    path.unlink()
+    with pytest.raises(ValueError, match="unavailable"):
+        _verify_saved(saved_current)
+    receipt = replay.read_object(saved_current.output / "receipt.json")
+    del receipt["files"][relative]
+    _pin_saved(saved_current, receipt)
+    with pytest.raises(ValueError, match="required member"):
+        _verify_saved(saved_current)
+
+
+def test_saved_verification_checks_parent_identity_beyond_outer_member_hash(saved_current):
+    relative = "parent-receipts/previous-scientific.json"
+    path = saved_current.output / relative
+    parent = replay.read_object(path)
+    parent["candidate_id"] = "different-synthetic-candidate"
+    replay.write_json(path, parent)
+    receipt = _refresh_saved_member(saved_current, relative)
+    receipt["previous_candidate_receipt_sha256"] = replay.sha256(path)
+    _pin_saved(saved_current, receipt)
+    with pytest.raises(ValueError, match="different candidate identity"):
+        _verify_saved(saved_current)
+
+
+def test_saved_verification_rejects_mixed_consumed_inputs_even_if_current_rehashed(saved_current):
+    relative = "inputs/national-demand-cells.parquet"
+    _write(saved_current.output, relative, {"classification": "synthetic", "other_input": True})
+    receipt = _refresh_saved_member(saved_current, relative)
+    receipt["copied_input_sha256"]["data/derived/national-demand-cells.parquet"] = replay.sha256(
+        saved_current.output / relative
+    )
+    _pin_saved(saved_current, receipt)
+    with pytest.raises(ValueError, match="differs from the embedded prior receipt"):
+        _verify_saved(saved_current)
+
+
+def test_saved_verification_rejects_promoted_report_sidecar(saved_current):
+    relative = "reports/national-analysis/voi_outputs.candidate.json"
+    sidecar = replay.read_object(saved_current.output / relative)
+    sidecar["replacement_freeze_approved"] = True
+    _write(saved_current.output, relative, sidecar)
+    _refresh_saved_member(saved_current, relative)
+    with pytest.raises(ValueError, match="sidecar identity or boundary"):
+        _verify_saved(saved_current)
+
+
+def test_saved_verification_requires_fresh_current_contracts(saved_current):
+    saved_current.qualified["cross_report_validation"]["method_contracts"][
+        "source_bound_frontier"
+    ] = "historical_recognition_only"
+    with pytest.raises(ValueError, match="current method contract"):
+        _verify_saved(saved_current)
+    assert saved_current.verification_calls == ["contracts"]
+
+
+@pytest.mark.parametrize("change", ["wrong_revision", "dirty_source", "runtime_mismatch"])
+def test_saved_verification_requires_exact_clean_source_and_runtime(
+    saved_current, monkeypatch, change
+):
+    if change == "wrong_revision":
+        _git(saved_current.root, "checkout", "--quiet", saved_current.previous)
+    elif change == "dirty_source":
+        _write(
+            saved_current.root, "src/method.json", {"classification": "synthetic", "dirty": True}
+        )
+    else:
+        original = importlib.metadata.version
+        monkeypatch.setattr(
+            importlib.metadata,
+            "version",
+            lambda name: "0.0.0" if name == "numpy" else original(name),
+        )
+    with pytest.raises(ValueError):
+        _verify_saved(saved_current)
+    assert not saved_current.verification_calls
+
+
+def test_saved_verification_rejects_different_imported_method_source(saved_current, monkeypatch):
+    original = verification.scientific.validate_capacity_cost_accounting.__module__
+    substitute = saved_current.output.parent / "different-model.py"
+    substitute.write_text("# Synthetic mismatched installed module source\n")
+    monkeypatch.setattr(sys.modules[original], "__file__", str(substitute))
+    with pytest.raises(ValueError, match="Imported model source differs"):
+        _verify_saved(saved_current)
+    assert not saved_current.verification_calls
+
+
+def test_saved_verification_requires_recorded_runtime_beyond_python_family(saved_current):
+    receipt = replay.read_object(saved_current.output / "receipt.json")
+    family, patch = receipt["runtime"]["python"].rsplit(".", 1)
+    receipt["runtime"]["python"] = f"{family}.{int(patch) + 1}"
+    _pin_saved(saved_current, receipt)
+    with pytest.raises(ValueError, match="recorded qualification runtime"):
+        _verify_saved(saved_current)
+    assert not saved_current.verification_calls
+
+
+@pytest.mark.parametrize("tree", ["data/public", "data/derived", "reports"])
+def test_verification_receipt_cannot_enter_the_verifier_scientific_trees(
+    tmp_path, monkeypatch, tree
+):
+    monkeypatch.setattr(verification, "ROOT", tmp_path)
+    target = tmp_path / tree / "new-verification.json"
+    target.parent.mkdir(parents=True)
+    with pytest.raises(ValueError, match="scientific data/report trees"):
+        verification._write_receipt(target, {"status": "synthetic"}, ())
+    assert not target.exists()
+
+
+def test_verification_receipt_is_explicit_new_metadata_outside_protected_sources(tmp_path):
+    protected = tmp_path / "protected"
+    protected.mkdir()
+    with pytest.raises(ValueError, match="new file outside"):
+        verification._write_receipt(protected / "new.json", {}, (protected,))
+    target = tmp_path / "verification.json"
+    verification._write_receipt(target, {"status": "synthetic"}, (protected,))
+    with pytest.raises(ValueError, match="new file outside"):
+        verification._write_receipt(target, {"status": "replacement"}, (protected,))
+    assert replay.read_object(target) == {"status": "synthetic"}
 
 
 def test_offline_qualification_uses_exact_commit_and_retains_complete_new_outputs(

@@ -602,8 +602,20 @@ def _modern_source_paths(reports: Path) -> dict[str, dict[str, str]]:
     return paths
 
 
-def _verify_frontier_source_bindings(worktree: Path, reports: Path) -> dict[str, str]:
+def _binding_file(source_root: Path, relative: str, input_dir: Path, reports_root: Path) -> Path:
+    """Resolve a declared binding in either a worktree or a retained candidate layout."""
+    if relative.startswith("data/derived/"):
+        return safe_file(input_dir, relative.removeprefix("data/derived/"))
+    if relative.startswith("reports/"):
+        return safe_file(reports_root, relative.removeprefix("reports/"))
+    return safe_file(source_root, relative)
+
+
+def _verify_frontier_source_bindings(
+    source_root: Path, input_dir: Path, reports_root: Path
+) -> dict[str, str]:
     """Bind the nested frontier to the actual candidate bytes, including the core receipt."""
+    reports = reports_root / "national-analysis"
     report = read_object(reports / "optimisation-comparison.json")
     if report.get("schema_version") != "1.1.0":
         return {}
@@ -614,10 +626,15 @@ def _verify_frontier_source_bindings(worktree: Path, reports: Path) -> dict[str,
         "scenario_summary": "reports/national-analysis/scenario_summary.json",
         "core_receipt": "reports/national-analysis/receipt.json",
     }
-    expected = {key: sha256(worktree / path) for key, path in paths.items()}
+    expected = {
+        key: sha256(_binding_file(source_root, path, input_dir, reports_root))
+        for key, path in paths.items()
+    }
     if report.get("source_bound_frontier", {}).get("source_inputs") != expected:
         raise ValueError("Candidate source binding mismatch: source_bound_frontier")
-    costs = read_object(worktree / paths["travel_cost_parameters"])
+    costs = read_object(
+        _binding_file(source_root, paths["travel_cost_parameters"], input_dir, reports_root)
+    )
     rate = [row for row in costs.get("parameters", []) if row.get("id") == "K01"]
     if (
         len(rate) != 1
@@ -629,9 +646,13 @@ def _verify_frontier_source_bindings(worktree: Path, reports: Path) -> dict[str,
     return expected
 
 
-def verify_source_bindings(worktree: Path) -> dict[str, Any]:
+def verify_source_bindings(
+    worktree: Path, *, input_dir: Path | None = None, reports_root: Path | None = None
+) -> dict[str, Any]:
     """Independently reject reports generated from stale or mixed input files."""
-    reports = worktree / "reports/national-analysis"
+    input_dir = worktree / "data/derived" if input_dir is None else input_dir
+    reports_root = worktree / "reports" if reports_root is None else reports_root
+    reports = reports_root / "national-analysis"
     core = read_object(reports / "receipt.json")
     if core.get("status") != "completed_source_backed_aggregate_analysis":
         raise ValueError("Core candidate analysis did not complete")
@@ -642,7 +663,10 @@ def verify_source_bindings(worktree: Path) -> dict[str, Any]:
         "spatial_sensitivity_osrm_routes": "data/derived/route-matrix-spatial-sensitivity.parquet",
         "travel_cost_parameters": "reports/travel-cost-parameters.json",
     }
-    expected = {key: sha256(worktree / path) for key, path in core_paths.items()}
+    expected = {
+        key: sha256(_binding_file(worktree, path, input_dir, reports_root))
+        for key, path in core_paths.items()
+    }
     if core.get("inputs") != expected:
         raise ValueError("Core reports do not bind the complete candidate input set")
     outputs = core.get("outputs", [])
@@ -688,7 +712,7 @@ def verify_source_bindings(worktree: Path) -> dict[str, Any]:
         source_inputs = read_object(reports / f"{name}.json").get("source_inputs", {})
         observed[name] = {}
         for key, path in mapping.items():
-            digest = sha256(worktree / path)
+            digest = sha256(_binding_file(worktree, path, input_dir, reports_root))
             if source_inputs.get(key) != digest:
                 raise ValueError(f"Candidate source binding mismatch: {name}.{key}")
             observed[name][key] = digest
@@ -696,7 +720,9 @@ def verify_source_bindings(worktree: Path) -> dict[str, Any]:
         "status": "passed",
         "core_inputs": expected,
         "extension_inputs": observed,
-        "source_bound_frontier_inputs": _verify_frontier_source_bindings(worktree, reports),
+        "source_bound_frontier_inputs": _verify_frontier_source_bindings(
+            worktree, input_dir, reports_root
+        ),
     }
 
 

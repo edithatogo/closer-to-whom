@@ -1,5 +1,8 @@
 import importlib.util
+import shutil
 from pathlib import Path
+
+import pytest
 
 
 def _module():
@@ -48,3 +51,20 @@ def test_national_reports_form_a_claim_bounded_scientific_set() -> None:
     assert transport["status"] == "not_estimated"
     assert transport["source_context"]["source_ids"] == ["candidate.healthnz-nta"]
     assert "uptake" in transport["source_context"]["boundary"]
+
+
+def test_explicit_report_directory_preserves_historical_default_behavior(tmp_path, monkeypatch):
+    checker = _module()
+    expected = checker.validate()
+    report_dir = tmp_path / "retained-reports"
+    shutil.copytree(checker.REPORT_DIR, report_dir)
+    monkeypatch.setattr(checker, "REPORT_DIR", tmp_path / "unavailable-default")
+    assert checker.validate(report_dir=report_dir, source_root=checker.ROOT) == expected
+
+
+def test_explicit_verification_cannot_accept_historical_method_contracts():
+    checker = _module()
+    with pytest.raises(ValueError, match="schema"):
+        checker.validate(
+            report_dir=checker.REPORT_DIR, source_root=checker.ROOT, allow_historical=False
+        )

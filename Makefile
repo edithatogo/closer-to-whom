@@ -5,7 +5,7 @@ UV ?= uv
 SEED ?= 20260711
 OUT ?= artifacts/demo
 
-.PHONY: help bootstrap sync sync-locked lock generate format lint typecheck test test-fast contracts governance security docs build demo benchmark clean-room check verify full release-gate release archive clean repository-controls scientific-inputs scientific-oracles
+.PHONY: help bootstrap sync sync-locked lock generate format lint typecheck test test-fast contracts governance security docs build demo benchmark clean-room check verify full release-gate release archive clean repository-controls scientific-inputs scientific-oracles retained-scientific-verify
 
 help: ## Show available targets
 	@awk 'BEGIN {FS = ":.*## "; printf "Usage: make <target>\n\n"} /^[a-zA-Z0-9_-]+:.*## / {printf "  %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -49,6 +49,11 @@ test-fast: ## Fast local unit and property tests
 
 scientific-oracles: ## Check independent numerical references and retain exact fixture/source hashes
 	$(UV) run python -m scripts.check_scientific_oracles --receipt artifacts/scientific-oracle-receipt.json
+
+retained-scientific-verify: ## Verify a pinned saved candidate without regenerating scientific outputs
+	$(UV) run --offline --locked --no-sync python -m scripts.verify_retained_scientific_candidate \
+		--candidate-dir "$(CANDIDATE)" --receipt-sha256 "$(RECEIPT_SHA256)" \
+		--source-root "$(SOURCE_ROOT)" $(if $(RECEIPT),--receipt "$(RECEIPT)",)
 
 test: ## Full test suite with branch coverage gate
 	HYPOTHESIS_PROFILE=ci_extended $(UV) run pytest \

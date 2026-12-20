@@ -132,3 +132,66 @@ prior bundles and the invoking checkout remained unchanged. The original
 historical replay gate remains held. This receiving record describes the stated
 analysis revision; later source changes require their own receiving checks or
 an explicit, verified account of unchanged scientific implementation files.
+
+## Verify saved outputs without regenerating them
+
+Use `scripts.verify_retained_scientific_candidate` when the ten reports have
+already been qualified and only the saved current candidate is available. This
+command reads the candidate in place. It does not call the seven-stage analysis
+plan, import data into a checkout, create a worktree, fetch sources or replace
+historical reports. The no-argument national checker continues to recognise the
+exact committed historical reports; this separate command requires all three
+current contracts.
+
+Prepare a clean checkout of the exact `analysis_source_revision` recorded in the
+known qualification receipt. This is the **original analysis source**, not a claim
+that the new verifier generated those reports. The received candidate above uses
+`70cea8b611714f142b24fe214857d71ddb7e3908`. In a clone containing only the squash merge,
+that earlier commit may need explicit preparation from the preserved PR reference
+before going offline. The verifier itself never fetches missing Git objects.
+
+Run from the checkout containing the new verifier, using its locked environment
+and an independently known receipt digest:
+
+```bash
+make retained-scientific-verify \
+  CANDIDATE=/path/to/saved-current-candidate \
+  RECEIPT_SHA256="$CTW_QUALIFIED_RECEIPT_SHA256" \
+  SOURCE_ROOT=/path/to/clean-original-analysis-checkout \
+  RECEIPT=/path/to/new-verification-receipt.json
+```
+
+The equivalent module invocation accepts `--candidate-dir`, `--receipt-sha256`,
+`--source-root` and optional `--receipt`. With no receipt output path, it prints
+the result only. An output receipt must be a new file outside both input
+directories and outside the verifier checkout's scientific `data/public`,
+`data/derived` and `reports` trees. Ordinary `artifacts/` metadata remains allowed.
+
+Verification checks every indexed current member, all ten reports and their ten
+candidate sidecars, the embedded parent receipt identities, and the 19 consumed
+input bindings. It verifies producer source inventories against the recorded Git
+objects, the clean original analysis revision, the recorded source compatibility
+and qualifier hash, and the active locked scientific runtime. It then applies the
+existing current contracts and source-binding checks to the explicit candidate
+paths. The output records the new verifier and helper hashes separately from the
+original analysis revision. Imported model validators and their loaded package
+dependencies must match that selected producer's source bytes. The active Python
+patch version, implementation, family pin and seven package versions must match
+the qualification receipt as well as the lock; the executable's installation path
+may differ. Both candidate bytes and tracked analysis-source files are checked
+again before success.
+
+The received current candidate contains 54 indexed members. Its separately saved
+`README.md` is observed and preserved but is not in the original pinned inventory;
+the output lists it as unindexed metadata, without scientific validation. The two
+embedded parent receipts preserve their original 359- and 560-member inventories,
+but those full parent bundles are not required or reverified here. The result
+therefore explicitly records `full_parent_inventory_reverification: false`.
+
+Status `retained_current_candidate_verified_without_regeneration` confirms
+integrity and current-contract verification of previously qualified outputs. It
+does not establish another analysis run, numerical recalculation, full parent
+data revalidation, historical frozen-input replay, replacement-freeze approval,
+publication or empirical qualification. Synthetic unit fixtures exercise the
+transport and refusal boundaries; they do not supply national data or replace
+verification of the actual retained candidate.

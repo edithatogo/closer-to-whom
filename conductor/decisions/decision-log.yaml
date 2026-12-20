@@ -553,3 +553,22 @@ decisions:
       Native discovery review also showed the inherited tests exclusion hid the validator manifest
       from hosted intake, despite the extraction-only test passing. Exclude installed third-party
       validator files from spelling so the authored-source gate also works after native setup.
+  - id: DEC-049
+    date: 2026-12-20
+    status: accepted
+    decision: >-
+      Support read-only verification of the previously qualified current-method candidate
+      recovered from retained storage. Require an independently known receipt hash, every indexed
+      member, report and sidecar, embedded parent identities and consumed-input lineage, the exact
+      clean original analysis source, matching imported model bytes, and the recorded locked runtime.
+      Reuse the current scientific contracts and source-binding validators through explicit paths.
+      Keep verification receipts outside protected scientific data and report trees.
+    rationale: >-
+      The saved current candidate is available, but the existing qualification command would
+      regenerate outputs and require the full parent bundles. Its known receipt can instead
+      qualify the retained bytes and current contracts without claiming another analysis run or
+      revalidating unused parent data. Actual verification and independent review matched all 54
+      indexed members, ten reports and sidecars, 19 consumed inputs, eight imported model modules
+      and the recorded runtime while preserving the original bytes. This infrastructure does not
+      recover the four historical inputs, change methods or assumptions, adopt a replacement freeze,
+      publish results or close the remaining empirical treatment, cost, capacity and frontier scope.
