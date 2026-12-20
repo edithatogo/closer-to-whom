@@ -1,31 +1,82 @@
 schema_version: "1.0.0"
-policy_id: SEC-020e
-authoritative_update_system: dependabot
+policy_id: SEC-023-dependency-ownership
+supersedes: SEC-020e
+authoritative_update_system: renovate
+migration:
+  status: received
+  issue: https://github.com/edithatogo/closer-to-whom/issues/187
+  dashboard: https://github.com/edithatogo/closer-to-whom/issues/214
+  central_preset: github>edithatogo/renovate-config
+  reviewed_preset_revision: c16e72dbc29f0df4a06b2ea7094ebb5e3b539970
+  dependabot_config_retained: false
+  receiving_revision: de880ea59e46939c7b3e67c03165e7ac6ee97906
+  receiving_evidence: https://github.com/edithatogo/closer-to-whom/issues/214
+  receiving_observed_at: "2026-12-19T10:02:18Z"
+  receiving_dashboard_body_sha256: bde5336c2f64bab38f66b42044eb814b1fd20543a208900812c51a7cba751d01
+  native_validation: https://github.com/edithatogo/closer-to-whom/actions/runs/50473376052
+  native_tested_merge_revision: 24b53cdcb5abfc0e3e8fa52e5b11d3d2d5834eaf
+  native_and_received_tree: 8c2163e0598fa363884cc24c8085eda270f45ac8
+  verified_before_retirement:
+    - Strict native validation and all six effective-policy/extraction tests passed on the received tree.
+    - Hosted intake retained all 105 immutable Action references across 26 workflow files.
+    - Hosted intake detected Python manifests, SciPy, hashed uv requirements and scheduled uv lockfile maintenance.
+    - Hosted intake detected both Dockerfiles and Docker Compose without lookup or configuration errors.
+    - The dashboard cleared every Python 3.15 proposal and Renovate closed pull request 229 unmerged.
+    - Native extraction verified the Python 3.14 restriction and both deliberate Rust stable channels.
 ecosystems:
   python:
     manifest: pyproject.toml
     lockfile: uv.lock
-    owner: dependabot
+    owner: renovate
     schedule: weekly
-    grouping: python-runtime
+    grouping: python non-major updates
     automerge: false
+    managers: [pep621, pip_requirements]
+    additional_manifests: [containers/uv-requirements.txt]
   github-actions:
     manifest: .github/workflows
-    owner: dependabot
+    owner: renovate
     schedule: weekly
-    grouping: actions
+    grouping: github-actions
     automerge: false
+    managers: [github-actions]
   docker:
     manifest: Dockerfile
-    owner: dependabot
+    owner: renovate
     schedule: weekly
-    grouping: docker
+    grouping: individual
     automerge: false
+    managers: [dockerfile, docker-compose]
+    additional_manifests: [containers/huggingface.Dockerfile, compose.osrm.yaml]
+  npm:
+    manifest: tests/renovate/package.json
+    lockfile: tests/renovate/package-lock.json
+    owner: renovate
+    schedule: weekly
+    grouping: individual
+    automerge: false
+    managers: [npm]
+renovate_policy:
+  schedule_source: central_preset
+  minimum_release_age_source: central_security_presets
+  automerge: false
+  platform_automerge: false
+  preserve_manifest_ranges: true
+  lockfile_maintenance: true
+  immutable_action_pins: true
+  allowed_python_series: "3.14"
+  rust_channel: stable
+  runtime_managers: [mise, pyenv, rust-toolchain]
+  runtime_manifests: [mise.toml, .python-version, rust-toolchain.toml]
 security_requirements:
   - pip-audit remains a required hosted check
   - Bandit remains a required hosted check
   - immutable GitHub Action commit references remain mandatory
   - every update must pass the protected Python 3.14 CI path
+  - GitHub vulnerability alerts and independent security scanning remain enabled
 boundaries:
-  - No second dependency-update bot is configured.
+  - Renovate owns version-update proposals for each declared ecosystem and runtime manifest.
+  - Dependabot version-update configuration was removed after the recorded receiving qualification.
+  - Removing version-update configuration does not disable GitHub vulnerability alerts or security scanning.
+  - Python 3.15 requires separate wheel-availability and compatibility qualification.
   - Manual upgrades remain allowed when accompanied by lockfile and verification evidence.

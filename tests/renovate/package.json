@@ -1,0 +1,22 @@
+{
+  "name": "closer-to-whom-renovate-validation",
+  "private": true,
+  "description": "Native Renovate configuration and dependency policy validation",
+  "engines": {
+    "node": "^24.22.3"
+  },
+  "allowScripts": {
+    "re2": true
+  },
+  "devDependencies": {
+    "renovate": "45.43.6"
+  },
+  "overrides": {
+    "@yarnpkg/core@4.9.3": {
+      "tar": "8.1.10"
+    },
+    "renovate@45.43.6": {
+      "cacache": "21.0.2"
+    }
+  }
+}

@@ -1,15 +1,49 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
-  "dependencyDashboard": true,
-  "rangeStrategy": "pin",
-  "minimumReleaseAge": "3 days",
+  "extends": [
+    "github>edithatogo/renovate-config",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "automerge": false,
+  "platformAutomerge": false,
+  "lockFileMaintenance": {
+    "enabled": true
+  },
+  "npm": {
+    "includePaths": ["tests/renovate/package.json"],
+    "ignorePaths": [
+      "**/node_modules/**",
+      "**/bower_components/**",
+      "**/vendor/**",
+      "**/examples/**",
+      "**/__tests__/**",
+      "**/test/**",
+      "**/__fixtures__/**",
+      "**/.mise/locks/**",
+      "**/.config/mise/locks/**"
+    ]
+  },
   "packageRules": [
     {
-      "matchManagers": ["github-actions"],
-      "pinDigests": true
+      "description": "Every update needs the repository's protected pull-request checks and explicit merge",
+      "matchPackageNames": ["*"],
+      "automerge": false,
+      "platformAutomerge": false
     },
     {
+      "description": "Keep the qualified Python 3.14 runtime across manifests, images and tools",
+      "matchPackageNames": ["python", "python/cpython", "actions/python-versions"],
+      "allowedVersions": "/^3\\.14(?:\\.|-|$)/"
+    },
+    {
+      "description": "Preserve deliberate stable Rust channels instead of pinning them to a release",
+      "matchManagers": ["mise", "rust-toolchain"],
+      "matchPackageNames": ["rust"],
+      "matchCurrentValue": "/^stable$/",
+      "enabled": false
+    },
+    {
+      "description": "Review non-major Python dependency updates together with their lockfile changes",
       "matchDatasources": ["pypi"],
       "groupName": "python non-major updates",
       "matchUpdateTypes": ["minor", "patch"]

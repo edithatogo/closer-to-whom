@@ -5,7 +5,7 @@ UV ?= uv
 SEED ?= 20260711
 OUT ?= artifacts/demo
 
-.PHONY: help bootstrap sync sync-locked lock generate format lint typecheck test test-fast contracts governance security docs build demo benchmark clean-room check verify full release-gate release archive clean
+.PHONY: help bootstrap sync sync-locked lock generate format lint typecheck test test-fast contracts governance security docs build demo benchmark clean-room check verify full release-gate release archive clean repository-controls scientific-inputs scientific-oracles retained-scientific-verify
 
 help: ## Show available targets
 	@awk 'BEGIN {FS = ":.*## "; printf "Usage: make <target>\n\n"} /^[a-zA-Z0-9_-]+:.*## / {printf "  %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -47,6 +47,14 @@ typecheck: ## Run mypy and Pyright
 test-fast: ## Fast local unit and property tests
 	HYPOTHESIS_PROFILE=dev $(UV) run pytest -q --no-cov
 
+scientific-oracles: ## Check independent numerical references and retain exact fixture/source hashes
+	$(UV) run python -m scripts.check_scientific_oracles --receipt artifacts/scientific-oracle-receipt.json
+
+retained-scientific-verify: ## Verify a pinned saved candidate without regenerating scientific outputs
+	$(UV) run --offline --locked --no-sync python -m scripts.verify_retained_scientific_candidate \
+		--candidate-dir "$(CANDIDATE)" --receipt-sha256 "$(RECEIPT_SHA256)" \
+		--source-root "$(SOURCE_ROOT)" $(if $(RECEIPT),--receipt "$(RECEIPT)",)
+
 test: ## Full test suite with branch coverage gate
 	HYPOTHESIS_PROFILE=ci_extended $(UV) run pytest \
 		--cov=closer_to_whom --cov-branch --cov-report=term-missing --cov-fail-under=89
@@ -60,17 +68,21 @@ contracts: ## Validate schemas, assumptions, source registry, generated files, a
 	$(UV) run python scripts/check_source_receipts.py
 	$(UV) run python scripts/check_service_census_capabilities.py
 	$(UV) run python scripts/check_input_freeze.py
+	$(UV) run python scripts/restore_scientific_inputs.py --manifest-only
 	$(UV) run python scripts/check_clinical_review_receipt.py
 	$(UV) run python scripts/check_clinical_pathway_evidence.py
 	$(UV) run python scripts/check_governance_review.py
 	$(UV) run python scripts/check_national_analysis_receipt.py
 	$(UV) run python scripts/check_national_scientific_outputs.py
+	$(UV) run python -m scripts.check_scientific_oracles --receipt artifacts/scientific-oracle-receipt.json
+	$(UV) run python scripts/restore_scientific_inputs.py --check
 	$(UV) run python scripts/build_publication_licence_receipt.py
 	$(UV) run python scripts/materialize_treatment_delivery_scenarios.py --output reports/national-analysis/treatment-delivery-scenarios.json
 	$(UV) run python scripts/materialize_distributional_equity.py --output reports/national-analysis/distributional-equity.json
 	$(UV) run python scripts/materialize_capacity_cost_perspective.py --output reports/national-analysis/capacity-cost-perspective.json
 	$(UV) run python scripts/materialize_resilience_sensitivity.py --output reports/national-analysis/resilience-sensitivity.json
 	$(UV) run python scripts/materialize_optimisation_comparison.py --output reports/national-analysis/optimisation-comparison.json
+	$(UV) run python scripts/check_national_scientific_outputs.py
 	$(UV) run python scripts/check_microdata_voi_decision.py
 	$(UV) run python scripts/check_publication_gate.py
 	$(UV) run python scripts/check_upstream_compatibility.py
@@ -127,6 +139,12 @@ clean-room: ## Build/install/reproduce in an isolated environment
 	$(UV) run python scripts/clean_room_verify.py
 
 check: lint typecheck test-fast contracts governance ## Run the fast local quality and governance gate
+
+repository-controls: ## Verify live GitHub controls, or a recent complete SNAPSHOT, and retain drift evidence
+	$(UV) run python scripts/check_repository_controls.py $(if $(SNAPSHOT),--snapshot "$(SNAPSHOT)",)
+
+scientific-inputs: ## Verify scientific inputs, or restore a verified frozen SOURCE bundle without overwrite
+	$(UV) run python scripts/restore_scientific_inputs.py $(if $(SOURCE),--source "$(SOURCE)",--check)
 
 verify: generate lint typecheck test contracts governance docs build demo ## Run the local publication-oriented verification set
 	$(UV) run python scripts/release_gate.py --profile local

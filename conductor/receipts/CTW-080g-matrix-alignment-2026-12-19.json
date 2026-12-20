@@ -1,0 +1,259 @@
+{
+  "baseline_commit": "e9517c6b459a3630b7cbda59008bd97883994957",
+  "candidate_analysis_completed": false,
+  "candidate_scientifically_qualified": false,
+  "complete_make_check_passed": false,
+  "external_evidence": {
+    "alignment-make-check-final-result.json": {
+      "scope": "Private continuation evidence; raw source payloads excluded from this committed receipt.",
+      "sha256": "30bfd6f6b89b65410f03aa9e27baa8c03b130661162b54ec70ed6357c101f391"
+    },
+    "alignment-make-check-result.json": {
+      "scope": "Private continuation evidence; raw source payloads excluded from this committed receipt.",
+      "sha256": "ea8f0b551263ab312915c6e34e8ab247ed62415667413e269ae48bff58e84bda"
+    },
+    "independent-national-loader-audit.json": {
+      "scope": "Private continuation evidence; raw source payloads excluded from this committed receipt.",
+      "sha256": "c76f57607d8ced8894d684cd66469372e6897e6627b2ebb5ffc483f32f3fc43c"
+    },
+    "independent-national-loader-audit.md": {
+      "scope": "Private continuation evidence; raw source payloads excluded from this committed receipt.",
+      "sha256": "858396d7a2d39a669b8fffdd4ec39edcdcd1870b3afc32401ae08dc2cec7ecb9"
+    },
+    "nzdep-exact-workbook-recovery.json": {
+      "scope": "Private continuation evidence; raw source payloads excluded from this committed receipt.",
+      "sha256": "44465b8d9f347490d7be05b3aab744dd63711aab7109de3f9df0c519bc8cce11"
+    },
+    "optimisation-loader-alignment-proof.json": {
+      "scope": "Private continuation evidence; raw source payloads excluded from this committed receipt.",
+      "sha256": "08ca8c12388a1f8f9fa892e692ded4812ce185597453604f9074c68b8f39147e"
+    }
+  },
+  "historical_scientific_replay_passed": false,
+  "implementation_files": {
+    "scripts/materialize_optimisation_comparison.py": {
+      "bytes": 9914,
+      "sha256": "782ec045d74602335e1a1b5bf776a0487db06b6653bfd6320f245c42c3f3a53a"
+    },
+    "scripts/replay_scientific_input_candidate.py": {
+      "bytes": 42313,
+      "sha256": "5d0cf8aeb9eeda0884553dd4dc7351bc7f3805f80196965df6f63eee3aec74dd"
+    },
+    "tests/unit/test_national_optimisation_inputs.py": {
+      "bytes": 4681,
+      "sha256": "2d1ccb26e28f0d23b4f69258cfdfadd07330e6582edcc22886291b201b265713"
+    },
+    "tests/unit/test_scientific_input_candidate_replay.py": {
+      "bytes": 20907,
+      "sha256": "3715913b2bae3f2555793051c5c37defe6e66264e1d214b1b6a72be275d74b0c"
+    }
+  },
+  "matrix_alignment": {
+    "actual_candidate_effect_quantified": false,
+    "affected_report": "optimisation-comparison.json",
+    "affected_sections": [
+      "exact and maximal-coverage rows",
+      "robust rows",
+      "multiobjective frontier",
+      "reported facility identities"
+    ],
+    "defect": "Polars replacement preserves String dtype for ID columns; sorting replacement indices places 10 before 2, permuting route rows and columns relative to demand weights and returned facility labels.",
+    "downstream_packaging_consumers": [
+      "scripts/build_static_space.py",
+      "scripts/build_national_static_space.py",
+      "scripts/build_manuscript_package.py"
+    ],
+    "generator": "scripts/materialize_optimisation_comparison.py",
+    "historical_effect_quantified": false,
+    "independent_core_check": {
+      "all_ids_and_weights_aligned": true,
+      "demand_rows": 2313,
+      "facilities": 19,
+      "kilometres_mismatches": 0,
+      "method": "Unmodified native core _load_inputs AST executed on shuffled in-memory synthetic frames.",
+      "minutes_mismatches": 0,
+      "route_pairs": 43947,
+      "scope": "This specific permutation defect was not found in other national materializers; this is not a general scientific certification."
+    },
+    "locked_numpy": "2.5.1",
+    "locked_polars": "1.42.1",
+    "other_scientific_generators_consume_affected_report": false,
+    "repair": "Use replace_strict with explicit UInt32 for both demand_index and facility_index. Solver algorithms and model assumptions are unchanged.",
+    "synthetic_regression": {
+      "expected_site": "site-02",
+      "expected_weighted_objective": 579.8,
+      "facilities": 12,
+      "matrix_cells": 144,
+      "meaningful_tests_passed": 2,
+      "origins": 12,
+      "pre_fix_matrix_mismatches": 140,
+      "pre_fix_reported_site": "site-04",
+      "pre_fix_weighted_objective": 499.8,
+      "scope": "Synthetic software fixture only; not a national result.",
+      "shuffled_input_rows": true,
+      "test_contracts": [
+        "Reconstruct every matrix cell, demand weight and facility label from reversed 12-by-12 keyed inputs.",
+        "Recompute exact and maximal-coverage objectives, robust metrics and frontier metrics directly by source input IDs for the reported selections."
+      ]
+    },
+    "validator_boundary": "A source-hash or cross-report status pass does not establish route-to-matrix numerical alignment. Corrected same-input evaluation is required before qualification."
+  },
+  "nzdep_recovery": {
+    "bytes": 122773,
+    "matches_original_source_receipt": true,
+    "network_requests": 0,
+    "new_credentials_or_access_workarounds": false,
+    "raw_workbook_in_common_artifact": false,
+    "sha256": "9a7392a72f6412399ce44fc4d7ae84fd816514f31e4eb03327d298407d1b0f2a",
+    "source_id": "candidate.nzdep2023",
+    "status": "exact_workbook_recovered_from_surviving_local_cache"
+  },
+  "observed_date": "2026-12-19",
+  "original_frozen_inputs_recovered": false,
+  "publication_approved": false,
+  "receipt_id": "CTW-080g-matrix-alignment-2026-12-19",
+  "remaining_acceptance": [
+    "Receive the implementation correction through the existing protected checks.",
+    "Reuse the verified retained population and route matrices with the exact local NZDep workbook in an explicitly pinned detached candidate replay.",
+    "Complete demand, strata, all ten reports, source binding and post-generation scientific checks; retain exact inputs and outputs.",
+    "Quantify numerical effects on the same candidate inputs without inferring missing historical data or adopting a replacement freeze.",
+    "Keep original scientific replay and publication qualification held while the four historical inputs remain unavailable."
+  ],
+  "replacement_freeze_approved": false,
+  "replay_transport": {
+    "conductor_updates": "Permitted between explicit software revisions; snapshot and verify all current tracked files before and after evaluation.",
+    "default_same_revision_rule": "unchanged_strict",
+    "detached_head_requirement": "Commit and receive the typed-index correction before replay; generators execute from the selected HEAD, not uncommitted working files.",
+    "explicit_pin_rule": "Require a full 40-hex producer revision matching the receipt and validate every protected receipt blob against that Git revision.",
+    "failure_retention_regression": "Extended to reject .gitkeep in copied partial inputs and their inventory.",
+    "immutable_paths": [
+      "data/public",
+      "reports",
+      "assumptions",
+      "uv.lock",
+      "pyproject.toml",
+      "compose.osrm.yaml"
+    ],
+    "local_workbook_checks": "Require a regular nonsymlink file and the exact NZDep hash before copying; verify copied bytes and record local transport without invented HTTP metadata.",
+    "local_workbook_option": "--nzdep-workbook",
+    "new_targeted_cases": 6,
+    "producer_pin_option": "--routing-source-revision",
+    "raw_workbook_retention": "Temporary detached worktree only; excluded from common candidate outputs.",
+    "revision_fields": [
+      "routing_source_revision",
+      "analysis_source_revision",
+      "source_revision"
+    ],
+    "targeted_cases_passed": 33
+  },
+  "repository": "edithatogo/closer-to-whom",
+  "retained_candidate": {
+    "all_routing_receipt_members_verified": true,
+    "archive_bytes": 46764451,
+    "archive_identity_verified_on_receipt": true,
+    "archive_sha256": "23d3ccd9a4fa3bd2788c7c1f705ed775489820919674a71310729acef3dc5a4d",
+    "artifact_id": 17307419607,
+    "baseline_origins": 2313,
+    "baseline_route_pairs": 43947,
+    "candidate_id": "CTW-080g-20261219",
+    "completed_scientific_input_stages": [
+      "census_stratifiers"
+    ],
+    "facilities": 19,
+    "national_reports_generated": 0,
+    "producer_revision": "e9517c6b459a3630b7cbda59008bd97883994957",
+    "retention_exception": {
+      "bytes": 0,
+      "original_artifact_modified_or_placeholder_synthesized": false,
+      "path": "scientific-replay/partial-inputs/.gitkeep",
+      "reason": "The native partial receipt listed the empty placeholder, but upload-artifact omitted hidden files by default.",
+      "repair": "Exclude only .gitkeep from successful and partial derived-input copies. Keep scientific-file validation and upload settings unchanged.",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "routing_receipt_file_count": 359,
+    "routing_status": "candidate_routing_materialized_not_frozen_replay",
+    "scientific_failure": "HTTP 403 retrieving the pinned NZDep workbook, after census stratifiers and before deprivation materialization, rurality, demand or national reports.",
+    "scientific_status": "candidate_scientific_evaluation_failed",
+    "selected_input_identities": {
+      "inputs/route-matrix-spatial-sensitivity.parquet": {
+        "bytes": 4307149,
+        "sha256": "47a42fbff4cf2bfae0515f364b9bf07a8da3e90b16e56fad5f2243437aeec487"
+      },
+      "inputs/route-matrix.parquet": {
+        "bytes": 332605,
+        "sha256": "bec11ec6c472b42e611606f941ca0ae8245399a9abc04cccfb283250b1f22ceb"
+      },
+      "population/population.parquet": {
+        "bytes": 11011,
+        "sha256": "75b517ef40596f0f18e3faaa3708630e3444259001098150e1592fa7956f6cab"
+      }
+    },
+    "spatial_origins": 31648,
+    "spatial_route_pairs": 601312,
+    "workflow_run": 50482930265,
+    "workflow_url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50482930265"
+  },
+  "schema_version": "1.0.0",
+  "status": "local_tests_and_contracts_passed_frozen_inputs_held_corrected_candidate_and_hosted_verification_pending",
+  "tracking": {
+    "decision": "DEC-042",
+    "issue": "https://github.com/edithatogo/closer-to-whom/issues/116",
+    "track": "CTW-080g"
+  },
+  "validation": {
+    "corrected_candidate_analysis": "pending",
+    "current_repair_hosted_verification": "pending",
+    "final_integrated_make_check": {
+      "assumptions_validated": 35,
+      "complete_make_check_passed": false,
+      "conductor_collected_tests": 459,
+      "conductor_nodes": 18,
+      "coverage_measured": false,
+      "exit_code": 2,
+      "pre_generation_scientific_contract": "passed_on_committed_reports_not_a_candidate_regeneration",
+      "scientific_materializers_executed": false,
+      "source_records_validated": 59,
+      "status": "failed_closed_at_four_missing_original_scientific_inputs_before_materializer_writes",
+      "subtests_passed": 35,
+      "tests_passed": 459
+    },
+    "independent_code_review": "No blocking finding in the typed-index pair or bounded replay transport patch.",
+    "independent_format_check": {
+      "files_formatted": 219,
+      "passed": true
+    },
+    "initial_integrated_make_check": {
+      "collected_count": 459,
+      "current_state_count_corrected_to": 459,
+      "exit_code": 2,
+      "historical_input_gate_reached": false,
+      "recorded_count_seen": 451,
+      "rerun_status": "completed_with_original_frozen_input_hold",
+      "status": "failed_after_test_and_repository_contract_pass_at_stale_conductor_test_count"
+    },
+    "local_integrated_tests": {
+      "command": "HYPOTHESIS_PROFILE=dev uv run pytest -q --no-cov",
+      "coverage_measured": false,
+      "passed": 459,
+      "seconds": 22.16,
+      "subtests_passed": 35
+    },
+    "local_static_checks": [
+      "Ruff lint",
+      "codespell",
+      "complexity budget",
+      "repository hygiene",
+      "mypy: 44 source files",
+      "Pyright: zero errors and warnings"
+    ],
+    "prior_received_main": {
+      "ci_run": 50482810122,
+      "coverage_percent": 89.74,
+      "full_tests_passed": 451,
+      "scope": "Earlier received repair; does not qualify the current unreceived patch or national science.",
+      "seven_push_workflows_succeeded": true,
+      "source_revision": "e9517c6b459a3630b7cbda59008bd97883994957",
+      "subtests_passed": 35
+    }
+  }
+}

@@ -20,14 +20,15 @@ classifiers = [
   "Typing :: Typed",
 ]
 dependencies = [
+  "defusedxml>=0.7.1",
   "numpy>=2.1",
   "polars>=1.24",
   "pyarrow>=18",
   "pydantic>=2.10",
+  "pydantic-core>=2.46.4",
   "pydantic-settings>=2.7",
   "typer>=0.15",
   "rich>=13.9",
-  "orjson>=3.10",
   "PyYAML>=6.0.2",
   "platformdirs>=4.3",
   "structlog>=24.4",
@@ -74,7 +75,6 @@ dev = [
   "pip-audit>=2.7",
   "pre-commit>=4.0",
   "bandit>=1.8",
-  "defusedxml>=0.7.1",
   "pyright>=1.1.390",
   "pytest>=8.3",
   "pytest-cov>=6.0",
@@ -134,6 +134,7 @@ line-ending = "lf"
 
 [tool.pytest.ini_options]
 minversion = "8.0"
+pythonpath = ["src", "."]
 addopts = [
   "--strict-config", "--strict-markers", "--showlocals", "--tb=short",
   "--durations=20", "--timeout=60", "-p", "no:randomly",
@@ -194,7 +195,7 @@ reportMissingTypeStubs = false
 
 [tool.codespell]
 ignore-words-list = "hdec,te,aho,whanau,maori,pharmac,phesgo,trastuzumab,nzmj,healthpoint,sourceright,authentext,voiage,kairos,ane"
-skip = "*.lock,*.svg,*.jsonl,upstream/*,artifacts/*,site/*,release/receipts/logs/*,dist/*,build/*,.venv/*"
+skip = "*.lock,*.svg,*.jsonl,tests/renovate/package-lock.json,tests/renovate/node_modules,tests/renovate/node_modules/*,upstream/*,artifacts/*,site/*,release/receipts/logs/*,dist/*,build/*,.venv/*"
 
 [tool.deptry]
 known_first_party = ["closer_to_whom"]
@@ -214,3 +215,8 @@ exclude = ["src/closer_to_whom/dashboard/app.py"]
 
 [tool.hypothesis]
 deadline = 1000
+
+[dependency-groups]
+mutation = [
+    "pytest-gremlins==1.16.1",
+]

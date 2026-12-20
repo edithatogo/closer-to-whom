@@ -1,0 +1,113 @@
+name: Quality frontier
+on:
+  pull_request:
+    paths:
+      - .github/workflows/quality-frontier.yml
+      - pyproject.toml
+      - uv.lock
+      - scripts/check_mutation.py
+      - scripts/materialize_sa2_rurality.py
+      - src/closer_to_whom/optimisation.py
+      - tests/mutation/**
+      - tests/property/test_optimisation_metamorphic.py
+      - tests/unit/test_mutation_report.py
+      - tests/unit/test_optimisation.py
+      - tests/unit/test_retrieval_simulation.py
+  schedule:
+    - cron: "43 2 * * 6"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: quality-frontier-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  mutation-and-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ github.event_name == 'pull_request' && 10 || 25 }}
+    env:
+      HYPOTHESIS_PROFILE: ci
+      PYTHONHASHSEED: "0"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      UV_CONCURRENT_DOWNLOADS: "4"
+      UV_CONCURRENT_INSTALLS: "2"
+      MUTATION_BUDGET: ${{ github.event_name == 'pull_request' && '5m' || '20m' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --locked --extra dev --extra geo --group mutation
+      - name: Record toolchain and replay the bounded suites twice
+        run: |
+          mkdir -p artifacts/quality
+          git rev-parse HEAD > artifacts/quality/source-commit.txt
+          uv --version > artifacts/quality/uv-version.txt
+          uv run --no-sync python --version > artifacts/quality/python-version.txt
+          uv pip list --format=json > artifacts/quality/packages.json
+          for replay in 1 2; do
+            uv run --no-sync pytest --no-cov --hypothesis-seed=186 \
+              tests/unit/test_optimisation.py tests/unit/test_retrieval_simulation.py \
+              tests/unit/test_mutation_report.py tests/property/test_optimisation_metamorphic.py \
+              tests/mutation --junitxml=artifacts/quality/replay-${replay}.xml \
+              > artifacts/quality/replay-${replay}.log 2>&1
+          done
+      - name: Qualify killed and surviving native controls
+        run: |
+          ulimit -v 4194304
+          uv run --no-sync python scripts/check_mutation.py inventory \
+            --target tests/mutation/mutation_canary.py --operators comparison \
+            --output artifacts/quality/control-inventory.json
+          timeout --kill-after=10s 2m uv run --no-sync pytest --no-cov \
+            tests/mutation/test_controls.py::test_boundary_control --gremlins \
+            --gremlin-targets=tests/mutation/mutation_canary.py --gremlin-operators=comparison \
+            --gremlin-mutant-timeout=30 --gremlin-coverage-timeout=60 --gremlin-report=json \
+            --strict-pardons --max-pardons=0 > artifacts/quality/control-killed.log 2>&1
+          cp coverage/gremlins/gremlins.json artifacts/quality/control-killed.json
+          uv run --no-sync python scripts/check_mutation.py report \
+            --inventory artifacts/quality/control-inventory.json \
+            --report artifacts/quality/control-killed.json --expected killed-control \
+            --output artifacts/quality/control-killed-gate.json
+          timeout --kill-after=10s 2m uv run --no-sync pytest --no-cov \
+            tests/mutation/test_controls.py::test_intentionally_weak_control --gremlins \
+            --gremlin-targets=tests/mutation/mutation_canary.py --gremlin-operators=comparison \
+            --gremlin-mutant-timeout=30 --gremlin-coverage-timeout=60 --gremlin-report=json \
+            --strict-pardons --max-pardons=0 > artifacts/quality/control-survivor.log 2>&1
+          cp coverage/gremlins/gremlins.json artifacts/quality/control-survivor.json
+          uv run --no-sync python scripts/check_mutation.py report \
+            --inventory artifacts/quality/control-inventory.json \
+            --report artifacts/quality/control-survivor.json --expected survivor-control \
+            --output artifacts/quality/control-survivor-gate.json
+      - name: Measure and enforce the declared optimisation cohort
+        run: |
+          ulimit -v 4194304
+          uv run --no-sync python scripts/check_mutation.py inventory \
+            --target src/closer_to_whom/optimisation.py \
+            --output artifacts/quality/optimisation-inventory.json
+          timeout --kill-after=10s "$MUTATION_BUDGET" uv run --no-sync pytest --no-cov --hypothesis-seed=186 \
+            tests/unit/test_optimisation.py tests/property/test_optimisation_metamorphic.py \
+            --gremlins --gremlin-targets=src/closer_to_whom/optimisation.py \
+            --gremlin-operators=comparison,arithmetic --gremlin-mutant-timeout=30 \
+            --gremlin-coverage-timeout=60 --gremlin-report=json --strict-pardons --max-pardons=0 \
+            > artifacts/quality/optimisation-mutation.log 2>&1
+          cp coverage/gremlins/gremlins.json artifacts/quality/optimisation-native.json
+          uv run --no-sync python scripts/check_mutation.py report \
+            --inventory artifacts/quality/optimisation-inventory.json \
+            --report artifacts/quality/optimisation-native.json \
+            --output artifacts/quality/optimisation-gate.json
+      - name: Retain complete and incomplete evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: quality-frontier-${{ github.sha }}
+          path: |
+            artifacts/quality/
+            coverage/gremlins/gremlins.json
+          retention-days: 14
+          if-no-files-found: error

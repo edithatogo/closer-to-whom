@@ -1,0 +1,80 @@
+schema_version: "1.0.0"
+track_id: QA-010-quality-frontier-testing
+status: completed
+reviewed_on: "2026-12-19"
+local_qualification_receipt: conductor/receipts/QA-010-testing-local-2026-12-19.json
+completion_receipt: conductor/receipts/QA-010-testing-hosted-2026-12-19.json
+github_issue: https://github.com/edithatogo/closer-to-whom/issues/186
+receiving_pull_request: https://github.com/edithatogo/closer-to-whom/pull/206
+objective: Close applicable mutation, deterministic simulation, and metamorphic testing gaps.
+dependencies: [SEC-020-harness-and-supply-chain-hardening]
+claim_boundary: >-
+  These suites qualify software behaviour on synthetic inputs. They do not establish scientific,
+  clinical, geographic, operational, or source-data validity. Keep the active CTW-100 publication
+  track, mandatory coverage floor, ordinary protected checks, and zero mandatory human approvals.
+standards_source:
+  repository: https://github.com/edithatogo/repository-standards
+  commit: 613422dc046d858c39866e61bea6dcab67ebdd7f
+  paths:
+    - profiles/archetype-profiles.json
+    - docs/language-maintenance-assurance.md
+    - conductor/tracks/frontier_04_verification_harness_20261113/spec.md
+applicability:
+  mutation: Required for the high-value exact optimisation and coverage oracle.
+  metamorphic: Required for numerical relations whose complete production oracle is expensive.
+  deterministic_simulation: Required for rurality retrieval retry, cache, and threaded query state.
+  exclusions:
+    - Distributed consensus, service failover, and multi-node scheduling are absent from this product.
+    - DST denotes deterministic simulation testing here; daylight-saving tests are not the issue.
+    - Synthetic retrieval responses cannot validate Stats NZ facts or live availability.
+    - GeMTest is excluded because its documented Python constraint excludes the locked Python 3.14.
+    - Mutation of third-party, generated, data, and unrelated publication code is outside this cohort.
+work_packages:
+  - id: QA-010a
+    title: Preserve PR206 and declare numerical metamorphic relations
+    acceptance:
+      - Preserve the existing PR206 demand-row permutation invariant.
+      - Declare every transformation, precondition, tolerance, and deterministic replay control.
+      - Cover weight/cost scaling, demand replication, and candidate relabelling without assuming unique optima.
+      - Include a deliberately incorrect result as a negative control for a declared relation.
+      - Bound generated examples, input dimensions, and enumeration counts in pull-request tests.
+  - id: QA-010b
+    title: Replay stateful retrieval without live requests or sleeps
+    acceptance:
+      - Exercise scripted transient failure, terminal failure, invalid response, cache reuse, and resumed traversal.
+      - Control network responses and retry clock explicitly; record replayable schedule identifiers.
+      - Compare traversal results across deterministic completion orders and worker counts.
+      - Preserve fail-closed incomplete/capped retrieval and unknown-evidence semantics.
+  - id: QA-010c
+    title: Qualify bounded native mutation testing
+    acceptance:
+      - Qualify an exact pytest-gremlins release on the locked Python 3.14 and pytest toolchain.
+      - Demonstrate known-killed and intentionally surviving controls with clean unmutated baselines.
+      - Restrict the initial cohort to optimisation arithmetic and comparison operators.
+      - Require at least 80 percent genuine test kills in that explicit cohort, with no pardons.
+      - Treat every timeout, error, unknown, or incomplete outcome as a failing lane, never as a kill.
+      - Bound generated mutants to 100 before execution, each mutant to 30 seconds, and the command to 20 minutes.
+      - Use one native subprocess worker; retain the failed local parallel qualification separately.
+      - Keep the 20-minute lane scheduled/manual on free public runners.
+      - Qualify relevant pull-request paths under a five-minute mutation and ten-minute job cap.
+      - Preserve the ordinary fast pull-request lanes and do not add mandatory human approvals.
+      - Retain the native JSON report, command log, tool versions, source hashes, and threshold result.
+verification_contract:
+  - Run focused suites twice with deterministic controls before qualification.
+  - Run formatter, lint, workflow structure, and immutable-action validation on changed files.
+  - Record native mutation counts, denominator, survivors, uncovered scope, and exclusions explicitly.
+  - Run make check before committing and preserve any failure with its concrete prerequisite.
+  - Require ordinary receiving-head checks and observe the scheduled/manual lane before closure.
+  - Generate a machine-readable receipt with exact source hashes, tool versions, commands, and outcomes.
+ownership:
+  - Isolated testing worktree only; root owns shared Conductor state, issue reconciliation, and remote integration.
+  - Extend the existing PR206 receiver; do not create a competing testing pull request.
+  - Coordinate any dependency or lock change before making it.
+maintenance_followthrough:
+  - date: "2026-12-20"
+    pull_request: https://github.com/edithatogo/closer-to-whom/pull/257
+    decision: DEC-047
+    receipt: conductor/receipts/QA-010-mutation-update-2026-12-20.json
+    status: received_with_exact_source_and_hosted_artifact_verification
+    receiving_receipt: conductor/receipts/QA-010-mutation-update-received-2026-12-20.json
+    scope: Requalify pytest-gremlins 1.16.1 without changing the completed track's acceptance boundaries.

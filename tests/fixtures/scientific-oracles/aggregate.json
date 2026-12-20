@@ -1,0 +1,49 @@
+{
+  "classification": "synthetic",
+  "rationale": "Invented aggregate areas and sites. Expected courses are fractional masses, never people.",
+  "areas": {
+    "geography_code": ["A", "B", "C", "Z"],
+    "expected_courses": [1.0, 3.0, 2.0, 0.0]
+  },
+  "calibration_total": 24.0,
+  "calibrated_courses": [4.0, 12.0, 8.0, 0.0],
+  "routing_points": {
+    "geography_code": ["A", "A", "B", "C", "C", "Z"],
+    "routing_point_id": ["A1", "A2", "B1", "C1", "C2", "Z1"],
+    "weight": [0.25, 0.75, 1.0, 0.5, 0.5, 1.0],
+    "latitude": [-40.0, -40.1, -41.0, -42.0, -42.1, -43.0],
+    "longitude": [174.0, 174.1, 175.0, 176.0, 176.1, 177.0]
+  },
+  "allocated_courses": {"A1": 1.0, "A2": 3.0, "B1": 12.0, "C1": 4.0, "C2": 4.0, "Z1": 0.0},
+  "demand": {
+    "demand_cell_id": ["A", "B", "C", "Z"],
+    "district": ["north", "south", "north", "north"],
+    "expected_courses": [4.0, 12.0, 8.0, 0.0]
+  },
+  "facilities": {
+    "facility_id": ["site-a", "site-b", "site-c"],
+    "district": ["north", "south", "north"]
+  },
+  "minutes": [[9.0, 2.0, 4.0], [1.0, 8.0, 3.0], [6.0, 6.0, 2.0], [1000.0, 1000.0, 1000.0]],
+  "kilometres": [[18.0, 30.0, 1.0], [2.0, 16.0, 6.0], [12.0, 12.0, 4.0], [2000.0, 2000.0, 2000.0]],
+  "assignments": {
+    "nearest_eligible": {"A": "site-b", "B": "site-a", "C": "site-c", "Z": "site-a"},
+    "domicile_district": {"A": "site-c", "B": "site-b", "C": "site-c", "Z": "site-a"},
+    "central_only": {"A": "site-c", "B": "site-c", "C": "site-c", "Z": "site-c"}
+  },
+  "distribution": {
+    "value": [0.0, 10.0, 20.0, 40.0, 9999.0],
+    "expected_courses": [0.0, 1.0, 2.0, 1.0, 0.0],
+    "expanded_values": [10.0, 20.0, 20.0, 40.0],
+    "mean": 22.5,
+    "quantiles": {"0.0": 10.0, "0.25": 10.0, "0.5": 20.0, "0.75": 20.0, "0.9": 40.0, "0.95": 40.0, "1.0": 40.0}
+  },
+  "national_allocation": {
+    "population": [100, 300, 200, 0],
+    "female_population": [60, 120, null, 0],
+    "annual_expected_courses": 27.0,
+    "expected_courses": [6.0, 12.0, 9.0, 0.0],
+    "fallback_female_share": 0.45,
+    "rationale": "Known female share is (60+120)/(100+300)=0.45; missing female count becomes 90. Weights [60,120,90,0] allocate 27 courses as [6,12,9,0]."
+  }
+}

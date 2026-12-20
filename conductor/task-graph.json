@@ -59,7 +59,7 @@
     },
     {
       "id": "CTW-080-national-scientific-completeness",
-      "status": "in_progress",
+      "status": "active",
       "kind": "analysis"
     },
     {
@@ -69,8 +69,28 @@
     },
     {
       "id": "CTW-100-publication-release-completion",
-      "status": "active",
+      "status": "in_progress",
       "kind": "publication"
+    },
+    {
+      "id": "COV-010-source-bound-codecov-publication",
+      "status": "completed",
+      "kind": "software"
+    },
+    {
+      "id": "SEC-022-scorecard-remediation",
+      "status": "completed",
+      "kind": "security"
+    },
+    {
+      "id": "QA-010-quality-frontier-testing",
+      "status": "completed",
+      "kind": "software"
+    },
+    {
+      "id": "SEC-023-solo-maintainer-quality-context",
+      "status": "completed",
+      "kind": "security"
     }
   ],
   "edges": [
@@ -153,6 +173,26 @@
       "from": "CTW-090-public-product-completeness",
       "to": "CTW-100-publication-release-completion",
       "type": "requires"
+    },
+    {
+      "from": "SEC-020-harness-and-supply-chain-hardening",
+      "to": "COV-010-source-bound-codecov-publication",
+      "type": "requires"
+    },
+    {
+      "from": "SEC-020-harness-and-supply-chain-hardening",
+      "to": "SEC-022-scorecard-remediation",
+      "type": "extends"
+    },
+    {
+      "from": "SEC-020-harness-and-supply-chain-hardening",
+      "to": "QA-010-quality-frontier-testing",
+      "type": "enables"
+    },
+    {
+      "from": "SEC-022-scorecard-remediation",
+      "to": "SEC-023-solo-maintainer-quality-context",
+      "type": "enables"
     }
   ]
 }

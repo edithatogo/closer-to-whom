@@ -1,0 +1,280 @@
+{
+  "artifacts": [
+    {
+      "file": "quality-zip.zip",
+      "id": 17338198379,
+      "member_count": 20,
+      "sha256": "cf2a9f153e5f8babfde7aecc5c679db775b51d1bef91c814b911dcfd21b0151b"
+    },
+    {
+      "file": "oracles-zip.zip",
+      "id": 17337954972,
+      "member_count": 1,
+      "sha256": "03e84243637b2be76f66f76afd4239b89b62a7e4844aa4645485381c1957c23c"
+    },
+    {
+      "file": "coverage-zip.zip",
+      "id": 17338890868,
+      "member_count": 1,
+      "sha256": "e5369438410d82d38348786a6f7dc8e455de1d6615c4ab7302c03f88fcd8166c"
+    },
+    {
+      "file": "codecov-publication-zip.zip",
+      "id": 17338621904,
+      "member_count": 2,
+      "sha256": "0b6fda7899b62e9eecaeee3155434ae81c0faea1f336a810826a2bb774683c59"
+    }
+  ],
+  "checks": [
+    {
+      "check": "repair_test_merge_and_received_main_tree_identity",
+      "observed": {
+        "commits": {
+          "2f1db23cbfe76ed5ed72622c0fe12c3bdcb22d4b": {
+            "github_signature_verified": false,
+            "parents": [
+              "4b6bb845e7649c148a0b035e549bf8a48fd91677"
+            ],
+            "tree": "c0a7963a037a7e7b662f12a4f5b01720e6f4e7aa"
+          },
+          "637ab087e928a37acb3e71387f3e231fe7b7fbe9": {
+            "github_signature_verified": true,
+            "parents": [
+              "5e46a3484e55a2183bd5e2d9fd64755680ba34e6"
+            ],
+            "tree": "c0a7963a037a7e7b662f12a4f5b01720e6f4e7aa"
+          },
+          "8fe467abce1e21f408225c1f4ee4a13a3349a361": {
+            "github_signature_verified": true,
+            "parents": [
+              "5e46a3484e55a2183bd5e2d9fd64755680ba34e6",
+              "2f1db23cbfe76ed5ed72622c0fe12c3bdcb22d4b"
+            ],
+            "tree": "c0a7963a037a7e7b662f12a4f5b01720e6f4e7aa"
+          }
+        },
+        "merged_at": "2026-12-20T00:30:12Z"
+      },
+      "status": "passed"
+    },
+    {
+      "check": "actual_PR_run_and_job_success",
+      "observed": {
+        "ci_job_ids": [
+          156006293959,
+          156006294274,
+          156006696941
+        ],
+        "quality_job_id": 156006293984,
+        "runs": {
+          "50559406208": {
+            "conclusion": "success",
+            "event": "pull_request",
+            "head_sha": "2f1db23cbfe76ed5ed72622c0fe12c3bdcb22d4b",
+            "html_url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50559406208",
+            "name": "CI",
+            "run_attempt": 1,
+            "status": "completed"
+          },
+          "50559406217": {
+            "conclusion": "success",
+            "event": "pull_request",
+            "head_sha": "2f1db23cbfe76ed5ed72622c0fe12c3bdcb22d4b",
+            "html_url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50559406217",
+            "name": "Quality frontier",
+            "run_attempt": 1,
+            "status": "completed"
+          }
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "check": "downloaded_artifact_API_digests_and_complete_members",
+      "observed": {
+        "artifacts": 4,
+        "members": 24
+      },
+      "status": "passed"
+    },
+    {
+      "check": "hosted_mutation_and_deterministic_replay",
+      "observed": {
+        "mutations": [
+          {
+            "case": "control-killed",
+            "generated": 2,
+            "kills": 2,
+            "survivors": 0
+          },
+          {
+            "case": "control-survivor",
+            "generated": 2,
+            "kills": 1,
+            "survivors": 1
+          },
+          {
+            "case": "optimisation",
+            "generated": 39,
+            "kills": 39,
+            "survivors": 0
+          }
+        ],
+        "per_mutant_killing_test_attribution": "native report records unknown; no exact killing-test attribution inferred",
+        "replay_passes": [
+          57,
+          57
+        ],
+        "runtime": {
+          "packages": 99,
+          "python": "3.14.11",
+          "tools": {
+            "coverage": "7.15.1",
+            "hypothesis": "6.156.6",
+            "pytest": "9.1.1",
+            "pytest-gremlins": "1.16.1"
+          },
+          "uv": "uv 0.14.0 (x86_64-unknown-linux-gnu)"
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "check": "scientific_oracle_receipt_source_and_fixture_binding",
+      "observed": {
+        "checks": 14,
+        "claim_boundary": "Independent numerical correctness on registered synthetic aggregate fixtures only. This does not establish national scientific replay, empirical uncertainty, capability, capacity, clinical safety, operational feasibility, or a policy recommendation.",
+        "fixtures": 4,
+        "historical_scientific_replay_passed": false,
+        "replacement_freeze_approved": false,
+        "sources": 15
+      },
+      "status": "passed"
+    },
+    {
+      "check": "full_and_matrix_suite_results",
+      "observed": {
+        "full": {
+          "passed": 671,
+          "subtests_passed": 35
+        },
+        "matrix": {
+          "passed": 652,
+          "skipped": 1,
+          "subtests_passed": 35
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "check": "coverage_source_and_per_line_branch_measurement_identity",
+      "observed": {
+        "combined_percent": 89.62918299668375,
+        "database_and_raw_json_downloaded": false,
+        "excluded_files": 1,
+        "gate_floor": 89,
+        "measured_files": 47,
+        "provider_downstream_processing_independently_verified": false,
+        "provider_upload_acknowledged": true,
+        "totals": {
+          "covered_branches": 621,
+          "covered_lines": 2352,
+          "num_branches": 782,
+          "num_statements": 2535
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "check": "main_push_workflow_outcomes",
+      "observed": {
+        "detailed_main_artifact_receiving": false,
+        "runs": {
+          "CI": 50559620304,
+          "Dashboard container": 50559620147,
+          "Documentation": 50559620137,
+          "Fuzz targets": 50559620160,
+          "OpenSSF Scorecard": 50559620173,
+          "Privacy and secrets": 50559620153,
+          "Renovate configuration": 50559620212,
+          "Security and supply chain": 50559620132
+        },
+        "successful": 8
+      },
+      "status": "passed"
+    },
+    {
+      "check": "prior_local_qualification_and_failure_preserved",
+      "observed": {
+        "hosted_uv": "uv 0.14.0 (x86_64-unknown-linux-gnu)",
+        "local_qualified_source_files_match_received_tree": true,
+        "local_receipt_sha256": "fc910f5f40d3fa3257e83eef7a61dde82cf78d99bfe1c231a2089d9b4a26e090",
+        "local_uv": "uv 0.13.16 (x86_64-unknown-linux-gnu)",
+        "original_failure_run_id": 50514894632
+      },
+      "status": "passed"
+    }
+  ],
+  "claim_boundaries": [
+    "Detailed artifact and measurement receiving applies to the PR test-merge execution. Main has the identical source tree and eight separately observed successful push workflows; its detailed artifacts are not re-received here.",
+    "Hosted uv0.14.0 differs from local uv0.13.16; Python and recorded locked test/engine packages match. No identical uv runtime claim is made.",
+    "Native mutation reports mark genuine killed status as zapped and report killing_test unknown. Selected tests and exact mutant inventory match; no exact killing-test attribution is inferred.",
+    "Coverage source inventory, XML line hits and branch fractions were independently reconciled. Native database and raw JSON hashes are recorded by the hosted exporter but those two files were not downloaded in this receiving step.",
+    "The Codecov publisher completed and acknowledged queuing. Provider-side downstream processing was not independently verified.",
+    "Fourteen scientific checks cover four registered synthetic fixtures. No original frozen scientific replay, empirical evidence closure, national regeneration, candidate adoption or publication is established.",
+    "Original failed run50514894632 and local qualification receipts remain unchanged. No remote writes, reruns, dispatches, gate changes or new workflow runs were initiated by this receiver.",
+    "This receipt does not qualify the separate PR268 work or close its native manifest discovery follow-through."
+  ],
+  "complete_receiving_receipt_sha256": "b9a8b79547aa81688c3196cb38207b9018c5503311832ba52de1e3634a43a7db",
+  "historical_original_failure": {
+    "artifact_id": 17319604705,
+    "artifact_sha256_reported_by_upload": "e897dc905b5ee7dff3e42aa999a6b029abfefde4f5fe1d4ffaa64c7f5c503c71",
+    "checkout_merge_revision": "ffd6b0cd8840624ee9cc3339bc39749cdbc58c83",
+    "conclusion": "failure",
+    "failed_artifact_content_not_downloaded_in_this_review": true,
+    "head_sha": "4b6bb845e7649c148a0b035e549bf8a48fd91677",
+    "job_id": 155867081379,
+    "local_reproduction": {
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "python",
+        "scripts/check_mutation.py",
+        "inventory",
+        "--target",
+        "tests/mutation/mutation_canary.py",
+        "--operators",
+        "comparison",
+        "--output",
+        "/workspace/scratch/2818d2f05a18/pr257-evidence/original-control-inventory.json"
+      ],
+      "exit_code": 1,
+      "expected_rejection": true,
+      "gate_before_sha256": "a278e86333e6bc9a58ee7951d7c90ef01f1fa94b91c7c9870a5698490813feea",
+      "inventory_written": false
+    },
+    "reason": "The exact 1.16.0 inventory guard rejected installed pytest-gremlins1.16.1 before generating an inventory or running either native control.",
+    "run_id": 50514894632,
+    "step": "Qualify killed and surviving native controls",
+    "url": "https://github.com/edithatogo/closer-to-whom/actions/runs/50514894632"
+  },
+  "observed_at_utc": "2026-12-20T00:39:46.242293+00:00",
+  "prior_local_qualification": {
+    "path": "/workspace/scratch/2818d2f05a18/pr257-evidence/qualification-receipt.json",
+    "sha256": "fc910f5f40d3fa3257e83eef7a61dde82cf78d99bfe1c231a2089d9b4a26e090"
+  },
+  "pull_request": 257,
+  "reconciliation_comment": "https://github.com/edithatogo/closer-to-whom/issues/186#issuecomment-7877654199",
+  "repository": "edithatogo/closer-to-whom",
+  "schema_version": "1.0.0",
+  "source": {
+    "base": "5e46a3484e55a2183bd5e2d9fd64755680ba34e6",
+    "common_tree": "c0a7963a037a7e7b662f12a4f5b01720e6f4e7aa",
+    "received_main": "637ab087e928a37acb3e71387f3e231fe7b7fbe9",
+    "repair_head": "2f1db23cbfe76ed5ed72622c0fe12c3bdcb22d4b",
+    "tested_merge": "8fe467abce1e21f408225c1f4ee4a13a3349a361"
+  },
+  "status": "passed_source_bound_hosted_receiving",
+  "title": "20 December 2026 \u2014 PR257 hosted receiving at main637ab087"
+}

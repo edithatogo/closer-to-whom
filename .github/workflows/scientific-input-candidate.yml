@@ -1,0 +1,114 @@
+name: Build separate scientific input candidate
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type CANDIDATE to build a separate unqualified source-vintage experiment
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scientific-input-candidate
+  cancel-in-progress: false
+
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/main' && inputs.confirm == 'CANDIDATE' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      actions: read
+    env:
+      CANDIDATE_OUTPUT: artifacts/scientific-input-candidate
+      OSRM_IMAGE: ghcr.io/project-osrm/osrm-backend@sha256:a7091038e39a73659767f34ef2d389909b42ea80b09bd2bdca482dce2991cbad
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - name: Prepare the locked geographic runtime
+        run: uv sync --locked --extra geo
+      - name: Download the exact retained population candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17305027120" \
+            > "$RUNNER_TEMP/population-candidate-metadata.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17305027120/zip" \
+            > "$RUNNER_TEMP/population-candidate.zip"
+      - name: Verify the source and build isolated aggregate origins
+        run: |
+          uv run --no-sync python scripts/build_scientific_input_candidate.py prepare \
+            --population-archive "$RUNNER_TEMP/population-candidate.zip" \
+            --population-metadata "$RUNNER_TEMP/population-candidate-metadata.json"
+      - name: Download and verify the dated candidate road source
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/candidate-osrm"
+          curl --fail-with-body --location --retry 3 --retry-all-errors \
+            --silent --show-error --max-time 900 \
+            'https://download.geofabrik.de/australia-oceania/new-zealand/new-zealand-261218.osm.pbf' \
+            --output "$RUNNER_TEMP/candidate-osrm/new-zealand-261218.osm.pbf"
+          uv run --no-sync python scripts/build_scientific_input_candidate.py network \
+            --pbf "$RUNNER_TEMP/candidate-osrm/new-zealand-261218.osm.pbf"
+      - name: Resolve the pinned engine and build the isolated MLD graph
+        run: |
+          set -euo pipefail
+          docker pull "$OSRM_IMAGE"
+          docker image inspect --format='{{index .RepoDigests 0}}' "$OSRM_IMAGE" \
+            > "$CANDIDATE_OUTPUT/osrm-image-digest.txt"
+          docker compose -p ctw-candidate -f "$CANDIDATE_OUTPUT/compose.candidate.yaml" run --rm osrm-extract
+          docker compose -p ctw-candidate -f "$CANDIDATE_OUTPUT/compose.candidate.yaml" run --rm osrm-partition
+          docker compose -p ctw-candidate -f "$CANDIDATE_OUTPUT/compose.candidate.yaml" run --rm osrm-customize
+      - name: Start the loopback-only candidate routing service
+        run: |
+          set -euo pipefail
+          docker compose -p ctw-candidate -f "$CANDIDATE_OUTPUT/compose.candidate.yaml" up --detach osrm-routed
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent --show-error --max-time 10 \
+              'http://127.0.0.1:5000/route/v1/driving/174.7765,-36.8603;175.2793,-37.7870?overview=false' \
+              > "$CANDIDATE_OUTPUT/osrm-smoke.json"; then
+              break
+            fi
+            sleep 2
+          done
+          uv run --no-sync python -c \
+            'import json,os; from pathlib import Path; assert json.loads((Path(os.environ["CANDIDATE_OUTPUT"])/"osrm-smoke.json").read_text())["code"] == "Ok"'
+      - name: Materialize and verify both actual candidate route matrices
+        run: |
+          set -euo pipefail
+          uv run --no-sync python scripts/build_scientific_input_candidate.py route
+          uv run --no-sync python scripts/build_scientific_input_candidate.py receipt
+          git diff --exit-code -- data/public reports assumptions conductor uv.lock pyproject.toml compose.osrm.yaml
+      - name: Stop the candidate service
+        if: always()
+        run: |
+          if [ -f "$CANDIDATE_OUTPUT/compose.candidate.yaml" ]; then
+            docker compose -p ctw-candidate -f "$CANDIDATE_OUTPUT/compose.candidate.yaml" down --remove-orphans
+          fi
+      - name: Regenerate and compare the complete candidate scientific reports
+        run: |
+          set -euo pipefail
+          uv run --no-sync python scripts/replay_scientific_input_candidate.py \
+            --candidate-dir "$CANDIDATE_OUTPUT" \
+            --output "$CANDIDATE_OUTPUT/scientific-replay"
+          git diff --exit-code -- data/public reports assumptions conductor uv.lock pyproject.toml compose.osrm.yaml
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: scientific-input-candidate-${{ github.run_id }}
+          path: artifacts/scientific-input-candidate
+          if-no-files-found: error
+          retention-days: 14

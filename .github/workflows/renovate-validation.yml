@@ -1,0 +1,84 @@
+name: Renovate configuration
+
+on:
+  pull_request:
+    paths:
+      - renovate.json
+      - .github/dependency-policy.yaml
+      - .github/dependabot.yml
+      - .github/workflows/**
+      - pyproject.toml
+      - uv.lock
+      - containers/uv-requirements.txt
+      - tests/renovate/**
+  push:
+    branches: [main]
+    paths:
+      - renovate.json
+      - .github/dependency-policy.yaml
+      - .github/dependabot.yml
+      - .github/workflows/**
+      - pyproject.toml
+      - uv.lock
+      - containers/uv-requirements.txt
+      - tests/renovate/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: renovate-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.24.0"
+      - name: Install the locked native validator
+        working-directory: tests/renovate
+        run: npm ci --include=dev --ignore-scripts --no-audit --no-fund
+      - name: Audit the installed dependency graph
+        working-directory: tests/renovate
+        run: npm audit --include=dev --audit-level=moderate --json > "${RUNNER_TEMP}/renovate-audit.json"
+      - name: Qualify and apply the reviewed archive compatibility migration
+        working-directory: tests/renovate
+        env:
+          RENOVATE_INSTALLATION_EVIDENCE_PATH: ${{ runner.temp }}/renovate-installation.json
+        run: |
+          node --test test-migration.mjs
+          node migrate-native-dependencies.mjs
+      - name: Install and verify the pinned native regex engine
+        working-directory: tests/renovate
+        run: |
+          npm rebuild re2 --include=dev --ignore-scripts=false
+          node verify-install.mjs
+      - name: Validate repository configuration
+        run: tests/renovate/node_modules/.bin/renovate-config-validator --strict --no-global renovate.json
+      - name: Verify effective policy and extraction
+        env:
+          RENOVATE_EVIDENCE_PATH: ${{ runner.temp }}/renovate-observations.json
+          RENOVATE_COMPATIBILITY_EVIDENCE_PATH: ${{ runner.temp }}/renovate-compatibility.json
+        run: |
+          node --test tests/renovate/test-policy.mjs
+          # Yarn forwards execArgv to workers; run node:test without process isolation flags.
+          node tests/renovate/test-compatibility.mjs
+      - name: Retain source-bound validation observations
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: renovate-validation-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/renovate-observations.json
+            ${{ runner.temp }}/renovate-audit.json
+            ${{ runner.temp }}/renovate-installation.json
+            ${{ runner.temp }}/renovate-compatibility.json
+          if-no-files-found: error
+          retention-days: 30

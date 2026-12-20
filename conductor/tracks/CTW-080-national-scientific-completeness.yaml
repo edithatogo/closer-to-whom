@@ -11,6 +11,9 @@ claim_boundary: >-
 work_packages:
   - id: CTW-080a
     title: National treatment, delivery-setting, and capability-evidence scenarios
+    implementation_status: captured_product_projection_qualified_empirical_course_and_capability_scope_open
+    method_contract: current_v1_1_source_product_constraints_not_course_estimates
+    evidence_receipt: conductor/receipts/CTW-080-current-method-candidate-2026-12-19.json
     acceptance:
       - Materialize IV, SC, PHESGO, hospital, satellite, community, home/mobile, and hybrid scenarios only where frozen evidence and clinical hard constraints permit.
       - Distinguish confirmed-current, plausible expansion, commissioning counterfactual, and exploratory infrastructure networks.
@@ -24,12 +27,20 @@ work_packages:
       - Preserve overlapping ethnicity, ecological interpretation, suppression, and unknown states.
   - id: CTW-080c
     title: Implied capacity, resource envelopes, and national cost perspectives
+    implementation_status: distinct_reimbursement_and_five_incomplete_perspectives_qualified
+    method_contract: current_v1_1_distinct_reimbursement_and_incomplete_perspectives
+    evidence_receipt: conductor/receipts/CTW-080-current-method-candidate-2026-12-19.json
+    empirical_boundary: national_eligibility_uptake_and_full_resource_costs_remain_unestimated
     acceptance:
       - Materialize administrations, chair hours, active nursing hours, FTE-equivalent requirements, peak activity, and provider workload under transparent envelopes.
       - Keep implied requirements distinct from observed capacity and operational feasibility.
       - Separate patient, whanau, reimbursement, provider, and resource-cost ledgers and mark incomplete perspectives explicitly.
   - id: CTW-080d
     title: National optimisation, Pareto frontier, and resilience
+    implementation_status: source_bound_candidate_frontier_independently_qualified
+    method_contract: current_v1_1_source_bound_partial_resource_frontier
+    evidence_receipt: conductor/receipts/CTW-080-current-method-candidate-2026-12-19.json
+    empirical_boundary: vehicle_only_resource_dimension_does_not_establish_least_cost_service_design
     acceptance:
       - Materialize p-median, p-centre, maximal coverage, robust, and outage analyses where tractable.
       - Compare heuristic and exact solutions and report solver, gap, bound, runtime, and optimality status.
@@ -43,10 +54,40 @@ work_packages:
       - Evaluate feasible aggregate evidence questions before any future microdata escalation.
   - id: CTW-080f
     title: Scientific validation and regression coverage
+    implementation_status: fourteen_independent_oracle_groups_and_hosted_artifact_received
+    oracle_command: make scientific-oracles
+    fixture_registry: tests/fixtures/scientific-oracles/registry.json
+    evidence_receipt: conductor/receipts/CTW-080f-hosted-oracles-2026-12-19.json
     acceptance:
       - Add independent oracles for demand and assignment conservation, referential integrity, weighted summaries, costs, optimisation feasibility, and seeded MCDA/VOI reproducibility.
       - Validate scientific dimensions and claim boundaries, not only filenames.
       - Register deterministic fixture and hosted-artifact hashes.
+  - id: CTW-080g
+    title: Frozen-input recovery and scientific replay
+    status: in_progress
+    read_only_verifier: make retained-scientific-verify
+    retained_verification_status: existing_candidate_verified_original_replay_still_held
+    evidence_receipts:
+      - conductor/receipts/CTW-080g-source-recovery-continuation-2026-12-19.json
+      - conductor/receipts/CTW-080g-matrix-alignment-2026-12-19.json
+      - conductor/receipts/CTW-080g-candidate-receiving-2026-12-19.json
+      - conductor/receipts/CTW-080-current-method-candidate-2026-12-19.json
+      - conductor/receipts/CTW-080g-retained-verification-2026-12-20.json
+    acceptance:
+      - Recover the four required scientific inputs from approved storage or deterministic reconstruction using their recorded sources, rights, and exact SHA256 identities.
+      - Treat any new Stats NZ API capture as a separate acquisition with current attribution, terms evidence, and transformation notices; verify its bytes against the frozen source before using it for reconstruction.
+      - Verify the latest SA2 capture CSV and Parquet identities before frozen workflow reconstruction; verify the pinned PBF SHA256 before graph construction.
+      - Validate the entire supplied bundle before restoring ignored derived inputs, preserve existing files, and retain an exact recovery receipt without publishing restricted payloads.
+      - Preserve all frozen source hashes, model assumptions, and scientific claim boundaries; any source-vintage change requires a separate recorded reconciliation.
+      - Run the complete scientific make check chain with the recovered inputs and retain its source-bound result before claiming reproducibility.
+      - Keep this dependency open when required inputs remain unavailable or fail identity checks, and document a permitted recovery location or the remaining storage gap.
+      - Evaluate any changed source vintage in an isolated candidate workflow with exact source and output identities, both baseline and spatial matrices, all ten reports from one candidate input set, post-generation source and scientific checks, numeric and categorical comparisons, and an explicit unapproved replacement-freeze state.
+      - Reuse a retained routing candidate only with its exact verified inventory and an explicit producer-revision pin when analysis software differs; validate producer receipt hashes against that Git revision and keep historical data, reports, assumptions and runtime files unchanged.
+      - Keep demand and facility matrix indices numeric, verify alignment and reported selections against independent keyed-input regressions, and complete corrected evaluation on the same retained inputs before qualifying optimisation results.
+      - Accept a local NZDep workbook only when its regular-file bytes match the frozen SHA256; record verified local transport and exclude the raw workbook from common evidence artifacts.
+      - Preserve failed-stage evidence and identify receiving exceptions explicitly; omit only .gitkeep placeholders from derived-input retention without relaxing scientific-file validation or synthesizing missing artifact members.
+      - Qualify changed analysis methods separately and offline against explicitly pinned completed-candidate and routing receipts, checking every retained member, producer revision, current clean commit, and active locked scientific runtime. Require all current method contracts, preserve the original replay guard, and retain outputs without adopting a new freeze.
+      - Verify a saved current candidate in place using an independent receipt pin, exact producer and imported model sources, recorded runtime, complete current inventory and consumed-input lineage; require current contracts without regenerating, importing, fetching, overwriting or adopting scientific outputs.
 verification_contract:
   - Every new national report has a schema, deterministic generator, tests, source and assumption fingerprints, and an immutable receipt.
   - make check passes and the hosted analysis artifact independently validates.

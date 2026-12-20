@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0.0",
+  "receipt_id": "CTW-080g-source-recovery-continuation-2026-12-19",
+  "observed_date": "2026-12-19",
+  "repository": "edithatogo/closer-to-whom",
+  "baseline_commit": "c935f57bdc551f33d46cf77dbd0e32911e25d15d",
+  "status": "complete_candidate_pipeline_prepared_hosted_validation_pending",
+  "original_frozen_inputs_recovered": false,
+  "historical_scientific_replay_passed": false,
+  "replacement_freeze_approved": false,
+  "publication_approved": false,
+  "scope": [
+    "verify original population and PBF identities before frozen workflow consumption",
+    "verify all four scientific inputs before make contracts writes reports",
+    "revalidate generated scientific outputs after generation",
+    "evaluate a separately identified December source candidate on a free public runner",
+    "regenerate and compare all ten candidate scientific reports from a consistent input set in a detached worktree"
+  ],
+  "validation": {
+    "frozen_source_unit_tests": {
+      "passed": 20
+    },
+    "make_gate_order_tests": {
+      "passed": 2
+    },
+    "candidate_routing_unit_tests": {
+      "earlier_passed": 20,
+      "final_reconstruction_and_additional_token_echo_case": "hosted_verification_pending"
+    },
+    "static_checks_before_workspace_loss": [
+      "Ruff lint and format",
+      "workflow policy and hardening",
+      "complexity budget",
+      "codespell",
+      "strict documentation build"
+    ],
+    "full_suite": "not_completed_resource_failure",
+    "full_make_check": "not_completed_resource_failure",
+    "hosted_validation": "pending",
+    "limitations": [
+      "Two full pytest collections were terminated by resource pressure before a result.",
+      "The full make check attempt ended at Pyright with exit 247 and did not establish test or scientific success.",
+      "Final reconstruction and subsequent changes require hosted validation."
+    ],
+    "hosted_initial_test_matrix": {
+      "head_sha": "030fe00a351c11acd6aebaeb5a8b8526f605c7a8",
+      "run_id": 50480858719,
+      "job_id": 155762404298,
+      "passed": 405,
+      "skipped": 1,
+      "subtests_passed": 35,
+      "full_suite": false
+    },
+    "hosted_initial_failures": [
+      "Formatting differences in the reconstructed routing helper and tests; exact observed formatter diff applied.",
+      "Synthetic credential-URL test fixture triggered the secret scanner; fixture construction corrected without scanner exemptions.",
+      "Temporary inline formatter diagnostics changed a protected CI step asserted by a regression test; original gate restored and diagnostics moved to a separate failure-only step."
+    ],
+    "new_analysis_helper_expected_test_cases": 27,
+    "complete_change_hosted_validation": "pending",
+    "independent_review": "routing and full candidate analysis reviewed against native materializers and source-binding contracts; no blocking semantic defect identified"
+  },
+  "source_candidates": {
+    "population": {
+      "producer_run": 50475590635,
+      "artifact_id": 17305027120,
+      "source_commit": "c935f57bdc551f33d46cf77dbd0e32911e25d15d",
+      "archive_sha256": "ec0af33d0afc3b906db72376b07f60296bc1772c282181cc2ae356fd6d0f8de0",
+      "csv_sha256": "28013db8980582c744fae644f6005251b1984104bca71b69e31b1cfc6dc8777e",
+      "parquet_sha256": "75b517ef40596f0f18e3faaa3708630e3444259001098150e1592fa7956f6cab",
+      "rows": 2313,
+      "national_total": 5164880,
+      "old_national_total": null,
+      "matched_49_area_subset": {
+        "original_total": 3220,
+        "candidate_total": 3210
+      }
+    },
+    "routing_network": {
+      "url": "https://download.geofabrik.de/australia-oceania/new-zealand/new-zealand-261218.osm.pbf",
+      "bytes": 407662662,
+      "sha256": "7f44329359c4ed4154184efba5b0669b49a087f59277b97a68d0a4679f8d1aad",
+      "md5": "80a40be5e85c34484424ace254d48260",
+      "full_payload_stream_verified": true,
+      "payload_retained": false
+    },
+    "routing_engine": {
+      "image": "ghcr.io/project-osrm/osrm-backend@sha256:a7091038e39a73659767f34ef2d389909b42ea80b09bd2bdca482dce2991cbad",
+      "version": "26.7.3",
+      "manifest_identity_verified": true
+    },
+    "centroids": {
+      "rows": 2313,
+      "canonical_table_fingerprint": "444a4e0b911b137b3050cb2ae89464429b4dc05b20ef9e3f92785f7f03f884ea",
+      "matches_historical_canonical_fingerprint": true,
+      "original_parquet_bytes_recovered": false
+    }
+  },
+  "local_partial_candidate": {
+    "ethnicity_rows": 13878,
+    "vehicle_access_rows": 2313,
+    "demographic_rows": 2313,
+    "deprivation_rows": 2313,
+    "centroid_rows": 2313,
+    "first_four_replayed_identically": true,
+    "national_demand_completed": false,
+    "complete_scientific_replay_completed": false,
+    "durable_backup": "pending_workspace_recovery"
+  },
+  "boundaries": [
+    "Original frozen hashes and source-rights records remain authoritative for historical replay.",
+    "The December population and network are separate candidates, not replacements accepted by shape or filename.",
+    "Unknown capability and missing scientific data remain unknown.",
+    "Actions artifacts are temporary retention; source capture retention requires separate durable receipt.",
+    "Raw NZDep workbook remains outside common candidate artifacts.",
+    "No fixture or approximate routing substitution can establish national scientific replay."
+  ],
+  "tracking": {
+    "issue": "https://github.com/edithatogo/closer-to-whom/issues/116",
+    "central_issue": "https://github.com/edithatogo/repository-standards/issues/55",
+    "track": "CTW-080g"
+  }
+}

@@ -40,13 +40,13 @@ jobs:
     steps:
       - name: Require Stats NZ API credential
         run: test -n "$STATS_NZ_API_KEY"
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.14"
-      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Prepare locked Python environment
         run: uv sync --locked --no-dev
       - name: Fetch approved Data Explorer response
@@ -87,14 +87,47 @@ jobs:
             artifacts/stats-nz-population/quality.json
           test -s artifacts/stats-nz-population/population.parquet
           test -s artifacts/stats-nz-population/quality.json
-      - name: Write source receipt
+      - name: Write source receipt and capture notice
         run: |
           python - <<'PY'
           import hashlib, json, os
           from pathlib import Path
           root = Path("artifacts/stats-nz-population")
+          current_rights = {
+              "licence": "CC-BY-4.0",
+              "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+              "provider_terms_url": "https://portal.apis.stats.govt.nz/terms",
+              "rights_reviewed_on": "2026-12-19",
+              "attribution": "Source: Stats NZ Tatauranga Aotearoa, Aotearoa Data Explorer.",
+              "changes": (
+                  "Selected areas are retrieved in chunks, decoded as UTF-8, combined into one CSV "
+                  "with LF line endings, then converted to Zstandard-compressed Parquet. "
+                  "No observation values are intentionally changed."
+              ),
+              "endorsement": "No endorsement by Stats NZ is claimed.",
+              "scope": (
+                  "This notice applies only to this new retrieval artifact. It does not change "
+                  "historical frozen-source rights records, hashes, or downstream publication decisions."
+              ),
+              "notice_path": "NOTICE.txt",
+          }
+          notice = "\n".join([
+              "Stats NZ population capture",
+              f"Dataset: {os.environ['DATASET_ID']}",
+              f"Retrieved: {os.environ['RETRIEVED_ON']}",
+              current_rights["attribution"],
+              f"Licence: {current_rights['licence']} ({current_rights['licence_url']})",
+              f"Provider terms: {current_rights['provider_terms_url']}",
+              f"Rights reviewed: {current_rights['rights_reviewed_on']}",
+              f"Changes: {current_rights['changes']}",
+              current_rights["endorsement"],
+              current_rights["scope"],
+              "Exact request and structure URLs, and payload hashes, are recorded in receipt.json.",
+              "",
+          ])
+          (root / "NOTICE.txt").write_text(notice, encoding="utf-8")
           payload = {
-              "schema_version": "1.3.0",
+              "schema_version": "1.4.0",
               "source_id": "candidate.statsnz-population-estimates-2023-base",
               "provider": "stats-nz-data-explorer-api",
               "dataset_id": os.environ["DATASET_ID"],
@@ -106,12 +139,17 @@ jobs:
               "data_format": "text/csv",
               "structure_sha256": hashlib.sha256((root / "structure.xml").read_bytes()).hexdigest(),
               "structure_format": "application/xml; profile=SDMX-ML 2.1",
-              "output_policy": "Actions artifact only until schema, licence, and source terms are reviewed",
+              "current_acquisition_licence_evidence": current_rights,
+              "notice_sha256": hashlib.sha256(notice.encode("utf-8")).hexdigest(),
+              "output_policy": (
+                  "Actions artifact for this new capture only; frozen-input recovery requires "
+                  "separate verification against the recorded hashes."
+              ),
               "claim_boundary": "Population denominator only; no individual records or treatment demand are asserted.",
           }
           (root / "receipt.json").write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
           PY
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: stats-nz-population-${{ inputs.dataset_id }}
           path: artifacts/stats-nz-population
