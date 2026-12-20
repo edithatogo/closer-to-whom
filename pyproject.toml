@@ -218,5 +218,5 @@ deadline = 1000
 
 [dependency-groups]
 mutation = [
-    "pytest-gremlins==1.16.0",
+    "pytest-gremlins==1.16.1",
 ]

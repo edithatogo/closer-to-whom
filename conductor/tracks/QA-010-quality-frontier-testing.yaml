@@ -70,3 +70,10 @@ ownership:
   - Isolated testing worktree only; root owns shared Conductor state, issue reconciliation, and remote integration.
   - Extend the existing PR206 receiver; do not create a competing testing pull request.
   - Coordinate any dependency or lock change before making it.
+maintenance_followthrough:
+  - date: "2026-12-20"
+    pull_request: https://github.com/edithatogo/closer-to-whom/pull/257
+    decision: DEC-047
+    receipt: conductor/receipts/QA-010-mutation-update-2026-12-20.json
+    status: exact_release_locally_qualified_hosted_receiving_pending
+    scope: Requalify pytest-gremlins 1.16.1 without changing the completed track's acceptance boundaries.
