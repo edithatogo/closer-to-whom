@@ -53,7 +53,7 @@ current_method_followthrough:
   native_dependency_scope: development_only_private_validation_harness
   native_scope_receipt: conductor/receipts/SEC-023-native-validator-development-scope-2026-12-19.json
   native_development_security_gate: required_review_audits_complete_lock_including_development
-  native_verification_scope: local_migration_6_policy_8_compatibility_7_tests_passed
+  native_verification_scope: hosted_PR_and_main_migration_6_policy_10_compatibility_7_tests_passed
   npm_audit: zero_reported_advisories_on_reviewed_582_package_graph
   native_hosted_acceptance_rule: exact_receiving_source_must_pass_ordinary_RE2_and_security_gates
   dependency_owner: https://github.com/edithatogo/closer-to-whom/issues/214
@@ -68,8 +68,9 @@ verification_status:
   status: software_assurance_qualified_scientific_replay_held
   receipt: conductor/receipts/SEC-023-completion-2026-12-19.json
   tests: 699
-  test_count_basis: actual_locked_collection_after_retained_candidate_verifier
-  test_count_is_pass: false
+  test_count_basis: actual_full_locked_pytest_success_after_retained_candidate_verifier
+  test_count_is_pass: true
+  latest_local_verifier_receipt: conductor/receipts/CTW-080g-retained-verification-2026-12-20.json
   make_check: failed_missing_four_original_frozen_scientific_inputs_before_materialization
   native_application_coverage: passed
   hosted_receiving_checks: passed_for_recorded_implementation_revision
@@ -179,6 +180,10 @@ maintenance_followthrough:
     total_native_tests: 23
     immutable_action_and_workflow_references: 112
     local_qualification: combined_10_policy_tests_and_constituent_archive_migration_checks_passed
-    combined_native_verification: pending_for_hosted_source
-    ordinary_hosted_installation: pending_for_new_source
-    hosted_npm_discovery: pending_receiving_after_native_scope_repair
+    combined_native_verification: all_23_native_tests_passed_on_reviewed_PR_and_received_main
+    ordinary_hosted_installation: RE2_rebuild_and_unchanged_binary_hash_guard_passed_on_PR_and_main
+    hosted_npm_discovery: exact_manifest_confirmed_in_actual_post_merge_dependency_dashboard
+    receiving_receipt: conductor/receipts/SEC-023-reusable-caller-received-2026-12-20.json
+    qualified_head: 9002822904d6feb995d7778e5fb2c42ed06048dd
+    received_revision: a2cb63f0ec7943a31bf8a560451690ec36822eec
+    hosted_receiving: all_9_PR_and_8_main_workflows_passed
