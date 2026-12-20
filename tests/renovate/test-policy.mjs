@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
@@ -17,6 +18,8 @@ GlobalConfig.set({ localDir: process.cwd(), platform: 'github' });
 const { getConfig } = await native('config/defaults.js');
 const { resolveConfigPresets } = await native('config/presets/index.js');
 const { mergeChildConfig } = await native('config/utils.js');
+const { getManagerConfig } = await native('config/index.js');
+const { getMatchingFiles } = await native('workers/repository/extract/file-match.js');
 const { applyPackageRules } = await native('util/package-rules/index.js');
 const { checkMinimumReleaseAge } = await native('util/minimum-release-age.js');
 const actions = await native('modules/manager/github-actions/extract.js');
@@ -161,6 +164,30 @@ test('every external Action pin has native update coverage and remains grouped',
   observations.actions = inventory;
 });
 
+test('the reusable maintenance workflow has native branch-digest update coverage', async () => {
+  const path = '.github/workflows/merge-conflict-reconcile.yml';
+  const extracted = await actions.extractPackageFile(await readFile(path, 'utf8'), path);
+  const dependencies = (extracted?.deps ?? []).filter((dep) => dep.depType === 'workflow');
+  assert.equal(dependencies.length, 1);
+  const dependency = dependencies[0];
+  assert.equal(dependency.depName, 'edithatogo/repository-standards');
+  assert.equal(dependency.currentValue, 'main');
+  assert.match(dependency.currentDigest, /^[0-9a-f]{40}$/);
+  assert.equal(dependency.datasource, 'github-digest');
+  assert.equal(dependency.versioning, 'exact');
+  assert.equal(dependency.skipReason, undefined);
+  const rule = await policyFor({ ...dependency, manager: 'github-actions', updateType: 'digest' });
+  assert.equal(rule.pinDigests, true);
+  assert.equal(rule.groupName, 'github-actions');
+  assert.equal(rule.automerge, false);
+  assert.equal(rule.platformAutomerge, false);
+  observations.reusable_workflow = {
+    file: path, name: dependency.depName, ref: dependency.currentValue,
+    digest: dependency.currentDigest, datasource: dependency.datasource,
+    versioning: dependency.versioning,
+  };
+});
+
 test('PEP 621 extraction includes SciPy, dedicated groups and the existing uv lock', async () => {
   const text = await readFile('pyproject.toml', 'utf8');
   const extracted = await pep621.extractPackageFile(text, 'pyproject.toml');
@@ -171,6 +198,58 @@ test('PEP 621 extraction includes SciPy, dedicated groups and the existing uv lo
   assert.ok(names.includes('scipy'));
   if (text.includes('pytest-gremlins')) assert.ok(names.includes('pytest-gremlins'));
   observations.python = { manifest: 'pyproject.toml', lockfiles: extracted.lockFiles, dependencies: names };
+});
+
+test('native npm discovery admits only the tracked validator manifest through inherited exclusions', () => {
+  const manifest = 'tests/renovate/package.json';
+  const manager = { ...getManagerConfig(effective, 'npm'), manager: 'npm' };
+  const tracked = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' })
+    .split('\0').filter((path) => /(^|\/)package\.json$/.test(path)).sort();
+  assert.deepEqual(manager.includePaths, [manifest]);
+  assert.deepEqual(tracked, manager.includePaths,
+    'A new tracked npm manifest requires an explicit discovery-scope review');
+  assert.ok(effective.ignorePaths.includes('**/tests/**'));
+  assert.deepEqual(manager.ignorePaths, effective.ignorePaths.filter((path) => path !== '**/tests/**'));
+  assert.deepEqual(getManagerConfig(effective, 'pep621').ignorePaths, effective.ignorePaths);
+  assert.deepEqual(getManagerConfig(effective, 'github-actions').ignorePaths, effective.ignorePaths);
+
+  const excluded = [
+    'package.json',
+    'tests/package.json',
+    'tests/other/package.json',
+    'tests/renovate-extra/package.json',
+    'tests/renovate/nested/package.json',
+    'tests/renovate/fixtures/package.json',
+    'tests/renovate/__fixtures__/package.json',
+    'tests/renovate/node_modules/example/package.json',
+    'other/tests/renovate/package.json',
+    'node_modules/example/package.json',
+    'bower_components/example/package.json',
+    'vendor/example/package.json',
+    'examples/example/package.json',
+    '__tests__/example/package.json',
+    'test/example/package.json',
+    '__fixtures__/example/package.json',
+    '.mise/locks/example/package.json',
+    '.config/mise/locks/example/package.json',
+  ];
+  const candidates = [manifest, 'tests/renovate/package-lock.json', ...excluded];
+  const matched = getMatchingFiles(manager, candidates);
+  assert.deepEqual(matched, [manifest]);
+  assert.deepEqual(getMatchingFiles({
+    ...manager,
+    includePaths: effective.includePaths,
+    ignorePaths: effective.ignorePaths,
+  }, [manifest]), [], 'The inherited test exclusion must be exercised, not bypassed');
+  observations.npm_discovery = {
+    tracked_manifests: tracked,
+    include_paths: manager.includePaths,
+    inherited_ignore_paths: effective.ignorePaths,
+    manager_ignore_paths: manager.ignorePaths,
+    matched,
+    excluded,
+    qualification: 'native_resolved_file_discovery_not_hosted_updater_acceptance',
+  };
 });
 
 test('native npm extraction covers the validator and its integrity lock', async () => {

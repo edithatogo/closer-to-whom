@@ -195,7 +195,7 @@ reportMissingTypeStubs = false
 
 [tool.codespell]
 ignore-words-list = "hdec,te,aho,whanau,maori,pharmac,phesgo,trastuzumab,nzmj,healthpoint,sourceright,authentext,voiage,kairos,ane"
-skip = "*.lock,*.svg,*.jsonl,tests/renovate/package-lock.json,upstream/*,artifacts/*,site/*,release/receipts/logs/*,dist/*,build/*,.venv/*"
+skip = "*.lock,*.svg,*.jsonl,tests/renovate/package-lock.json,tests/renovate/node_modules,tests/renovate/node_modules/*,upstream/*,artifacts/*,site/*,release/receipts/logs/*,dist/*,build/*,.venv/*"
 
 [tool.deptry]
 known_first_party = ["closer_to_whom"]

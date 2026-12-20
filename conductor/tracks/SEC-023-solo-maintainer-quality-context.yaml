@@ -34,3 +34,10 @@ completion_scope:
   dependency_ownership: renovate_after_verified_native_and_hosted_intake
   scientific_replay: held_under_CTW-080g_and_issue_116
   receiving_gate: Ordinary protected checks and receiving main precede GitHub issue closure.
+maintenance_followthrough:
+  - date: "2026-12-20"
+    pull_request: https://github.com/edithatogo/closer-to-whom/pull/268
+    decision: DEC-048
+    receipt: conductor/receipts/SEC-023-reusable-caller-2026-12-20.json
+    status: reusable_caller_locally_qualified_hosted_receiving_pending
+    scope: Preserve native digest coverage and supported reusable-job timeout semantics.

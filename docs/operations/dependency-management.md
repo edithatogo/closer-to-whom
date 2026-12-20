@@ -80,6 +80,32 @@ compatibility qualification. Deliberate Rust `stable` channels remain channels.
 Dockerfile, Docker Compose, PEP 621/uv, hashed pip requirements, mise and pyenv
 remain covered by Renovate's native managers.
 
+### Native validator manifest discovery
+
+The repository's only tracked npm manifest is the private development harness at
+`tests/renovate/package.json`. The inherited `config:recommended` preset includes
+`:ignoreModulesAndTests`, whose `**/tests/**` rule would otherwise hide that
+manifest before npm extraction. The local npm manager therefore includes exactly
+that manifest and overrides its own ignore list with all inherited exclusions
+except `**/tests/**`. The global ignore list remains unchanged for other managers.
+Other test projects, nested fixtures, vendor directories, installed modules and
+example manifests remain outside this explicit npm scope.
+
+This uses Renovate's documented manager-scoped
+[includePaths](https://docs.renovatebot.com/configuration-options/#includepaths)
+and non-mergeable
+[ignorePaths](https://docs.renovatebot.com/configuration-options/#ignorepaths).
+Appending a negative pattern to the inherited list does not cancel an existing
+positive exclusion in the qualified native version. Strict configuration
+validation checks the supported manager scope, and the native policy test now
+applies `getMatchingFiles` to the fully resolved configuration before the existing
+manifest/lock extraction checks. It tests the exact manifest against sibling,
+nested, fixture and vendor examples and refuses a future tracked npm manifest
+until its discovery scope is reviewed. These local observations do not establish
+that the hosted updater has received the change; that requires separate receiving
+evidence. The existing integrity lock, guarded migration, RE2 check, vulnerability
+audit, single updater and explicit-merge policy retain their existing scope.
+
 ## Immutable Actions coverage
 
 Actions remain pinned to full commit SHAs and grouped by the inherited
@@ -89,6 +115,20 @@ the existing CodeQL and softprops snapshots follow their verified `main` and
 `master` refs, and the shared privacy action follows `repository-standards/main`.
 Comments do not change any executable revision. Updates to those branch-backed
 pins still require the same protected pull-request checks and explicit merge.
+
+The merge-conflict reconciliation caller also tracks `repository-standards/main`
+through a full commit pin and a `# main` comment. Native Renovate extraction
+classifies this reusable workflow as `github-digest` with `exact` versioning;
+the comment enables digest proposals and does not make execution mutable.
+When reviewing an update, keep `with.standards_revision` equal to the `uses` pin
+and inspect the called workflow's executable jobs. The reviewed
+[callee at 3723466f](https://github.com/edithatogo/repository-standards/blob/3723466f0686592669a08f1d5f0df8f0b5e0cfa0/.github/workflows/reusable-merge-conflict-reconcile.yml)
+sets a 12-minute timeout on its runner job. GitHub's
+[reusable-caller schema](https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations#supported-keywords-for-jobs-that-call-a-reusable-workflow)
+supports `cache-mode: none` but excludes caller-level `timeout-minutes`.
+The local checks distinguish valid pinned reusable callers from executable jobs,
+reject runner/step/timeout keys on callers, and continue requiring timeouts on
+executable jobs. Unit and native extraction checks cover this boundary.
 
 See Renovate's official
 [Actions extraction documentation](https://docs.renovatebot.com/modules/manager/github-actions/)
@@ -245,7 +285,7 @@ timestamps. The cache test verifies a retained cache produced with cacache 20,
 new writes, missing and expired entries, streamed metadata, garbage collection,
 removal and verification. Cacache 21 retains those interfaces and requires a newer
 [Node engine](https://github.com/npm/cacache/blob/v21.0.2/package.json); the pinned
-Node 24.24.0 runner satisfies it. Eight native Renovate tests additionally verify
+Node 24.24.0 runner satisfies it. Ten native Renovate tests additionally verify
 configuration policy, extraction and updater coverage, including both overrides.
 The compatibility module uses `node:test` through a direct Node invocation because
 Yarn forwards process flags to its workers; the test runner's process isolation
@@ -261,3 +301,9 @@ when Renovate directly requires a fixed compatible cache dependency chain.
 
 Manual upgrades remain available for urgent fixes or unavailable update metadata,
 with applicable lockfile changes and the same verification evidence.
+
+The spelling gate excludes the generated native-validator `node_modules` directory
+so that `make check` remains usable after installing the locked native harness.
+Authored validator source, policy tests and documentation remain in the gate;
+package integrity, installed audit and native binary verification remain enforced
+by the native workflow and the required development-inclusive lock audit.

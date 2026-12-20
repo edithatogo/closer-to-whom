@@ -9,6 +9,20 @@
   "lockFileMaintenance": {
     "enabled": true
   },
+  "npm": {
+    "includePaths": ["tests/renovate/package.json"],
+    "ignorePaths": [
+      "**/node_modules/**",
+      "**/bower_components/**",
+      "**/vendor/**",
+      "**/examples/**",
+      "**/__tests__/**",
+      "**/test/**",
+      "**/__fixtures__/**",
+      "**/.mise/locks/**",
+      "**/.config/mise/locks/**"
+    ]
+  },
   "packageRules": [
     {
       "description": "Every update needs the repository's protected pull-request checks and explicit merge",
