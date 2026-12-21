@@ -42,7 +42,6 @@
       "do_not_enforce_on_create": false,
       "required_status_checks": [
         {"context": "CodeQL"},
-        {"context": "codeql"},
         {"context": "contracts"},
         {"context": "full"},
         {"context": "python-audit"},
