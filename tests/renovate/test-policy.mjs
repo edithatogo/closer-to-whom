@@ -62,7 +62,7 @@ test('native validation retains the RE2 regex engine', () => {
 
 test('the inherited schedule and all update types preserve explicit merge', async () => {
   assert.equal(effective.prHourlyLimit, 2);
-  assert.equal(effective.prConcurrentLimit, 5);
+  assert.equal(effective.prConcurrentLimit, 2);
   assert.equal(effective.rangeStrategy, 'auto');
   assert.equal(effective.vulnerabilityAlerts.enabled, true);
   const maintenance = await policyFor({ updateType: 'lockFileMaintenance' });
