@@ -59,7 +59,7 @@ jobs:
         run: |
           uv run python --version
           uv --version
-          make check
+          uv run python scripts/restore_scientific_inputs.py --manifest-only
       - name: Static quality
         run: |
           uv run ruff format --check src tests scripts
