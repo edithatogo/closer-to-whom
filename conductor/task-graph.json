@@ -91,6 +91,11 @@
       "id": "SEC-023-solo-maintainer-quality-context",
       "status": "completed",
       "kind": "security"
+    },
+    {
+      "id": "LIB-020-publication-successors",
+      "status": "in_progress",
+      "kind": "upstream"
     }
   ],
   "edges": [
@@ -193,6 +198,11 @@
       "from": "SEC-022-scorecard-remediation",
       "to": "SEC-023-solo-maintainer-quality-context",
       "type": "enables"
+    },
+    {
+      "from": "LIB-020-publication-successors",
+      "to": "CTW-100-publication-release-completion",
+      "type": "optional_enhancement"
     }
   ]
 }
