@@ -11,7 +11,7 @@
     "actionlint": "1.17.1"
   },
   "sha256": {
-    ".github/workflows/local-agent-maintenance.yml": "44533d8999b999c06e5063e48ad392fbf9d682f139d379846a2b3576ab7d4f1b",
+    ".github/workflows/local-agent-maintenance.yml": "370b157e8eca2ffded7960fe2c35549340cfc0c0daa8a7306c69c123151089e1",
     "tests/unit/test_workflows.py": "064ba546693dfe332d0e5368e102864250035d9be4d9c2db0a2a0fad34e9a41a",
     "conductor/state.yaml": "1f85ac25a14eca741effe7b7100827a125be8efda4a08307d4c8794f0e15d353",
     "conductor/tracks/SEC-023-solo-maintainer-quality-context.yaml": "f93f6360e5545b5b8dcc523dcacd10bb9928e0bc8ce028bd3a111ff45fb90c10",
@@ -26,7 +26,7 @@
     },
     "make_check": {
       "exit_code": 2,
-      "log_sha256": "b390555146d3c0d50cc8fc8dd454429f14658ee68d7bde4e2e897c9a9e61b704",
+      "log_sha256": "19dd0a52201abf243ce06e8018d09cd2146ca747c3907768afac863d7925facd",
       "static_and_type_checks": "passed",
       "pytest_passed": 700,
       "subtests_passed": 52,
@@ -35,7 +35,8 @@
       "unavailable_original_files": 4
     },
     "make_governance": "passed",
-    "actionlint": "passed for the new caller"
+    "actionlint": "passed for the new caller",
+    "renovate": "Restored the main version annotation required by the existing policy. Strict validation, 10 policy and 7 compatibility tests passed with Renovate 45.43.6 and verified RE2 1.27.2. The parsed workflow is unchanged."
   },
   "limits": "No frozen files were supplied or substituted. Scientific regeneration remains blocked. No methods, assumptions, publication authority or source rights changed. Hosted checks and an owner preview require separate verification."
 }
