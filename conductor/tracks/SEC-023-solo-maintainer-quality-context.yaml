@@ -43,3 +43,15 @@ maintenance_followthrough:
     receiving_receipt: conductor/receipts/SEC-023-reusable-caller-received-2026-12-20.json
     received_revision: a2cb63f0ec7943a31bf8a560451690ec36822eec
     scope: Preserve native digest coverage, supported reusable-job timeout semantics and exact npm manifest discovery.
+  - date: "2026-12-28"
+    status: manual_branch_proposal_pending_hosted_verification
+    scope: Qualify a separate public owner-only caller without changing the read-only observer.
+    acceptance:
+      - Keep dispatch manual and limited to the owner on the public default branch.
+      - Pin the reusable workflow and tools together. Preview by default and gate new branches.
+      - Check workflows and both maintenance contracts before and after each proposed change.
+      - Preserve all scientific input requirements and report unavailable evidence independently.
+    verification:
+      - Run both workflow validators, focused tests, actionlint and make check before commit.
+      - Verify ordinary protected checks and retain the hosted preview separately after merge.
+    receipt: conductor/receipts/SEC-023-maintenance-2026-12-28.json

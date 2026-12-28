@@ -81,6 +81,38 @@ class WorkflowTimeoutTests(unittest.TestCase):
             ):
                 check_workflows.main()
 
+    def test_maintenance_branch_requires_explicit_public_owner_dispatch(self) -> None:
+        payload = yaml.safe_load(
+            (ROOT / ".github/workflows/local-agent-maintenance.yml").read_text(encoding="utf-8")
+        )
+        self.assertEqual(payload["permissions"], {})
+        triggers = payload[True]  # PyYAML resolves the unquoted "on" key as a boolean.
+        self.assertEqual(set(triggers), {"workflow_dispatch"})
+        inputs = triggers["workflow_dispatch"]["inputs"]
+        self.assertIs(inputs["dry_run"]["default"], True)
+        self.assertIs(inputs["allow_write_branch"]["default"], False)
+        self.assertEqual(set(payload["jobs"]), {"maintain"})
+        job = payload["jobs"]["maintain"]
+        self.assertEqual(
+            job["if"].split(" && "),
+            [
+                "github.event.repository.private == false",
+                "github.repository_owner_id == '15080672'",
+                "github.actor_id == github.repository_owner_id",
+                "github.triggering_actor == github.repository_owner",
+                "github.ref == format('refs/heads/{0}', github.event.repository.default_branch)",
+            ],
+        )
+        settings = job["with"]
+        self.assertEqual(settings["dry_run"], "${{ inputs.dry_run != false }}")
+        self.assertEqual(settings["allow_write_branch"], "${{ inputs.allow_write_branch == true }}")
+        self.assertEqual(
+            job["uses"],
+            "edithatogo/repository-standards/.github/workflows/local-agent-maintenance.yml@"
+            + settings["standards_ref"],
+        )
+        self.assertNotIn("secrets", job)
+
     def test_deployed_caller_keeps_the_execution_pin_and_input_together(self) -> None:
         payload = yaml.safe_load(
             (ROOT / ".github/workflows/merge-conflict-reconcile.yml").read_text(encoding="utf-8")
