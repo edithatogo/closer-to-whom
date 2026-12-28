@@ -1,0 +1,42 @@
+{
+  "track": "SEC-023-solo-maintainer-quality-context",
+  "date": "2026-12-28",
+  "scope": "Public owner-requested maintenance branches. Existing conflict observation remains read-only.",
+  "base": "5077acb512fa924329b928ce3d52ebdbdb4cfbfa",
+  "standards_revision": "06cbb4d763719f0ef00ea22b519c9f496482b8de",
+  "tools": {
+    "python": "3.14.6",
+    "caller_python": "3.12.14",
+    "uv": "0.13.9",
+    "actionlint": "1.17.1"
+  },
+  "sha256": {
+    ".github/workflows/local-agent-maintenance.yml": "370b157e8eca2ffded7960fe2c35549340cfc0c0daa8a7306c69c123151089e1",
+    "tests/unit/test_workflows.py": "064ba546693dfe332d0e5368e102864250035d9be4d9c2db0a2a0fad34e9a41a",
+    "conductor/state.yaml": "1f85ac25a14eca741effe7b7100827a125be8efda4a08307d4c8794f0e15d353",
+    "conductor/tracks/SEC-023-solo-maintainer-quality-context.yaml": "f93f6360e5545b5b8dcc523dcacd10bb9928e0bc8ce028bd3a111ff45fb90c10",
+    "uv.lock": "764b9356cfb53166c1d22121ee59cae520f0b7b564786b99d1d9bbd84d9cdda3"
+  },
+  "local_checks": {
+    "new_contract": "Failed without the caller and passed with the pinned workflow.",
+    "caller_precheck": "Both validators and seven workflow tests passed with hash-checked PyYAML 6.0.3.",
+    "workflow_tests": {
+      "passed": 22,
+      "subtests_passed": 52
+    },
+    "make_check": {
+      "exit_code": 2,
+      "log_sha256": "19dd0a52201abf243ce06e8018d09cd2146ca747c3907768afac863d7925facd",
+      "static_and_type_checks": "passed",
+      "pytest_passed": 700,
+      "subtests_passed": 52,
+      "conductor_nodes": 19,
+      "blocking_command": "python scripts/restore_scientific_inputs.py --check",
+      "unavailable_original_files": 4
+    },
+    "make_governance": "passed",
+    "actionlint": "passed for the new caller",
+    "renovate": "Restored the main version annotation required by the existing policy. Strict validation, 10 policy and 7 compatibility tests passed with Renovate 45.43.6 and verified RE2 1.27.2. The parsed workflow is unchanged."
+  },
+  "limits": "No frozen files were supplied or substituted. Scientific regeneration remains blocked. No methods, assumptions, publication authority or source rights changed. Hosted checks and an owner preview require separate verification."
+}

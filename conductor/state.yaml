@@ -67,8 +67,8 @@ verification_status:
   profile: quality_frontier_completed
   status: software_assurance_qualified_scientific_replay_held
   receipt: conductor/receipts/SEC-023-completion-2026-12-19.json
-  tests: 699
-  test_count_basis: actual_full_locked_pytest_success_after_retained_candidate_verifier
+  tests: 700
+  test_count_basis: actual_locked_pytest_success_with_owner_maintenance_contract
   test_count_is_pass: true
   latest_local_verifier_receipt: conductor/receipts/CTW-080g-retained-verification-2026-12-20.json
   make_check: failed_missing_four_original_frozen_scientific_inputs_before_materialization
