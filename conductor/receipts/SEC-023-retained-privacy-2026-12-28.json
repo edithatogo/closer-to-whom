@@ -1,0 +1,36 @@
+{
+  "track": "SEC-023-solo-maintainer-quality-context",
+  "date": "2026-12-28",
+  "base": "f57bc88b243563c2d37ee2c0032d38344f6a921b",
+  "scope": "The privacy action now points to the matching upstream merge commit. No inputs, permissions or decisions changed.",
+  "prior_standards_revision": "28b9a2754163ca0ec7600a7daf17ee88b0d29b45",
+  "standards_revision": "700caf123209bfbdd0fe12458e6c0f9c14c92aee",
+  "shared_tree": "9a1713694f48ebbbb88c7b26b85a1f0c3bfcf88c",
+  "prior_maintenance_preview": "https://github.com/edithatogo/closer-to-whom/actions/runs/52321631854",
+  "tools": {
+    "python": "3.14.6",
+    "uv": "0.13.9",
+    "actionlint": [
+      "1.7.12",
+      "1.17.1"
+    ]
+  },
+  "sha256": {
+    ".github/workflows/privacy-secrets.yml": "db488d83e69ee458fde83000882ed6d002a389ae0aec359a428d3e0b82077370",
+    "conductor/tracks/SEC-023-solo-maintainer-quality-context.yaml": "f844d42922174ea0587626f5c69f4c396d12a09641023995df37b9f845975ed7",
+    "uv.lock": "764b9356cfb53166c1d22121ee59cae520f0b7b564786b99d1d9bbd84d9cdda3"
+  },
+  "local_checks": {
+    "identity": "Both revisions resolve to the same tree. The replacement is an ancestor of the upstream main branch.",
+    "workflow": "Both workflow validators and both actionlint versions passed. Restoring the old SHA reproduces the base file.",
+    "focused": "22 tests and 52 subtests passed.",
+    "make_check": {
+      "exit": 2,
+      "passed": "Lint, types, 700 tests, 52 subtests and the Conductor check passed.",
+      "blocked_at": "python scripts/restore_scientific_inputs.py --check",
+      "unavailable_original_files": 4
+    },
+    "make_governance": "passed"
+  },
+  "limits": "The four frozen inputs remain unavailable under issue 116. Scientific replay and release remain on hold. Hosted checks and a new receiving preview require separate evidence."
+}

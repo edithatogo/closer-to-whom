@@ -55,3 +55,13 @@ maintenance_followthrough:
       - Run both workflow validators, focused tests, actionlint and make check before commit.
       - Verify ordinary protected checks and retain the hosted preview separately after merge.
     receipt: conductor/receipts/SEC-023-maintenance-2026-12-28.json
+  - date: "2026-12-28"
+    status: privacy_pin_pending_hosted_verification
+    scope: Keep the privacy action reachable from the upstream default branch.
+    acceptance:
+      - Require the same upstream Git tree and change only the commit ID in the workflow.
+      - Preserve the separate scientific replay hold and all required checks.
+    verification:
+      - Compare the action revisions and reverse the substitution against the base file.
+      - Run the workflow checks, focused tests, make check and the governance checks.
+    receipt: conductor/receipts/SEC-023-retained-privacy-2026-12-28.json
