@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
   "scope": "Local validator compatibility migration; @yarnpkg/core is locally patched, not an unmodified upstream release",
-  "renovate_version": "45.43.6",
+  "renovate_version": "45.60.4",
   "yarn_core_version": "4.9.3",
-  "tar_version": "8.1.10",
+  "tar_version": "8.2.2",
   "cacache_version": "21.0.2",
   "upstream_reference": {
     "issue": "https://github.com/yarnpkg/berry/issues/7364",
@@ -31,5 +31,7 @@
   "unchanged_contract_files": {
     "lib/worker-zip/Worker.js": "d0fd1861b3670525fe667a7e901d1ffe3a02f62d9ceddbe0e1471a363386ce43",
     "lib/TaskPool.js": "a2586bda3bd78633c3038b06ed7b3b87eec60e016e690ef458e4e2f2594c047b"
-  }
+  },
+  "minimatch_version": "11.0.31",
+  "glob_version": "15.0.20"
 }
