@@ -80,7 +80,12 @@ def test_native_validator_dependencies_have_exact_versions_and_sha512_integrity(
     assert migration["renovate_version"] == version
     assert manifest["overrides"] == {
         f"@yarnpkg/core@{migration['yarn_core_version']}": {"tar": migration["tar_version"]},
-        f"renovate@{version}": {"cacache": migration["cacache_version"]},
+        f"renovate@{version}": {
+            "cacache": migration["cacache_version"],
+            "minimatch": migration["minimatch_version"],
+            "glob": migration["glob_version"],
+        },
+        f"cacache@{migration['cacache_version']}": {"glob": migration["glob_version"]},
     }
     for name, package in lock["packages"].items():
         if not name:
