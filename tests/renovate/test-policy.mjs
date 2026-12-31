@@ -270,8 +270,10 @@ test('native npm extraction covers the validator and its integrity lock', async 
   assert.equal(dependency.currentValue, observations.renovate_version);
   const overrides = extracted.deps.filter((dep) => dep.depType === 'overrides');
   assert.deepEqual(new Map(overrides.map((dep) => [dep.depName, dep.currentValue])), new Map([
-    ['tar', '8.1.10'],
+    ['tar', '8.2.2'],
     ['cacache', '21.0.2'],
+    ['minimatch', '11.0.31'],
+    ['glob', '15.0.20'],
   ]));
   for (const record of [dependency, ...overrides]) {
     assert.equal(record.skipReason, undefined);
