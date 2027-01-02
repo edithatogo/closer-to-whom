@@ -57,8 +57,7 @@ def test_native_producer_and_application_gate_remain_unchanged():
     assert steps["Static quality"]["run"].splitlines() == [
         "uv run ruff format --check src tests scripts",
         "uv run ruff check src tests scripts",
-        "uv run mypy src",
-        "uv run pyright src",
+        "uv run ty check src",
     ]
     assert steps["Contracts and boundaries"]["run"].splitlines() == [
         "uv run python scripts/check_contracts.py",

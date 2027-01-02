@@ -26,8 +26,7 @@ required_for_pull_request:
 required_for_local_handover:
   - all_pull_request_gates
   - tests-coverage
-  - mypy
-  - pyright
+  - ty
   - codespell
   - docs
   - package-build

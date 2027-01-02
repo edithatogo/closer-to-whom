@@ -64,8 +64,7 @@ jobs:
         run: |
           uv run ruff format --check src tests scripts
           uv run ruff check src tests scripts
-          uv run mypy src
-          uv run pyright src
+          uv run ty check src
       - name: Show formatting differences after a failed check
         if: failure()
         run: uv run ruff format --diff src tests scripts
