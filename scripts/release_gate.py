@@ -147,12 +147,11 @@ def gates() -> tuple[Gate, ...]:
             timeout_seconds=1200,
         ),
         Gate(
-            "mypy",
-            (*uv_command("mypy"), "src/closer_to_whom"),
+            "ty",
+            (*uv_command("ty"), "check", "src/closer_to_whom"),
             profiles=("local", "full"),
             timeout_seconds=600,
         ),
-        Gate("pyright", (*uv_command("pyright"),), profiles=("local", "full"), timeout_seconds=600),
         Gate(
             "codespell",
             (

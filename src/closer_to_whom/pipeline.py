@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from dataclasses import asdict
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import numpy as np
 import polars as pl
@@ -37,9 +37,9 @@ def _weighted_scenario_matrix(summary: pl.DataFrame) -> tuple[list[str], np.ndar
     return labels, matrix.astype(float)
 
 
-def _optimisation_demo(bundle: dict[str, object]) -> dict[str, Any]:
-    demand = demand_cells_to_frame(bundle["demand"])  # type: ignore[arg-type]
-    facilities = facilities_to_frame(bundle["facilities"])  # type: ignore[arg-type]
+def _optimisation_demo(bundle: dict[str, Any]) -> dict[str, Any]:
+    demand = demand_cells_to_frame(bundle["demand"])
+    facilities = facilities_to_frame(bundle["facilities"])
     hospital = facilities.filter(pl.col("facility_type") == "synthetic_hospital")
     routes = build_route_matrix(demand, hospital, OfflineApproximationEngine())
     demand_ids = demand.get_column("demand_cell_id").to_list()
@@ -141,14 +141,14 @@ def _decision_demo(summary: pl.DataFrame, *, seed: int) -> tuple[dict[str, Any],
 def run_demo(output_dir: Path, *, seed: int = 20260711) -> dict[str, Any]:
     """Run and persist a deterministic, aggregate-only nationwide synthetic demonstration."""
     output_dir.mkdir(parents=True, exist_ok=True)
-    bundle = synthetic_bundle()
+    bundle: dict[str, Any] = cast("dict[str, Any]", synthetic_bundle())
     assumptions_fingerprint = "synthetic-demo-v1"
     results = simulate_all(
-        demand_cells=bundle["demand"],  # type: ignore[arg-type]
-        facilities=bundle["facilities"],  # type: ignore[arg-type]
-        pathways=bundle["pathways"],  # type: ignore[arg-type]
-        scenarios=bundle["scenarios"],  # type: ignore[arg-type]
-        cost_rates=bundle["cost_rates"],  # type: ignore[arg-type]
+        demand_cells=bundle["demand"],
+        facilities=bundle["facilities"],
+        pathways=bundle["pathways"],
+        scenarios=bundle["scenarios"],
+        cost_rates=bundle["cost_rates"],
         assumptions_fingerprint=assumptions_fingerprint,
     )
     summary = scenario_summary(results)

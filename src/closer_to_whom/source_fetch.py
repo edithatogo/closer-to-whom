@@ -10,7 +10,7 @@ import urllib.error
 import urllib.request
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Final
+from typing import Any, Final
 
 MAX_DEFAULT_BYTES: Final = 250 * 1024 * 1024
 
@@ -57,13 +57,13 @@ def _host_allowed(url: str, hosts: tuple[str, ...]) -> bool:
     )
 
 
-def _stream_to_temp(response: object, destination: Path, max_bytes: int) -> tuple[int, str]:
+def _stream_to_temp(response: Any, destination: Path, max_bytes: int) -> tuple[int, str]:
     digest = hashlib.sha256()
     total = 0
     with tempfile.NamedTemporaryFile(dir=destination.parent, delete=False) as handle:
         temp_path = Path(handle.name)
         while True:
-            chunk = response.read(1024 * 1024)  # type: ignore[attr-defined]
+            chunk = response.read(1024 * 1024)
             if not chunk:
                 break
             total += len(chunk)

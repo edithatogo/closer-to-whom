@@ -30,8 +30,7 @@ lint:
     uv run python scripts/check_repository_hygiene.py
 
 typecheck:
-    uv run mypy src/closer_to_whom
-    uv run pyright
+    uv run ty check src/closer_to_whom
 
 test:
     HYPOTHESIS_PROFILE=ci_extended uv run pytest

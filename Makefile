@@ -41,9 +41,8 @@ lint: ## Run static lint and repository hygiene checks
 	$(UV) run python scripts/check_complexity_budget.py
 	$(UV) run python scripts/check_repository_hygiene.py
 
-typecheck: ## Run mypy and Pyright
-	$(UV) run mypy src/closer_to_whom
-	$(UV) run pyright
+typecheck: ## Run Astral ty
+	$(UV) run ty check src/closer_to_whom
 
 test-fast: ## Fast local unit and property tests
 	HYPOTHESIS_PROFILE=dev $(UV) run pytest -q --no-cov

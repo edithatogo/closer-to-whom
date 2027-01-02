@@ -1,7 +1,0 @@
-{
-  "include": ["src"],
-  "exclude": ["upstream", "artifacts", "data"],
-  "pythonVersion": "3.14",
-  "typeCheckingMode": "standard",
-  "reportMissingTypeStubs": false
-}

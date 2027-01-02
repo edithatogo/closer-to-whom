@@ -34,8 +34,7 @@ def lint(session: nox.Session) -> None:
 @nox.session(python="3.14")
 def typecheck(session: nox.Session) -> None:
     install(session)
-    session.run("mypy", "src/closer_to_whom")
-    session.run("pyright")
+    session.run("ty", "check", "src/closer_to_whom")
 
 
 @nox.session(python="3.14")

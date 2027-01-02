@@ -72,7 +72,11 @@ def course_travel_jax(
         jnp.asarray(cost_per_km, dtype=jnp.float64),
         jnp.asarray(fixed_cost_per_visit, dtype=jnp.float64),
     )
-    return tuple(np.asarray(value) for value in outputs)  # type: ignore[return-value]
+    return (
+        np.asarray(outputs[0]),
+        np.asarray(outputs[1]),
+        np.asarray(outputs[2]),
+    )
 
 
 def differential_check(*, seed: int = 0, size: int = 1024, tolerance: float = 1e-10) -> float:
