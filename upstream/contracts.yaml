@@ -22,7 +22,7 @@ libraries:
   - name: authentext
     repository: https://github.com/edithatogo/authentext
     default_branch: main
-    pinned_revision: 7f70dad5b6deab1af92faf037ef2638e7f3aea05
+    pinned_revision: a2e476710d9e827a70e89a0d495801fb9426ef4b
     issue: upstream/issues/authentext-claim-boundary-policy.md
     local_adapter: scripts/check_claim_boundaries.py
     fixture: upstream/fixtures/authentext.parquet
