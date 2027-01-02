@@ -24,7 +24,7 @@ Output contract: deterministic line diagnostics in JSON or SARIF-compatible reco
 
 - Deterministic Parquet fixture: `upstream/fixtures/authentext.parquet`
 - Local compatibility oracle: `scripts/check_claim_boundaries.py`
-- Pinned repository identity: `7f70dad5b6deab1af92faf037ef2638e7f3aea05` on `main`
+- Pinned repository identity: `a2e476710d9e827a70e89a0d495801fb9426ef4b` on `main`
 
 ## Acceptance
 
